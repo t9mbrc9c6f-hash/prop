@@ -59,7 +59,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/
-          npx --yes terser@5 app.js --compress passes=2 --mangle --toplevel \
+          npx --yes terser@5 app.js --enclose --compress passes=2 --mangle \
             --format "preamble='/* (c) 2026 Donde lo encuentro. Todos los derechos reservados. */'" \
             -o _site/app.js
           node --check _site/app.js
