@@ -1,0 +1,76 @@
+# Publica la web en GitHub Pages con las tiendas ya descargadas.
+# - Cada lunes a las 04:00 (hora UTC) descarga de nuevo las tiendas de OpenStreetMap.
+# - Al subir cambios a la rama main, vuelve a publicar reutilizando las tiendas de esa semana.
+# - También se puede lanzar a mano desde la pestaña Actions ("Run workflow").
+# Los datos se publican junto a la web, pero NO se guardan en el historial del repositorio.
+name: Publicar web
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Semana actual
+        id: semana
+        run: echo "clave=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+
+      # Las tiendas de esta semana, si ya se descargaron (así un push no vuelve a molestar a Overpass)
+      - name: Recuperar tiendas de esta semana
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: datos
+          key: tiendas-${{ steps.semana.outputs.clave }}
+          restore-keys: tiendas-
+
+      - name: Descargar tiendas de OpenStreetMap
+        if: steps.cache.outputs.cache-hit != 'true'
+        # Si Overpass falla del todo, se sigue con los datos de la semana anterior (si los hay)
+        continue-on-error: true
+        run: python3 scripts/descargar_tiendas.py .
+
+      # La web publicada lleva el código comprimido e ilegible (ofuscado); el repositorio guarda
+      # la versión legible. Dificulta copiarlo, aunque ninguna web se puede proteger del todo.
+      - name: Preparar la web (ofuscada)
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          npx --yes terser@5 app.js --compress passes=2 --mangle --toplevel \
+            --format "preamble='/* (c) 2026 Donde lo encuentro. Todos los derechos reservados. */'" \
+            -o _site/app.js
+          node --check _site/app.js
+          npx --yes clean-css-cli@5 -o _site/estilos.css estilos.css
+          python3 -c "import json,sys;[json.dump(json.load(open(f)),open('_site/'+f,'w'),ensure_ascii=False,separators=(',',':')) for f in sys.argv[1:]]" catalogo.json categorias.json
+          if [ -d datos ]; then cp -r datos _site/; fi
+          du -sh _site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: despliegue
+        uses: actions/deploy-pages@v4

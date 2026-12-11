@@ -1,0 +1,1099 @@
+'use strict';
+
+// =====================================================================
+// Configuración
+// =====================================================================
+const RADIO_M = 1500;                       // radio de búsqueda alrededor de ti
+const CELDA = 0.004;                        // la zona se descarga por celdas de ~400 m…
+const RADIO_ZONA_M = RADIO_M + 350;         // …con margen para cubrir el radio desde cualquier punto de la celda
+const CACHE_MS = 7 * 24 * 60 * 60 * 1000;   // las tiendas de la zona se guardan 7 días
+const TESELA = 0.02;                        // cuadrados preparados cada semana por GitHub (scripts/descargar_tiendas.py)
+const SERVIDORES_OVERPASS = [               // servidores públicos y gratuitos, se prueban en orden
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+];
+const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
+const BARCELONA = [41.3851, 2.1734];
+
+// Tipos de tienda de OpenStreetMap: [nombre, icono (ver index.html, t-*), género para "un/una"]
+const TIPOS = {
+  'shop=electronics': ['tienda de electrónica', 'rayo', 'f'],
+  'shop=hardware': ['ferretería', 'herramienta', 'f'],
+  'shop=doityourself': ['tienda de bricolaje', 'herramienta', 'f'],
+  'shop=electrical': ['tienda de material eléctrico', 'rayo', 'f'],
+  'shop=lighting': ['tienda de iluminación', 'rayo', 'f'],
+  'shop=mobile_phone': ['tienda de móviles', 'movil', 'f'],
+  'shop=computer': ['tienda de informática', 'portatil', 'f'],
+  'shop=appliance': ['tienda de electrodomésticos', 'rayo', 'f'],
+  'shop=variety_store': ['bazar', 'tienda', 'm'],
+  'shop=supermarket': ['supermercado', 'carrito', 'm'],
+  'shop=convenience': ['colmado', 'carrito', 'm'],
+  'shop=department_store': ['grandes almacenes', 'tienda', 'p'],
+  'shop=stationery': ['papelería', 'lapiz', 'f'],
+  'shop=copyshop': ['copistería', 'impresora', 'f'],
+  'shop=books': ['librería', 'libro', 'f'],
+  'shop=newsagent': ['quiosco de prensa', 'libro', 'm'],
+  'shop=kiosk': ['quiosco', 'libro', 'm'],
+  'shop=tobacco': ['estanco', 'cigarro', 'm'],
+  'amenity=post_office': ['oficina de Correos', 'correo', 'f'],
+  'shop=watches': ['relojería', 'reloj', 'f'],
+  'craft=watchmaker': ['relojero', 'reloj', 'm'],
+  'shop=jewelry': ['joyería', 'brillo', 'f'],
+  'shop=chemist': ['droguería', 'gota', 'f'],
+  'amenity=pharmacy': ['farmacia', 'cruz', 'f'],
+  'shop=cosmetics': ['tienda de cosmética', 'brillo', 'f'],
+  'shop=perfumery': ['perfumería', 'brillo', 'f'],
+  'shop=paint': ['tienda de pinturas', 'pincel', 'f'],
+  'shop=trade': ['almacén profesional', 'herramienta', 'm'],
+  'shop=bathroom_furnishing': ['tienda de baños', 'gota', 'f'],
+  'shop=houseware': ['tienda de menaje', 'casa', 'f'],
+  'shop=furniture': ['tienda de muebles', 'casa', 'f'],
+  'shop=interior_decoration': ['tienda de decoración', 'casa', 'f'],
+  'shop=bed': ['tienda de descanso', 'cama', 'f'],
+  'shop=sewing': ['mercería', 'tijeras', 'f'],
+  'shop=haberdashery': ['mercería', 'tijeras', 'f'],
+  'shop=fabric': ['tienda de tejidos', 'tijeras', 'f'],
+  'craft=tailor': ['taller de arreglos', 'tijeras', 'm'],
+  'shop=tailor': ['taller de arreglos', 'tijeras', 'm'],
+  'shop=dry_cleaning': ['tintorería', 'camisa', 'f'],
+  'shop=laundry': ['lavandería', 'camisa', 'f'],
+  'shop=photo': ['tienda de fotografía', 'camara', 'f'],
+  'shop=bicycle': ['tienda de bicicletas', 'bici', 'f'],
+  'shop=sports': ['tienda de deportes', 'pelota', 'f'],
+  'shop=car_parts': ['tienda de recambios', 'coche', 'f'],
+  'shop=car_repair': ['taller mecánico', 'coche', 'm'],
+  'shop=motorcycle': ['tienda de motos', 'coche', 'f'],
+  'amenity=fuel': ['gasolinera', 'surtidor', 'f'],
+  'shop=locksmith': ['cerrajería', 'llave', 'f'],
+  'craft=key_cutter': ['copia de llaves', 'llave', 'f'],
+  'craft=shoemaker': ['zapatero', 'zapato', 'm'],
+  'shop=shoe_repair': ['zapatero', 'zapato', 'm'],
+  'shop=shoes': ['zapatería', 'zapato', 'f'],
+  'shop=clothes': ['tienda de ropa', 'camisa', 'f'],
+  'shop=bag': ['tienda de bolsos', 'bolso', 'f'],
+  'shop=leather': ['marroquinería', 'bolso', 'f'],
+  'shop=hearing_aids': ['centro auditivo', 'oido', 'm'],
+  'shop=optician': ['óptica', 'gafas', 'f'],
+  'shop=garden_centre': ['centro de jardinería', 'planta', 'm'],
+  'shop=florist': ['floristería', 'planta', 'f'],
+  'shop=pet': ['tienda de animales', 'pata', 'f'],
+  'shop=bakery': ['panadería', 'pan', 'f'],
+  'shop=pastry': ['pastelería', 'pan', 'f'],
+  'shop=greengrocer': ['frutería', 'fruta', 'f'],
+  'shop=butcher': ['carnicería', 'comida', 'f'],
+  'shop=seafood': ['pescadería', 'pez', 'f'],
+  'shop=wine': ['bodega', 'copa', 'f'],
+  'shop=alcohol': ['tienda de bebidas', 'copa', 'f'],
+  'shop=toys': ['juguetería', 'osito', 'f'],
+  'shop=games': ['tienda de juegos', 'osito', 'f'],
+  'shop=party': ['tienda de fiestas', 'fiesta', 'f'],
+  'shop=gift': ['tienda de regalos', 'regalo', 'f'],
+  'shop=musical_instrument': ['tienda de música', 'musica', 'f'],
+  'shop=music': ['tienda de discos', 'musica', 'f'],
+  'shop=baby_goods': ['tienda de bebés', 'bebe', 'f'],
+  'craft=electronics_repair': ['taller de reparación', 'herramienta', 'm'],
+  'shop=e-cigarette': ['tienda de vapeo', 'cigarro', 'f'],
+  'shop=lottery': ['administración de lotería', 'tienda', 'f'],
+  'shop=confectionery': ['tienda de golosinas', 'regalo', 'f'],
+  'shop=chocolate': ['chocolatería', 'regalo', 'f'],
+  'shop=coffee': ['tienda de café', 'copa', 'f'],
+  'shop=tea': ['tienda de té', 'copa', 'f'],
+  'shop=deli': ['charcutería', 'comida', 'f'],
+  'shop=cheese': ['quesería', 'comida', 'f'],
+  'shop=dairy': ['lechería', 'comida', 'f'],
+  'shop=frozen_food': ['tienda de congelados', 'carrito', 'f'],
+  'shop=health_food': ['tienda ecológica', 'fruta', 'f'],
+  'shop=spices': ['tienda de especias', 'comida', 'f'],
+  'shop=beverages': ['tienda de bebidas', 'copa', 'f'],
+  'shop=nuts': ['tienda de frutos secos', 'fruta', 'f'],
+  'shop=second_hand': ['tienda de segunda mano', 'tienda', 'f'],
+  'shop=charity': ['tienda solidaria', 'tienda', 'f'],
+  'shop=antiques': ['tienda de antigüedades', 'casa', 'f'],
+  'shop=craft': ['tienda de manualidades', 'pincel', 'f'],
+  'shop=art': ['galería de arte', 'pincel', 'f'],
+  'shop=frame': ['tienda de marcos', 'pincel', 'f'],
+  'shop=fishing': ['tienda de pesca', 'pez', 'f'],
+  'shop=outdoor': ['tienda de montaña', 'pelota', 'f'],
+  'shop=medical_supply': ['ortopedia', 'cruz', 'f'],
+  'shop=herbalist': ['herbolario', 'planta', 'm'],
+  'shop=nutrition_supplements': ['tienda de suplementos', 'cruz', 'f'],
+  'shop=hairdresser_supply': ['tienda de peluquería', 'brillo', 'f'],
+  'shop=curtain': ['tienda de cortinas', 'casa', 'f'],
+  'shop=carpet': ['tienda de alfombras', 'casa', 'f'],
+  'shop=tiles': ['tienda de azulejos', 'casa', 'f'],
+  'shop=kitchen': ['tienda de cocinas', 'casa', 'f'],
+  'shop=video_games': ['tienda de videojuegos', 'portatil', 'f'],
+  'shop=video': ['videoclub', 'portatil', 'm'],
+  'shop=anime': ['tienda de cómics', 'libro', 'f'],
+  'shop=ticket': ['venta de entradas', 'tienda', 'f'],
+  'shop=pawnbroker': ['casa de empeños', 'tienda', 'f'],
+  'shop=gas': ['tienda de gas', 'surtidor', 'f'],
+  'shop=hifi': ['tienda de sonido', 'musica', 'f'],
+  'shop=radiotechnics': ['tienda de componentes electrónicos', 'rayo', 'f'],
+  'shop=storage_rental': ['guardamuebles', 'casa', 'm'],
+  'shop=boutique': ['boutique', 'camisa', 'f'],
+  'shop=fashion_accessories': ['tienda de complementos', 'bolso', 'f'],
+  'shop=wool': ['tienda de lanas', 'tijeras', 'f'],
+  'shop=window_blind': ['tienda de persianas', 'casa', 'f'],
+  'shop=glaziery': ['cristalería', 'casa', 'f'],
+  'shop=doors': ['tienda de puertas', 'casa', 'f'],
+  'shop=garden_furniture': ['tienda de muebles de jardín', 'planta', 'f'],
+  'shop=hunting': ['armería', 'pelota', 'f'],
+  'shop=swimming_pool': ['tienda de piscinas', 'gota', 'f'],
+  'shop=water': ['tienda de agua', 'gota', 'f'],
+  'shop=ice_cream': ['heladería', 'copa', 'f'],
+  'shop=pasta': ['tienda de pasta fresca', 'comida', 'f'],
+  'shop=farm': ['tienda de productos de granja', 'fruta', 'f'],
+  'shop=perfume': ['perfumería', 'brillo', 'f'],
+  'shop=massage': ['tienda de masaje', 'brillo', 'f'],
+  'shop=printer_ink': ['tienda de tinta', 'impresora', 'f'],
+};
+
+// Si nada encaja: tiendas que venden un poco de todo.
+const TIENDAS_GENERALISTAS = {
+  'shop=variety_store': 0.5, 'shop=department_store': 0.5, 'shop=hardware': 0.4,
+  'shop=doityourself': 0.4, 'shop=supermarket': 0.3, 'shop=convenience': 0.2,
+};
+
+const PALABRAS_VACIAS = new Set(('a al con de del el en la las lo los mi me para por que se sin su un una unos unas y o ' +
+  'necesito busco quiero comprar donde dónde venden hay algo tienda tiendas ' +
+  'amb els les per vull necessito compro on botiga').split(' '));
+
+// =====================================================================
+// Estado y utilidades
+// =====================================================================
+const estado = {
+  pos: null,            // { lat, lon } de la persona
+  catalogo: [],
+  categorias: [],
+  terminos: [],         // nombres, sinónimos y palabras clave normalizados
+  fuseTerminos: null,   // solo para erratas
+  zona: null,           // { clave, elementos } tiendas descargadas
+  zonaPromesa: null,
+  consulta: null,       // lo que se está buscando ahora
+  vista: 'lista',
+};
+
+const $ = (sel) => document.querySelector(sel);
+
+function esc(texto) {
+  return String(texto).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
+}
+
+function normalizar(texto) {
+  return String(texto).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+}
+
+const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function infoTipo(tag) {
+  return TIPOS[tag] || ['tienda', 'tienda', 'f'];
+}
+
+function conArticulo(tag) {
+  const [nombre, , genero] = infoTipo(tag);
+  return `${{ m: 'un', f: 'una', p: 'unos' }[genero]} ${nombre}`;
+}
+
+// Tipo principal de una tienda (el que aparece en TIPOS, o su valor shop=)
+function tagDeTienda(t) {
+  for (const k of ['shop', 'amenity', 'craft']) {
+    if (t[k] && TIPOS[`${k}=${t[k]}`]) return `${k}=${t[k]}`;
+  }
+  return t.shop ? `shop=${t.shop}` : t.craft ? `craft=${t.craft}` : `amenity=${t.amenity}`;
+}
+
+// =====================================================================
+// Mapa
+// =====================================================================
+const mapa = L.map('mapa', { zoomControl: false }).setView(BARCELONA, 14);
+L.control.zoom({ position: 'bottomright' }).addTo(mapa);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>',
+}).addTo(mapa);
+const capaTiendas = L.layerGroup().addTo(mapa);
+const marcadores = new Map();
+let marcadorYo = null;
+let circuloRadio = null;
+
+// =====================================================================
+// 1. Ubicación
+// =====================================================================
+function fijarUbicacion(lat, lon, texto) {
+  estado.pos = { lat, lon };
+  $('#ubicacion-texto').textContent = texto;
+  $('#form-direccion').hidden = true;
+  const icono = L.divIcon({ className: '', html: '<div class="yo"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
+  if (!marcadorYo) {
+    marcadorYo = L.marker([lat, lon], { icon: icono, zIndexOffset: 1000 }).addTo(mapa).bindTooltip('Estás aquí');
+    circuloRadio = L.circle([lat, lon], {
+      radius: RADIO_M, color: '#0f766e', weight: 1.5, dashArray: '5 7', fillOpacity: 0.03,
+    }).addTo(mapa);
+  } else {
+    marcadorYo.setLatLng([lat, lon]);
+    circuloRadio.setLatLng([lat, lon]);
+  }
+  mapa.setView([lat, lon], 15);
+  prepararZona().catch(() => {}); // empieza a descargar las tiendas ya, antes de que busques (el error se muestra aparte)
+  if (estado.consulta) mostrarResultados();
+}
+
+function abrirDireccion(mensaje) {
+  if (mensaje) $('#ubicacion-texto').textContent = mensaje;
+  $('#form-direccion').hidden = false;
+  $('#direccion').focus();
+}
+
+function pedirGPS() {
+  if (!('geolocation' in navigator)) {
+    abrirDireccion('Ubicación sin indicar');
+    return;
+  }
+  $('#ubicacion-texto').textContent = 'Buscando tu ubicación…';
+  navigator.geolocation.getCurrentPosition(
+    (p) => fijarUbicacion(p.coords.latitude, p.coords.longitude, 'Tu ubicación actual'),
+    () => abrirDireccion('Ubicación sin indicar'),
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
+  );
+}
+
+// Nominatim: como máximo 1 petición por segundo (política de uso).
+// El navegador no deja cambiar el User-Agent; se identifica con el Referer de la página.
+let ultimaNominatim = 0;
+async function geocodificar(texto) {
+  const espera = ultimaNominatim + 1100 - Date.now();
+  if (espera > 0) await esperar(espera);
+  ultimaNominatim = Date.now();
+  const url = `${NOMINATIM_URL}?format=jsonv2&limit=1&addressdetails=1&countrycodes=es&accept-language=es&q=${encodeURIComponent(texto)}`;
+  const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error(`Nominatim respondió ${r.status}`);
+  const datos = await r.json();
+  return datos[0] || null;
+}
+
+function direccionCorta(lugar) {
+  const a = lugar.address || {};
+  const calle = [a.road || a.pedestrian || a.square, a.house_number].filter(Boolean).join(' ');
+  const ciudad = a.city || a.town || a.village || a.municipality;
+  return [calle || lugar.name, ciudad].filter(Boolean).join(', ') || lugar.display_name;
+}
+
+// Buscador de direcciones tipo Google Maps: sugerencias mientras escribes con
+// Photon (gratis, datos de OpenStreetMap). Si Photon falla, Nominatim.
+const PHOTON_URL = 'https://photon.komoot.io/api/';
+const ESPANA_BBOX = '-18.2,27.6,4.4,43.9';
+const dir = { lista: [], activa: -1, control: null, temporizador: 0 };
+
+// Muchas calles de Cataluña están en OSM con su nombre en catalán: si escribes
+// "plaza cataluña", también se prueba "plaça catalunya".
+const A_CATALAN = [[/\bc\/\s*/g, ''], [/\bcalle\b/g, 'carrer'], [/\bplaza\b/g, 'plaça'], [/\bavenida\b/g, 'avinguda'],
+  [/\bavda\.?\s*/g, 'avinguda '], [/\bpaseo\b/g, 'passeig'], [/\bcataluña\b/g, 'catalunya'], [/\bpasaje\b/g, 'passatge'],
+  [/\bronda\b/g, 'ronda'], [/\bgran via\b/g, 'gran via'], [/\bplazuela\b/g, 'placeta']];
+
+function variantes(texto) {
+  const t = texto.toLowerCase();
+  const sinPrefijo = t.replace(/\bc\/\s*/g, '').trim();
+  let cat = t;
+  for (const [re, por] of A_CATALAN) cat = cat.replace(re, por);
+  return [...new Set([sinPrefijo, cat.trim()])].filter(Boolean);
+}
+
+async function pedirPhoton(q, centro, senal) {
+  const url = `${PHOTON_URL}?q=${encodeURIComponent(q)}&limit=8&lat=${centro.lat}&lon=${centro.lon}` +
+    `&zoom=12&location_bias_scale=0.6&bbox=${ESPANA_BBOX}`;
+  const r = await fetch(url, { signal: senal });
+  if (!r.ok) throw new Error(`Photon respondió ${r.status}`);
+  return (await r.json()).features || [];
+}
+
+async function sugerirDirecciones(texto) {
+  dir.control?.abort();
+  dir.control = new AbortController();
+  const senal = AbortSignal.any([dir.control.signal, AbortSignal.timeout(8000)]);
+  const centro = estado.pos || { lat: BARCELONA[0], lon: BARCELONA[1] };
+  const respuestas = await Promise.allSettled(variantes(texto).map((q) => pedirPhoton(q, centro, senal)));
+  if (respuestas.every((r) => r.status === 'rejected')) throw respuestas[0].reason;
+  const features = respuestas.flatMap((r) => (r.status === 'fulfilled' ? r.value : []));
+
+  const vistos = new Set();
+  const lista = features.filter((f) => (f.properties || {}).countrycode === 'ES').map((f, orden) => {
+    const p = f.properties;
+    const calle = p.street && p.housenumber ? `${p.street} ${p.housenumber}` : null;
+    const principal = p.type === 'house' && calle ? calle : (p.name || calle || p.street || p.city || '');
+    const detalle = [p.name && calle && principal !== calle ? calle : null,
+      p.district && p.district !== p.city ? p.district : null, p.city || p.county, p.city ? null : p.state]
+      .filter((x) => x && x !== principal);
+    const [lon, lat] = f.geometry.coordinates;
+    const cerca = distanciaM(centro, { lat, lon }) < 30000;
+    return { principal, detalle: [...new Set(detalle)].join(', '), lat, lon, cerca, orden,
+      corta: [principal, p.city].filter(Boolean).join(', ') };
+  }).filter((s) => {
+    const k = s.principal + '|' + s.detalle;
+    if (!s.principal || vistos.has(k)) return false;
+    vistos.add(k);
+    return true;
+  });
+  // Primero lo que está cerca (como Google Maps); dentro de cada grupo, el orden de Photon
+  lista.sort((a, b) => (b.cerca - a.cerca) || (a.orden - b.orden));
+  return lista.slice(0, 6);
+}
+
+function pintarSugerenciasDir() {
+  const ul = $('#sugerencias-dir');
+  const input = $('#direccion');
+  ul.innerHTML = dir.lista.map((s, i) => `
+    <li id="dir-op-${i}" role="option" aria-selected="${i === dir.activa}" data-i="${i}">
+      ${svg('i-pin')}
+      <span><strong>${esc(s.principal)}</strong>${s.detalle ? `<small>${esc(s.detalle)}</small>` : ''}</span>
+    </li>`).join('');
+  ul.hidden = dir.lista.length === 0;
+  input.setAttribute('aria-expanded', String(!ul.hidden));
+  if (dir.activa >= 0) input.setAttribute('aria-activedescendant', `dir-op-${dir.activa}`);
+  else input.removeAttribute('aria-activedescendant');
+}
+
+function cerrarSugerenciasDir() {
+  dir.lista = [];
+  dir.activa = -1;
+  pintarSugerenciasDir();
+}
+
+function errorDireccion(texto) {
+  const p = $('#error-dir');
+  p.textContent = texto || '';
+  p.hidden = !texto;
+}
+
+function elegirDireccion(s) {
+  cerrarSugerenciasDir();
+  errorDireccion('');
+  $('#direccion').value = s.corta;
+  fijarUbicacion(s.lat, s.lon, s.corta);
+}
+
+$('#direccion').addEventListener('input', () => {
+  const texto = $('#direccion').value.trim();
+  errorDireccion('');
+  clearTimeout(dir.temporizador);
+  if (texto.length < 3) { dir.control?.abort(); cerrarSugerenciasDir(); return; }
+  dir.temporizador = setTimeout(async () => {
+    try {
+      dir.lista = await sugerirDirecciones(texto);
+      dir.activa = -1;
+      pintarSugerenciasDir();
+    } catch (err) {
+      if (err.name !== 'AbortError') cerrarSugerenciasDir();
+    }
+  }, 300);
+});
+
+$('#direccion').addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { cerrarSugerenciasDir(); return; }
+  if (!dir.lista.length || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+  e.preventDefault();
+  const n = dir.lista.length;
+  dir.activa = e.key === 'ArrowDown' ? (dir.activa + 1) % n : (dir.activa - 1 + n) % n;
+  pintarSugerenciasDir();
+});
+
+// pointerdown en vez de click: así el campo no pierde el foco antes de elegir
+$('#sugerencias-dir').addEventListener('pointerdown', (e) => {
+  const li = e.target.closest('li[data-i]');
+  if (!li) return;
+  e.preventDefault();
+  elegirDireccion(dir.lista[Number(li.dataset.i)]);
+});
+
+$('#direccion').addEventListener('blur', () => setTimeout(cerrarSugerenciasDir, 150));
+
+$('#form-direccion').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const texto = $('#direccion').value.trim();
+  if (!texto) { errorDireccion('Escribe una calle y un número, o el nombre de un sitio.'); return; }
+  if (dir.activa >= 0) { elegirDireccion(dir.lista[dir.activa]); return; }
+  clearTimeout(dir.temporizador);
+  const boton = $('#btn-direccion');
+  boton.disabled = true;
+  boton.textContent = '…';
+  try {
+    let lugar = null;
+    try {
+      lugar = (await sugerirDirecciones(texto))[0] || null;
+    } catch {
+      const n = await geocodificar(texto);
+      if (n) lugar = { lat: Number(n.lat), lon: Number(n.lon), corta: direccionCorta(n) };
+    }
+    if (lugar) elegirDireccion(lugar);
+    else errorDireccion('No encuentro esa dirección. Prueba con la calle y el número, sin abreviaturas.');
+  } catch {
+    errorDireccion('No se pudo buscar la dirección. Revisa la conexión y prueba otra vez.');
+  } finally {
+    boton.disabled = false;
+    boton.textContent = 'Usar';
+  }
+});
+$('#chip-ubicacion').addEventListener('click', () => {
+  const f = $('#form-direccion');
+  if (f.hidden) abrirDireccion(); else f.hidden = true;
+});
+$('#btn-gps').addEventListener('click', pedirGPS);
+
+// =====================================================================
+// 2. Tiendas de la zona: cuadrados preparados por GitHub o, si no hay, Overpass en directo
+// =====================================================================
+function claveZona(pos) {
+  const lat = (Math.round(pos.lat / CELDA) * CELDA).toFixed(3);
+  const lon = (Math.round(pos.lon / CELDA) * CELDA).toFixed(3);
+  return { clave: `zona|${lat}|${lon}`, lat: Number(lat), lon: Number(lon) };
+}
+
+function leerZonaGuardada(clave) {
+  try {
+    const c = JSON.parse(localStorage.getItem(clave));
+    if (c && Date.now() - c.t < CACHE_MS) return c.e;
+  } catch { /* caché corrupta: se ignora */ }
+  return null;
+}
+
+function guardarZona(clave, elementos) {
+  // Solo se guarda una zona: se borran las anteriores (y la caché del prototipo viejo).
+  for (let i = localStorage.length - 1; i >= 0; i--) {
+    const k = localStorage.key(i);
+    if (k && (k.startsWith('zona|') || k.startsWith('tiendas|'))) localStorage.removeItem(k);
+  }
+  try {
+    localStorage.setItem(clave, JSON.stringify({ t: Date.now(), e: elementos }));
+  } catch { /* almacenamiento lleno: se usa sin guardar */ }
+}
+
+// Se pide un recuadro (bbox), que Overpass resuelve mucho más rápido que un círculo;
+// el radio exacto de 1,5 km se aplica después, en el navegador.
+function consultaZona(lat, lon) {
+  const dLat = RADIO_ZONA_M / 111320;
+  const dLon = RADIO_ZONA_M / (111320 * Math.cos((lat * Math.PI) / 180));
+  const bbox = [lat - dLat, lon - dLon, lat + dLat, lon + dLon].map((n) => n.toFixed(5)).join(',');
+  return `[out:json][timeout:60][bbox:${bbox}];(
+    nwr["shop"];
+    nwr["amenity"~"^(pharmacy|post_office|fuel)$"];
+    nwr["craft"~"^(watchmaker|key_cutter|shoemaker|tailor|electronics_repair)$"];
+  );out center tags;`;
+}
+
+// Solo guardamos las etiquetas que la app usa, para ocupar poco.
+const TAGS_UTILES = ['name', 'brand', 'shop', 'amenity', 'craft', 'opening_hours', 'phone', 'contact:phone'];
+function compactar(x) {
+  const t = {};
+  for (const k of TAGS_UTILES) if (x.tags?.[k]) t[k] = x.tags[k];
+  return { id: `${x.type}/${x.id}`, lat: x.lat ?? x.center?.lat, lon: x.lon ?? x.center?.lon, tags: t };
+}
+
+// Prueba cada servidor; si todos fallan, espera cada vez más y vuelve a probar
+// (es lo que pide el propio Overpass cuando está saturado).
+const ESPERAS_ENTRE_RONDAS = [5000, 15000, 30000];
+
+async function pedirAOverpass(url, consulta) {
+  const r = await fetch(url, {
+    method: 'POST',
+    body: new URLSearchParams({ data: consulta }),
+    signal: AbortSignal.timeout(60000),
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const datos = JSON.parse(await r.text());                     // algunos errores llegan como HTML con código 200
+  if (!Array.isArray(datos.elements) || datos.remark) throw new Error('respuesta incompleta');
+  return datos.elements.map(compactar).filter((x) => x.lat != null && x.lon != null);
+}
+
+// Primero, los cuadrados que GitHub prepara cada semana (llegan en menos de un segundo).
+// Devuelve null si la zona no está preparada; entonces se pregunta a Overpass en directo.
+let indicePreparado;
+async function zonaPreparada(lat, lon) {
+  if (indicePreparado === undefined) {
+    indicePreparado = fetch('datos/tiendas/indice.json', { signal: AbortSignal.timeout(8000) })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  }
+  const indice = await indicePreparado;
+  if (!indice) return null;
+  const disponibles = new Set(indice.teselas);
+  const dLat = RADIO_ZONA_M / 111320;
+  const dLon = RADIO_ZONA_M / (111320 * Math.cos((lat * Math.PI) / 180));
+  const s = lat - dLat, n = lat + dLat, o = lon - dLon, e = lon + dLon;
+  const claves = [];
+  for (let i = Math.floor(s / TESELA); i <= Math.floor(n / TESELA); i++) {
+    for (let k = Math.floor(o / TESELA); k <= Math.floor(e / TESELA); k++) claves.push(`${i}_${k}`);
+  }
+  if (!claves.every((c) => disponibles.has(c))) return null;
+  try {
+    const partes = await Promise.all(claves.map((c) =>
+      fetch(`datos/tiendas/${c}.json?v=${indice.fecha}`, { signal: AbortSignal.timeout(15000) })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))));
+    return partes.flat().filter((x) => x.lat >= s && x.lat <= n && x.lon >= o && x.lon <= e);
+  } catch {
+    return null;
+  }
+}
+
+async function descargarZona(lat, lon, alAvisar) {
+  const preparada = await zonaPreparada(lat, lon);
+  if (preparada) return preparada;
+  const consulta = consultaZona(lat, lon);
+  for (let ronda = 0; ronda <= ESPERAS_ENTRE_RONDAS.length; ronda++) {
+    for (let i = 0; i < SERVIDORES_OVERPASS.length; i++) {
+      alAvisar({ ronda, servidor: i });
+      try {
+        return await pedirAOverpass(SERVIDORES_OVERPASS[i], consulta);
+      } catch { /* saturado, tiempo agotado o respuesta no válida: siguiente servidor */ }
+    }
+    const espera = ESPERAS_ENTRE_RONDAS[ronda];
+    if (espera) {
+      alAvisar({ ronda, esperando: espera / 1000 });
+      await esperar(espera);
+    }
+  }
+  throw new Error('Ningún servidor respondió');
+}
+
+function prepararZona() {
+  const { clave, lat, lon } = claveZona(estado.pos);
+  if (estado.zona?.clave === clave) return Promise.resolve(estado.zona);
+  if (estado.zonaPromesa?.clave === clave) return estado.zonaPromesa.promesa;
+
+  const guardada = leerZonaGuardada(clave);
+  if (guardada) {
+    estado.zona = { clave, elementos: guardada };
+    mostrarEstadoZona(null);
+    return Promise.resolve(estado.zona);
+  }
+
+  const promesa = descargarZona(lat, lon, (info) => mostrarEstadoZona('cargando', info))
+    .then((elementos) => {
+      guardarZona(clave, elementos);
+      if (estado.zonaPromesa?.clave === clave) {
+        estado.zona = { clave, elementos };
+        estado.zonaPromesa = null;
+        mostrarEstadoZona(null);
+      }
+      return { clave, elementos };
+    })
+    .catch((err) => {
+      if (estado.zonaPromesa?.clave === clave) {
+        estado.zonaPromesa = null;
+        mostrarEstadoZona('error');
+      }
+      throw err;
+    });
+  estado.zonaPromesa = { clave, promesa };
+  return promesa;
+}
+
+function mostrarEstadoZona(tipo, info = {}) {
+  const caja = $('#estado-zona');
+  if (!tipo) { caja.hidden = true; return; }
+  caja.hidden = false;
+  caja.classList.toggle('error', tipo === 'error');
+  if (tipo === 'cargando') {
+    const detalle = info.esperando
+      ? `Los servidores gratuitos están muy ocupados. Vuelvo a probar en ${info.esperando} s…`
+      : `Preparando las tiendas de tu zona${info.ronda ? ` (intento ${info.ronda + 1})` : ''}… Solo tarda la primera vez.`;
+    caja.innerHTML = `<span class="girando"></span><span>${detalle}</span>`;
+  } else {
+    caja.innerHTML = `<span>No se pudieron descargar las tiendas: los servidores gratuitos de OpenStreetMap están saturados.</span>
+      <button type="button" class="boton-enlace" id="btn-reintentar-zona">Reintentar</button>`;
+    $('#btn-reintentar-zona').addEventListener('click', () => {
+      prepararZona().catch(() => {});
+      if (estado.consulta) mostrarResultados();
+    });
+  }
+}
+
+// =====================================================================
+// 3. Entender lo que se busca (sin IA)
+//    1) catálogo de productos  2) diccionario por tipo de tienda
+//    3) nombre de una tienda   4) tiendas generalistas (suposición)
+// =====================================================================
+async function cargarDatos() {
+  const [catalogo, categorias] = await Promise.all([
+    fetch('catalogo.json').then((r) => r.json()),
+    fetch('categorias.json').then((r) => r.json()),
+  ]);
+  estado.catalogo = catalogo;
+  estado.categorias = categorias;
+  // Un "término" por cada nombre, sinónimo o palabra clave, normalizado (sin tildes, minúsculas).
+  estado.terminos = [
+    ...catalogo.flatMap((p) => [p.nombre, ...p.sinonimos].map((t) => ({ fuente: 'producto', item: p, texto: t }))),
+    ...categorias.flatMap((c) => c.palabras.map((t) => ({ fuente: 'categoria', item: c, texto: t }))),
+  ].map((t) => ({ ...t, norm: normalizar(t.texto).replace(/\s+/g, ' '), palabras: palabrasDe(t.texto) }));
+  // Fuse solo se usa para tolerar erratas ("tornilos", "silicoan").
+  estado.fuseTerminos = new Fuse(estado.terminos, {
+    keys: ['norm'], includeScore: true, ignoreDiacritics: true, threshold: 0.3, distance: 40,
+  });
+
+}
+
+function palabrasDe(texto) {
+  return normalizar(texto).split(/[^a-z0-9ñç·'-]+/).filter((p) => p.length >= 2 && !PALABRAS_VACIAS.has(p));
+}
+
+// ¿Son la misma palabra con como mucho una letra de diferencia? ("pilla" ≈ "pila", "tornilos" ≈ "tornillos")
+function casiIgual(a, b) {
+  if (a === b) return true;
+  if (Math.min(a.length, b.length) < 4 || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  let j = 0;
+  let cambios = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++cambios > 1) return false;
+    if (a.length > b.length) i++;
+    else if (b.length > a.length) j++;
+    else { i++; j++; }
+  }
+  return cambios + (a.length - i) + (b.length - j) <= 1;
+}
+
+// Puntuación de un término frente a lo escrito: cuenta las palabras que coinciden.
+// Vale si el término entero está en la búsqueda ("funda" en "funda para iphone")
+// o si toda la búsqueda está en el término ("pila boto" en "pila de boto").
+function puntuarTermino(q, palabrasQ, termino) {
+  if (termino.norm === q) return 10000;
+  const pt = termino.palabras;
+  if (!pt.length || !palabrasQ.length) return 0;
+  let suma = 0;
+  let todasQ = true;
+  for (const p of palabrasQ) {
+    if (pt.includes(p)) suma += 1;
+    else if (pt.some((x) => casiIgual(x, p))) suma += 0.8;
+    else todasQ = false;
+  }
+  const todoTermino = pt.every((x) => palabrasQ.some((p) => casiIgual(x, p)));
+  if (!suma || (!todasQ && !todoTermino)) return 0;
+  return suma * 100 + (todasQ && todoTermino ? 50 : 0);
+}
+
+// Gana la puntuación más alta; a igualdad, el catálogo (más concreto) y después el término de longitud más parecida.
+function mejorCoincidencia(texto) {
+  const q = normalizar(texto).replace(/\s+/g, ' ');
+  const palabrasQ = palabrasDe(texto);
+  let mejor = null;
+  for (const termino of estado.terminos) {
+    const puntos = puntuarTermino(q, palabrasQ, termino);
+    if (!puntos) continue;
+    const gana = !mejor || puntos > mejor.puntos || (puntos === mejor.puntos && (
+      (termino.fuente === 'producto' && mejor.fuente !== 'producto')
+      || (termino.fuente === mejor.fuente
+        && Math.abs(termino.norm.length - q.length) < Math.abs(mejor.norm.length - q.length))));
+    if (gana) mejor = { ...termino, puntos };
+  }
+  if (mejor) return mejor;
+
+  // Sin coincidencia exacta: erratas en la frase entera o en cada palabra (más estricto si es corta).
+  const umbral = (s) => (s.length < 5 ? 0.1 : s.length < 7 ? 0.2 : 0.3);
+  const candidatos = [q, ...palabrasQ.filter((p) => p !== q && p.length >= 4)]
+    .map((s) => ({ s, r: estado.fuseTerminos.search(s)[0] }))
+    .filter(({ s, r }) => r && r.score <= umbral(s))
+    .sort((a, b) => a.r.score - b.r.score || b.s.length - a.s.length);
+  return candidatos[0]?.r.item || null;
+}
+
+function interpretar(texto) {
+  const m = mejorCoincidencia(texto);
+  if (m?.fuente === 'producto') {
+    const p = m.item;
+    return { tipo: 'producto', clave: p.id, titulo: p.nombre, icono: iconoProducto(p), consejo: p.consejo, tiendas: p.tiendas };
+  }
+  const cat = m?.item;
+  if (cat) {
+    return { tipo: 'categoria', clave: `cat:${cat.id}`, titulo: capitalizar(texto), subtitulo: cat.nombre, icono: iconoProducto(cat), consejo: cat.consejo, tiendas: cat.tiendas };
+  }
+  return {
+    tipo: 'abierta', clave: `txt:${normalizar(texto)}`, titulo: capitalizar(texto), icono: 't-tienda', texto,
+    tiendas: TIENDAS_GENERALISTAS,
+    sugerencias: sugerenciasPara(texto),
+  };
+}
+
+function iconoProducto(p) {
+  const tag = Object.entries(p.tiendas).sort((a, b) => b[1] - a[1])[0][0];
+  return `t-${infoTipo(tag)[1]}`;
+}
+
+// Icono del sprite de index.html
+const svg = (id, clase = 'i') => `<svg class="${clase}" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+// "Mo-Fr 10:00-14:00; PH off" → "lu-vi 10:00-14:00 · festivos cerrado"
+const DIAS_OSM = { Mo: 'lu', Tu: 'ma', We: 'mi', Th: 'ju', Fr: 'vi', Sa: 'sá', Su: 'do', PH: 'festivos' };
+function horarioLegible(valor) {
+  return valor
+    .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g, (d) => DIAS_OSM[d])
+    .replace(/\b(off|closed)\b/gi, 'cerrado')
+    .replace(/24\/7/, 'todos los días, 24 h')
+    .replace(/\s*;\s*/g, ' · ')
+    .replace(/,(?=\d)/g, ', ');
+}
+
+function capitalizar(t) {
+  const s = t.trim();
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function sugerenciasPara(texto) {
+  const vistos = new Set();
+  const salida = [];
+  for (const r of estado.fuseTerminos.search(normalizar(texto), { limit: 30 })) {
+    if (r.score > 0.6) break;
+    if (vistos.has(r.item.item)) continue;
+    vistos.add(r.item.item);
+    salida.push(r.item.fuente === 'producto' ? r.item.item.nombre : r.item.texto);
+    if (salida.length === 3) break;
+  }
+  return salida;
+}
+
+// Tiendas cuyo nombre coincide con lo escrito (ej.: "Decathlon", "Mercadona")
+function tiendasPorNombre(texto, elementos) {
+  const q = normalizar(texto);
+  if (q.length < 3) return [];
+  return elementos.filter((el) => {
+    const nombre = normalizar(`${el.tags.name || ''} ${el.tags.brand || ''}`);
+    return nombre && (nombre.includes(q) || (q.length >= 5 && nombre.split(/\s+/).some((p) => p.startsWith(q))));
+  });
+}
+
+// =====================================================================
+// 4. Horario (opening_hours.js)
+// =====================================================================
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const hora = (d) => `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
+
+function leerHorario(el, ahora = new Date()) {
+  const valor = el.tags.opening_hours;
+  const desconocido = { texto: 'Horario desconocido', clase: 'desconocido', abierta: false };
+  if (!valor) return desconocido;
+  try {
+    const oh = new opening_hours(valor, {
+      // Festivos de Cataluña (el prototipo es para Barcelona). La librería espera «Cataluña».
+      lat: el.lat, lon: el.lon,
+      address: { country_code: 'es', state: 'Cataluña' },
+    });
+    if (oh.getUnknown(ahora)) return desconocido;
+    if (!oh.getState(ahora)) return { texto: 'Cerrado', clase: 'cerrado', abierta: false };
+    const cambio = oh.getNextChange(ahora);
+    let texto = 'Abierto 24 h';
+    if (cambio) {
+      const pronto = cambio.toDateString() === ahora.toDateString() || cambio - ahora < 12 * 3600 * 1000;
+      texto = pronto ? `Abierto hasta las ${hora(cambio)}` : `Abierto hasta el ${DIAS[cambio.getDay()]}`;
+    }
+    return { texto, clase: 'abierto', abierta: true };
+  } catch {
+    return desconocido;
+  }
+}
+
+// =====================================================================
+// 5. Puntuación
+// =====================================================================
+function distanciaM(a, b) {
+  const R = 6371000;
+  const rad = (g) => (g * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat);
+  const dLon = rad(b.lon - a.lon);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+function puntuar(el, prob, tag, motivo, consulta) {
+  const d = distanciaM(estado.pos, el);
+  if (d > RADIO_M) return null;
+  const cercania = Math.max(0, 1 - d / RADIO_M);
+  const horario = leerHorario(el);
+  const conf = leerConfirmacion(consulta.clave, el.id);
+  let puntos = prob * (0.3 + 0.7 * cercania);
+  if (horario.abierta) puntos *= 1.2;
+  if (conf === 'si') puntos *= 1.5;
+  if (conf === 'no') puntos *= 0.3;
+  return {
+    el, d, horario, conf, puntos, prob, tag, motivo,
+    minutos: Math.max(1, Math.round((d * 1.3) / (5000 / 60))),
+  };
+}
+
+function calcularResultados(consulta, elementos) {
+  // Tiendas cuyo nombre coincide: primero, con probabilidad máxima
+  const porNombre = (consulta.tipo === 'abierta' ? tiendasPorNombre(consulta.texto, elementos) : [])
+    .map((el) => puntuar(el, 1, tagDeTienda(el.tags), 'El nombre de la tienda coincide con tu búsqueda.', consulta))
+    .filter(Boolean);                          // solo las que están dentro del radio
+  if (porNombre.length) {
+    consulta.porNombre = true;
+    return porNombre;
+  }
+  consulta.porNombre = false;
+  const resultados = [];
+  for (const el of elementos) {
+    let mejor = null;
+    for (const [tag, p] of Object.entries(consulta.tiendas)) {
+      const [k, v] = tag.split('=');
+      if (el.tags[k] === v && (!mejor || p > mejor.p)) mejor = { tag, p };
+    }
+    if (!mejor) continue;
+    const motivo = consulta.tipo === 'abierta'
+      ? `Es ${conArticulo(mejor.tag)}: venden de todo un poco.`
+      : `Es ${conArticulo(mejor.tag)}: suelen tenerlo.`;
+    const r = puntuar(el, mejor.p, mejor.tag, motivo, consulta);
+    if (r) resultados.push(r);
+  }
+  return resultados;
+}
+
+// =====================================================================
+// Pantallas
+// =====================================================================
+function irAResultados() {
+  $('#inicio').hidden = true;
+  $('#resultados').hidden = false;
+  document.body.classList.add('con-resultados');
+}
+
+function irAInicio() {
+  estado.consulta = null;
+  $('#inicio').hidden = false;
+  $('#resultados').hidden = true;
+  document.body.classList.remove('con-resultados');
+  capaTiendas.clearLayers();
+}
+
+function pintarResumen(c) {
+  let html = `<div class="tarjeta resumen">
+    <div class="resumen-cab">
+      <div class="resumen-icono">${svg(c.icono)}</div>
+      <div>
+        <h2 class="resumen-titulo">${esc(c.titulo)}</h2>
+        ${c.subtitulo ? `<div class="resumen-sub">${esc(c.subtitulo)}</div>` : ''}
+      </div>
+    </div>`;
+  if (c.consejo) html += `<p class="consejo">${svg('i-idea')}<span>${esc(c.consejo)}</span></p>`;
+  if (c.tipo === 'abierta' && !c.porNombre) {
+    html += `<p class="suposicion">${svg('i-aviso')}<span>No sé con seguridad dónde venden «${esc(c.texto)}». Te enseño tiendas que venden de todo un poco.</span></p>`;
+    if (c.sugerencias?.length) {
+      html += `<div class="sugerencias">¿Buscabas…? ${c.sugerencias.map((s) =>
+        `<button type="button" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+    }
+  }
+  html += `<p class="aviso">${svg('i-info')}<span>Probabilidad estimada, no stock confirmado.</span></p></div>`;
+  $('#resumen').innerHTML = html;
+}
+
+async function buscar(texto) {
+  if (!estado.fuseTerminos) return;
+  $('#q').value = texto;
+  $('#q').blur();
+  estado.consulta = interpretar(texto);
+  irAResultados();
+  await mostrarResultados();
+}
+
+async function mostrarResultados() {
+  const consulta = estado.consulta;
+  pintarResumen(consulta);
+  $('#lista').innerHTML = '';
+  capaTiendas.clearLayers();
+
+  if (!estado.pos) {
+    $('#mensaje').innerHTML = '<div class="mensaje">Dime desde dónde buscas para enseñarte las tiendas cercanas.</div>';
+    abrirDireccion();
+    return;
+  }
+
+  $('#mensaje').innerHTML = '';
+  if (!estado.zona || estado.zona.clave !== claveZona(estado.pos).clave) {
+    $('#lista').innerHTML = '<li class="esqueleto"></li><li class="esqueleto"></li><li class="esqueleto"></li>';
+  }
+  let zona;
+  try {
+    zona = await prepararZona();
+  } catch {
+    if (estado.consulta !== consulta) return;
+    $('#lista').innerHTML = '';
+    $('#mensaje').innerHTML = `<div class="mensaje">Los servidores gratuitos de OpenStreetMap están saturados ahora mismo.<br>
+      <button type="button" class="boton boton-primario" id="btn-reintentar">Reintentar</button></div>`;
+    $('#btn-reintentar').addEventListener('click', mostrarResultados);
+    return;
+  }
+  if (estado.consulta !== consulta) return;   // mientras esperaba se buscó otra cosa
+  pintarResumen(consulta);                    // por si cambió (búsqueda por nombre)
+  pintarLista(calcularResultados(consulta, zona.elementos));
+}
+
+function textoDistancia(d) {
+  return d < 1000 ? `${Math.round(d / 10) * 10} m` : `${(d / 1000).toFixed(1).replace('.', ',')} km`;
+}
+
+function nivelProb(p) {
+  return p >= 0.75 ? ['alta', 'Probabilidad alta'] : p >= 0.45 ? ['media', 'Probabilidad media'] : ['baja', 'Probabilidad baja'];
+}
+
+function pintarLista(resultados) {
+  estado.resultados = resultados;
+  resultados.sort((a, b) => b.puntos - a.puntos);
+  const visibles = resultados.filter((r, i) => i < 25 || r.conf); // las marcadas se ven siempre, para poder desmarcarlas
+  capaTiendas.clearLayers();
+  marcadores.clear();
+
+  if (!visibles.length) {
+    $('#lista').innerHTML = '';
+    $('#mensaje').innerHTML = `<div class="mensaje">No hay tiendas de este tipo a menos de 1,5 km en OpenStreetMap.</div>`;
+    return;
+  }
+  $('#mensaje').innerHTML = `<p class="lista-cab">${resultados.length > visibles.length
+    ? `${visibles.length} de ${resultados.length} tiendas cercanas`
+    : `${visibles.length} ${visibles.length === 1 ? 'tienda cercana' : 'tiendas cercanas'}`} · de más a menos probable</p>`;
+
+  $('#lista').innerHTML = visibles.map((r, i) => {
+    const t = r.el.tags;
+    const [tipoNombre, icono] = infoTipo(r.tag);
+    const nombre = t.name || capitalizar(tipoNombre);
+    const tel = (t.phone || t['contact:phone'] || '').split(';')[0].trim();
+    const [nivel, nivelTexto] = nivelProb(r.prob);
+    return `<li class="tarjeta tienda" data-id="${esc(r.el.id)}">
+      <div class="tienda-icono">${svg(`t-${icono}`)}<span class="tienda-num" aria-label="Puesto ${i + 1}">${i + 1}</span></div>
+      <div class="tienda-cuerpo">
+        <h3 class="tienda-nombre">${esc(nombre)}</h3>
+        <div class="tienda-tipo">${esc(capitalizar(tipoNombre))}</div>
+        <div class="tienda-datos">
+          <span class="pastilla ${r.horario.clase}">${esc(r.horario.texto)}</span>
+          <span class="andando">${svg('i-andar')}${r.minutos} min · ${textoDistancia(r.d)}</span>
+        </div>
+        <div class="prob">
+          <div class="prob-barra ${nivel}"><i style="width:${Math.round(r.prob * 100)}%"></i></div>
+          <div class="prob-texto"><span><strong>${nivelTexto}</strong> · ${Math.round(r.prob * 100)} %</span></div>
+          <div class="prob-texto"><span>${esc(r.motivo)}</span></div>
+        </div>
+        ${t.opening_hours ? `<div class="horario-raw">Horario: ${esc(horarioLegible(t.opening_hours))}</div>` : ''}
+        <div class="acciones">
+          <a class="boton boton-primario boton-llegar" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/dir/?api=1&destination=${r.el.lat},${r.el.lon}&travelmode=walking">${svg('i-ruta')}Cómo llegar</a>
+          ${tel ? `<a class="boton boton-secundario" href="tel:${esc(tel.replace(/\s/g, ''))}" aria-label="Llamar al ${esc(tel)}">${svg('i-telefono')}Llamar</a>` : ''}
+        </div>
+        <div class="feedback">
+          <span class="feedback-pregunta">${r.conf === 'si' ? 'Marcaste que lo tenían' : r.conf === 'no' ? 'Marcaste que no lo tenían' : '¿Fuiste?'}</span>
+          <button type="button" data-conf="si" class="${r.conf === 'si' ? 'marcado-si' : ''}" aria-pressed="${r.conf === 'si'}">${svg('i-si')}Lo tenían</button>
+          <button type="button" data-conf="no" class="${r.conf === 'no' ? 'marcado-no' : ''}" aria-pressed="${r.conf === 'no'}">${svg('i-no')}No lo tenían</button>
+        </div>
+      </div>
+    </li>`;
+  }).join('');
+
+  const limites = L.latLngBounds([[estado.pos.lat, estado.pos.lon]]);
+  visibles.forEach((r, i) => {
+    const top = i < 3;
+    const tam = top ? 34 : 28;
+    const icono = L.divIcon({
+      className: '', html: `<div class="pin${top ? ' top' : ''}"><span>${i + 1}</span></div>`,
+      iconSize: [tam, tam], iconAnchor: [tam / 2, tam],
+    });
+    const m = L.marker([r.el.lat, r.el.lon], { icon: icono, zIndexOffset: top ? 500 - i : -i })
+      .bindTooltip(esc(r.el.tags.name || infoTipo(r.tag)[0]), { offset: [0, -tam] })
+      .on('click', () => seleccionar(r.el.id, true))
+      .addTo(capaTiendas);
+    marcadores.set(r.el.id, m);
+    if (i < 6) limites.extend([r.el.lat, r.el.lon]);
+  });
+  estado.limites = limites;
+  encuadrar();
+}
+
+// Encaja en el mapa tu posición y las mejores tiendas (si el mapa está oculto, se hace al mostrarlo).
+function encuadrar() {
+  if (!estado.limites || mapa.getSize().x === 0) return;
+  mapa.fitBounds(estado.limites, { padding: [40, 40], maxZoom: 17 });
+}
+
+function seleccionar(id, desdeMapa) {
+  document.querySelectorAll('.tienda.activa').forEach((x) => x.classList.remove('activa'));
+  document.querySelectorAll('.pin.activo').forEach((x) => x.classList.remove('activo'));
+  const li = document.querySelector(`.tienda[data-id="${CSS.escape(id)}"]`);
+  const m = marcadores.get(id);
+  m?.getElement()?.querySelector('.pin')?.classList.add('activo');
+  if (!li) return;
+  li.classList.add('activa');
+  if (desdeMapa) {
+    if (estado.vista === 'mapa' && innerWidth < 900) cambiarVista('lista');
+    li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } else if (m) {
+    mapa.panTo(m.getLatLng());
+    m.openTooltip();
+  }
+}
+
+// =====================================================================
+// 6. Confirmaciones locales
+// =====================================================================
+function leerConfirmaciones() {
+  try { return JSON.parse(localStorage.getItem('confirmaciones')) || {}; } catch { return {}; }
+}
+function leerConfirmacion(clave, tiendaId) {
+  return leerConfirmaciones()[`${clave}|${tiendaId}`] || null;
+}
+function guardarConfirmacion(clave, tiendaId, valor) {
+  const todas = leerConfirmaciones();
+  const k = `${clave}|${tiendaId}`;
+  if (todas[k] === valor) delete todas[k];   // pulsar otra vez lo desmarca
+  else todas[k] = valor;
+  localStorage.setItem('confirmaciones', JSON.stringify(todas));
+}
+
+// =====================================================================
+// Eventos
+// =====================================================================
+$('#form-busqueda').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const texto = $('#q').value.trim();
+  if (texto) buscar(texto);
+});
+$('#q').addEventListener('search', () => { if (!$('#q').value) irAInicio(); }); // al borrar con la ✕
+
+document.addEventListener('click', (e) => {
+  const chip = e.target.closest('button[data-q]');
+  if (chip) buscar(chip.dataset.q);
+});
+
+$('#lista').addEventListener('click', (e) => {
+  const li = e.target.closest('.tienda');
+  if (!li) return;
+  const boton = e.target.closest('button[data-conf]');
+  if (boton) {
+    guardarConfirmacion(estado.consulta.clave, li.dataset.id, boton.dataset.conf);
+    pintarLista(estado.zona ? calcularResultados(estado.consulta, estado.zona.elementos) : estado.resultados);
+    seleccionar(li.dataset.id, false);
+    document.querySelector(`.tienda[data-id="${CSS.escape(li.dataset.id)}"]`)?.scrollIntoView({ block: 'center' });
+    return;
+  }
+  if (e.target.closest('a')) return;
+  seleccionar(li.dataset.id, false);
+});
+
+function cambiarVista(vista) {
+  estado.vista = vista;
+  document.body.classList.toggle('vista-mapa', vista === 'mapa');
+  document.querySelectorAll('.vistas button').forEach((b) => {
+    const activa = b.dataset.vista === vista;
+    b.classList.toggle('activa', activa);
+    b.setAttribute('aria-selected', activa);
+  });
+  if (vista === 'mapa') setTimeout(() => { mapa.invalidateSize(); encuadrar(); }, 0);
+}
+document.querySelector('.vistas').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-vista]');
+  if (b) cambiarVista(b.dataset.vista);
+});
+addEventListener('resize', () => mapa.invalidateSize());
+
+// =====================================================================
+// Arranque
+// =====================================================================
+cargarDatos().catch(() => {
+  $('#inicio').insertAdjacentHTML('afterbegin', '<p class="suposicion">No se pudieron cargar los datos de la app. Recarga la página.</p>');
+});
+pedirGPS();

@@ -1,0 +1,4 @@
+# Los datos de tiendas los genera GitHub cada semana: no se guardan en el repositorio
+datos/
+# Solo para las pruebas locales de Claude
+.claude/
