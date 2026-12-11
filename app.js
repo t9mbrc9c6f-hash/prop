@@ -158,7 +158,8 @@ const TIENDAS_GENERALISTAS = {
 
 const PALABRAS_VACIAS = new Set(('a al con de del el en la las lo los mi me para por que se sin su un una unos unas y o ' +
   'necesito busco quiero comprar donde dónde venden hay algo tienda tiendas ' +
-  'amb els les per vull necessito compro on botiga').split(' '));
+  'amb els les per vull necessito compro on botiga ' +
+  'the an for of to my some need buy where le du des pour une je mon ma').split(' '));
 
 // =====================================================================
 // Estado y utilidades
@@ -702,11 +703,11 @@ function interpretar(texto) {
   const m = mejorCoincidencia(texto);
   if (m?.fuente === 'producto') {
     const p = m.item;
-    return { tipo: 'producto', clave: p.id, titulo: p.nombre, icono: iconoProducto(p), consejo: p.consejo, tiendas: p.tiendas };
+    return { tipo: 'producto', clave: p.id, titulo: p.nombre, icono: iconoProducto(p), consejo: p.consejo, tiendas: p.tiendas, foto: p.foto || null };
   }
   const cat = m?.item;
   if (cat) {
-    return { tipo: 'categoria', clave: `cat:${cat.id}`, titulo: capitalizar(texto), subtitulo: cat.nombre, icono: iconoProducto(cat), consejo: cat.consejo, tiendas: cat.tiendas };
+    return { tipo: 'categoria', clave: `cat:${cat.id}`, titulo: capitalizar(texto), subtitulo: cat.nombre, icono: iconoProducto(cat), consejo: cat.consejo, tiendas: cat.tiendas, palabraFoto: m.texto };
   }
   return {
     tipo: 'abierta', clave: `txt:${normalizar(texto)}`, titulo: capitalizar(texto), icono: 't-tienda', texto,
@@ -750,6 +751,97 @@ function sugerenciasPara(texto) {
     if (salida.length === 3) break;
   }
   return salida;
+}
+
+// ---------------------------------------------------------------------
+// Otros idiomas: si no se entiende lo escrito, se traduce al castellano con
+// MyMemory (gratis, sin clave; unas 5.000 letras al día por dispositivo) y se
+// vuelve a interpretar. Las traducciones se guardan en el móvil.
+// ---------------------------------------------------------------------
+const MYMEMORY_URL = 'https://api.mymemory.translated.net/get';
+
+function leerGuardado(clave) {
+  try { return JSON.parse(localStorage.getItem(clave)); } catch { return null; }
+}
+function guardar(clave, valor) {
+  try { localStorage.setItem(clave, JSON.stringify(valor)); } catch { /* sin espacio: no pasa nada */ }
+}
+
+async function traducir(texto) {
+  const clave = `trad|${normalizar(texto)}`;
+  const guardada = leerGuardado(clave);
+  if (guardada) return guardada.t;
+  try {
+    const url = `${MYMEMORY_URL}?q=${encodeURIComponent(texto.slice(0, 200))}&langpair=autodetect|es`;
+    const r = await fetch(url, { signal: AbortSignal.timeout(6000) });
+    const d = await r.json();
+    let t = String(d?.responseData?.translatedText || '').trim();
+    // Avisos del servicio (límite diario, idioma no detectado…) vienen en mayúsculas en el propio texto.
+    if (Number(d?.responseStatus) !== 200 || /MYMEMORY|PLEASE SELECT|QUERY LENGTH|INVALID/i.test(t)) return null;
+    t = t.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+    const util = t && normalizar(t) !== normalizar(texto) ? t : '';
+    guardar(clave, { t: util });
+    return util;
+  } catch {
+    return null;   // sin conexión o servicio caído: se sigue sin traducir
+  }
+}
+
+// ---------------------------------------------------------------------
+// Foto del objeto (Wikimedia Commons). Los productos del catálogo llevan su
+// foto elegida a mano; para lo demás se busca en Wikidata un objeto cuyo
+// nombre coincida exactamente con la palabra entendida.
+// ---------------------------------------------------------------------
+const WIKIDATA_URL = 'https://www.wikidata.org/w/api.php';
+// Descripciones que delatan que no es un objeto (un pueblo, un grupo de música…)
+const NO_ES_OBJETO = new RegExp([
+  'municipio', 'localidad', 'ciudad', 'pueblo', 'comuna', 'apellido', 'nombre propio', 'grupo musical', 'álbum', 'canción',
+  'película', 'serie de', 'empresa', 'restaurante', 'desambiguación', 'estación de', 'personaje', 'novela', 'revista',
+  'especie', 'género de', 'molusco', 'caracol', 'taxón', 'municion', 'munición', 'armas? de fuego', 'alguien que', 'persona que', 'intermediario', 'propietario', 'curso de agua', 'montaña',
+  '\\b(municipality|village|town|city|surname|family name|given name|band|album|song|film|company|restaurant|disambiguation|railway station|character|river|mountain|genus|species|ammunition|firearm|weapon)\\b',
+].join('|'), 'i');
+
+function urlFoto(archivo, ancho = 160) {
+  return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(archivo)}?width=${ancho}`;
+}
+
+async function pedirWikidata(params) {
+  const url = `${WIKIDATA_URL}?${new URLSearchParams({ ...params, format: 'json', origin: '*' })}`;
+  const r = await fetch(url, { signal: AbortSignal.timeout(6000) });
+  if (!r.ok) throw new Error(`Wikidata ${r.status}`);
+  return r.json();
+}
+
+async function fotoDePalabra(palabra) {
+  const clave = `foto|${normalizar(palabra)}`;
+  const guardada = leerGuardado(clave);
+  if (guardada) return guardada.f;
+  const objetivo = normalizar(palabra).replace(/\s+/g, ' ');
+  let archivo = '';
+  for (const idioma of ['es', 'en', 'ca', 'fr']) {
+    const d = await pedirWikidata({
+      action: 'wbsearchentities', search: palabra, language: idioma, uselang: 'es', type: 'item', limit: '7',
+    });
+    const ids = (d.search || [])
+      .filter((r) => normalizar(r.match?.text || '').replace(/\s+/g, ' ') === objetivo && !NO_ES_OBJETO.test(r.description || ''))
+      .map((r) => r.id);
+    if (!ids.length) continue;
+    const e = await pedirWikidata({ action: 'wbgetentities', ids: ids.join('|'), props: 'claims' });
+    const id = ids.find((i) => e.entities?.[i]?.claims?.P18);
+    if (id) { archivo = e.entities[id].claims.P18[0].mainsnak.datavalue.value; break; }
+  }
+  guardar(clave, { f: archivo });
+  return archivo;
+}
+
+async function cargarFoto(consulta) {
+  if (consulta.foto || !consulta.palabraFoto) return;
+  try {
+    const archivo = await fotoDePalabra(consulta.palabraFoto);
+    if (!archivo) return;
+    consulta.foto = archivo;
+    if (estado.consulta === consulta) pintarResumen(consulta);
+  } catch { /* sin foto: se queda el icono */ }
 }
 
 // Tiendas cuyo nombre coincide con lo escrito (ej.: "Decathlon", "Mercadona")
@@ -865,15 +957,26 @@ function irAInicio() {
 }
 
 function pintarResumen(c) {
+  const visual = c.foto
+    ? `<a class="resumen-foto" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c.foto)}" target="_blank" rel="noopener"
+         title="Foto: Wikimedia Commons"><img src="${urlFoto(c.foto)}" alt="Foto de ${esc(c.titulo)}" width="64" height="64"></a>`
+    : `<div class="resumen-icono">${svg(c.icono)}</div>`;
   let html = `<div class="tarjeta resumen">
     <div class="resumen-cab">
-      <div class="resumen-icono">${svg(c.icono)}</div>
+      ${visual}
       <div>
         <h2 class="resumen-titulo">${esc(c.titulo)}</h2>
+        ${c.traduccion ? `<div class="resumen-traduccion">Entendido como «${esc(c.traduccion)}»</div>` : ''}
         ${c.subtitulo ? `<div class="resumen-sub">${esc(c.subtitulo)}</div>` : ''}
+        ${c.foto ? '<div class="resumen-credito">¿Es esto? · Foto: Wikimedia Commons</div>' : ''}
       </div>
     </div>`;
   if (c.consejo) html += `<p class="consejo">${svg('i-idea')}<span>${esc(c.consejo)}</span></p>`;
+  if (c.tipo === 'traduciendo') {
+    html += `<p class="aviso">${svg('i-info')}<span>No lo reconozco en castellano: lo estoy traduciendo…</span></p></div>`;
+    $('#resumen').innerHTML = html;
+    return;
+  }
   if (c.tipo === 'abierta' && !c.porNombre) {
     html += `<p class="suposicion">${svg('i-aviso')}<span>No sé con seguridad dónde venden «${esc(c.texto)}». Te enseño tiendas que venden de todo un poco.</span></p>`;
     if (c.sugerencias?.length) {
@@ -883,14 +986,36 @@ function pintarResumen(c) {
   }
   html += `<p class="aviso">${svg('i-info')}<span>Probabilidad estimada, no stock confirmado.</span></p></div>`;
   $('#resumen').innerHTML = html;
+  // Si la foto no carga, vuelve el icono
+  $('#resumen .resumen-foto img')?.addEventListener('error', () => {
+    c.foto = null;
+    c.palabraFoto = null;
+    if (estado.consulta === c) pintarResumen(c);
+  }, { once: true });
 }
 
 async function buscar(texto) {
   if (!estado.fuseTerminos) return;
   $('#q').value = texto;
   $('#q').blur();
-  estado.consulta = interpretar(texto);
+  let consulta = interpretar(texto);
+  // ¿Otro idioma? Se traduce solo si no se entiende y no es el nombre de una tienda cercana.
+  if (consulta.tipo === 'abierta' && !(estado.zona && tiendasPorNombre(texto, estado.zona.elementos).length)) {
+    estado.consulta = consulta;
+    irAResultados();
+    pintarResumen({ ...consulta, tipo: 'traduciendo' });
+    $('#lista').innerHTML = '<li class="esqueleto"></li><li class="esqueleto"></li>';
+    const traduccion = await traducir(texto);
+    if (estado.consulta !== consulta) return;           // mientras tanto se buscó otra cosa
+    const otra = traduccion ? interpretar(traduccion) : null;
+    if (otra && otra.tipo !== 'abierta') {
+      const entendido = traduccion.charAt(0).toLowerCase() + traduccion.slice(1);
+      consulta = { ...otra, traduccion: entendido, titulo: otra.tipo === 'producto' ? otra.titulo : capitalizar(texto) };
+    }
+  }
+  estado.consulta = consulta;
   irAResultados();
+  cargarFoto(consulta);
   await mostrarResultados();
 }
 
@@ -922,8 +1047,9 @@ async function mostrarResultados() {
     return;
   }
   if (estado.consulta !== consulta) return;   // mientras esperaba se buscó otra cosa
+  const resultados = calcularResultados(consulta, zona.elementos);
   pintarResumen(consulta);                    // por si cambió (búsqueda por nombre)
-  pintarLista(calcularResultados(consulta, zona.elementos));
+  pintarLista(resultados);
 }
 
 function textoDistancia(d) {

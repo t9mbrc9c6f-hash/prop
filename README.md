@@ -25,6 +25,16 @@ probable encontrarlo. Sin backend, sin claves, sin coste.
 Gana la coincidencia que cubre más palabras de la búsqueda. Tolera una letra de diferencia
 en palabras de 4 letras o más ("tornilos", "pilla"), y para erratas mayores usa Fuse.js.
 
+**Otros idiomas.** El catálogo y el diccionario incluyen castellano, catalán, inglés y francés
+("spoon", "cullera", "cuillère" → cuchara). Si escribes en otro idioma ("Löffel", "ложка") o algo
+que no reconoce, la app lo traduce al castellano con MyMemory y vuelve a interpretarlo; arriba
+aparece «Entendido como «cuchara»». No se traduce si coincide con el nombre de una tienda cercana.
+
+**Foto del objeto.** Los 53 productos del catálogo llevan una foto de Wikimedia Commons elegida a
+mano (campo `foto` de `catalogo.json`). Para lo demás, la app busca en Wikidata un objeto cuyo
+nombre coincida exactamente con la palabra entendida y descarta pueblos, apellidos, especies,
+empresas, etc. Si no hay una foto fiable, se queda el icono.
+
 ## Velocidad
 
 **Barcelona y alrededores** (de Esplugues y Cornellà a Badalona): cada lunes, GitHub descarga
@@ -85,6 +95,10 @@ así que la app usa Overpass en directo.
   el nombre del proyecto. En la app, solo fuera de la zona preparada: una descarga por zona cada
   7 días, con reintentos espaciados.
 - **Teselas OSM**: con atribución visible.
+- **MyMemory** (traductor gratuito, sin clave): solo cuando no se entiende lo escrito. Unas 5.000
+  letras al día por dispositivo; cada traducción se guarda en el móvil y no se vuelve a pedir.
+- **Wikidata / Wikimedia Commons**: una búsqueda por palabra nueva, guardada en el móvil. Las fotos
+  llevan el crédito «Foto: Wikimedia Commons» y enlazan a su página con autor y licencia.
 
 ## Derechos
 

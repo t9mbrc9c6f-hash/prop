@@ -2,372 +2,425 @@
   {
     "id": "pila-cr2032",
     "nombre": "Pila de botón 3V (CR2032 / CR2025 / CR2016)",
-    "sinonimos": ["pila plana 3V", "pila botón", "pila de botón", "pila plana", "CR2032", "CR2025", "CR2016", "pila de litio 3V", "pila mando garaje", "pila llave coche", "pila de botó", "pila plana 3 volts"],
+    "sinonimos": ["pila plana 3V", "pila botón", "pila de botón", "pila plana", "CR2032", "CR2025", "CR2016", "pila de litio 3V", "pila mando garaje", "pila llave coche", "pila de botó", "pila plana 3 volts", "coin battery", "button battery", "coin cell", "3v battery", "pile bouton", "pile plate"],
     "consejo": "Mira el código grabado en la pila vieja (CR2032, CR2025…): los dos últimos dígitos son el grosor y no son intercambiables.",
-    "tiendas": {"shop=electronics": 0.9, "shop=hardware": 0.8, "craft=watchmaker": 0.7, "shop=watches": 0.7, "shop=variety_store": 0.6, "shop=photo": 0.5, "shop=supermarket": 0.4, "shop=chemist": 0.4, "shop=convenience": 0.3}
+    "tiendas": {"shop=electronics": 0.9, "shop=hardware": 0.8, "craft=watchmaker": 0.7, "shop=watches": 0.7, "shop=variety_store": 0.6, "shop=photo": 0.5, "shop=supermarket": 0.4, "shop=chemist": 0.4, "shop=convenience": 0.3},
+    "foto": "CR2032 battery, KTS-2728.jpg"
   },
   {
     "id": "pila-reloj",
     "nombre": "Pila de reloj (botón pequeña: SR626, LR44…)",
-    "sinonimos": ["pila reloj", "pila de rellotge", "LR44", "AG13", "SR626SW", "377", "SR44", "pila botón pequeña", "pila de calculadora"],
+    "sinonimos": ["pila reloj", "pila de rellotge", "LR44", "AG13", "SR626SW", "377", "SR44", "pila botón pequeña", "pila de calculadora", "watch battery", "pile de montre"],
     "consejo": "Lleva la pila vieja o el reloj: hay decenas de tamaños y en la relojería te la cambian al momento.",
-    "tiendas": {"craft=watchmaker": 0.95, "shop=watches": 0.9, "shop=electronics": 0.6, "shop=variety_store": 0.5, "shop=hardware": 0.4, "shop=photo": 0.3}
+    "tiendas": {"craft=watchmaker": 0.95, "shop=watches": 0.9, "shop=electronics": 0.6, "shop=variety_store": 0.5, "shop=hardware": 0.4, "shop=photo": 0.3},
+    "foto": "Coin-cells.jpg"
   },
   {
     "id": "pila-audifono",
     "nombre": "Pilas de audífono (10, 312, 13, 675)",
-    "sinonimos": ["pila audífono", "pilas audifono", "PR44", "PR41", "pila 312", "pila 675", "pila d'audiòfon"],
+    "sinonimos": ["pila audífono", "pilas audifono", "PR44", "PR41", "pila 312", "pila 675", "pila d'audiòfon", "hearing aid battery", "pile auditive"],
     "consejo": "El número y el color de la pegatina (amarillo 10, marrón 312, naranja 13, azul 675) indican el tamaño.",
-    "tiendas": {"shop=hearing_aids": 0.95, "amenity=pharmacy": 0.7, "shop=optician": 0.6, "shop=electronics": 0.3, "shop=chemist": 0.2}
+    "tiendas": {"shop=hearing_aids": 0.95, "amenity=pharmacy": 0.7, "shop=optician": 0.6, "shop=electronics": 0.3, "shop=chemist": 0.2},
+    "foto": "Coin-cells.jpg"
   },
   {
     "id": "pilas-aa",
     "nombre": "Pilas AA (LR6)",
-    "sinonimos": ["pilas AA", "pila AA", "pilas normales", "LR6", "pila doble A", "pilas de 1,5V", "piles AA", "pila mitjana"],
+    "sinonimos": ["pilas AA", "pila AA", "pilas normales", "LR6", "pila doble A", "pilas de 1,5V", "piles AA", "pila mitjana", "aa battery", "aa batteries", "double a batteries", "pile aa"],
     "consejo": "Las alcalinas sirven para casi todo; para mandos y juguetes que gastan mucho compensan las recargables.",
-    "tiendas": {"shop=supermarket": 0.95, "shop=variety_store": 0.9, "shop=electronics": 0.85, "shop=convenience": 0.8, "shop=hardware": 0.8, "shop=chemist": 0.6, "shop=stationery": 0.5, "shop=newsagent": 0.4, "shop=kiosk": 0.4}
+    "tiendas": {"shop=supermarket": 0.95, "shop=variety_store": 0.9, "shop=electronics": 0.85, "shop=convenience": 0.8, "shop=hardware": 0.8, "shop=chemist": 0.6, "shop=stationery": 0.5, "shop=newsagent": 0.4, "shop=kiosk": 0.4},
+    "foto": "02 - Single Energizer Battery.jpg"
   },
   {
     "id": "pilas-aaa",
     "nombre": "Pilas AAA (LR03)",
-    "sinonimos": ["pilas AAA", "pila AAA", "LR03", "pila triple A", "pilas pequeñas", "pilas finas", "piles AAA", "pila petita"],
+    "sinonimos": ["pilas AAA", "pila AAA", "LR03", "pila triple A", "pilas pequeñas", "pilas finas", "piles AAA", "pila petita", "aaa battery", "aaa batteries", "triple a batteries", "pile aaa"],
     "consejo": "Las AAA son más finas que las AA; compara con la vieja antes de comprar.",
-    "tiendas": {"shop=supermarket": 0.95, "shop=variety_store": 0.9, "shop=electronics": 0.85, "shop=convenience": 0.8, "shop=hardware": 0.8, "shop=chemist": 0.6, "shop=stationery": 0.5, "shop=newsagent": 0.4, "shop=kiosk": 0.4}
+    "tiendas": {"shop=supermarket": 0.95, "shop=variety_store": 0.9, "shop=electronics": 0.85, "shop=convenience": 0.8, "shop=hardware": 0.8, "shop=chemist": 0.6, "shop=stationery": 0.5, "shop=newsagent": 0.4, "shop=kiosk": 0.4},
+    "foto": "AAA Alkaline IMGP6972 wp.jpg"
   },
   {
     "id": "pila-9v",
     "nombre": "Pila de 9V (cuadrada)",
-    "sinonimos": ["pila 9V", "pila cuadrada", "6LR61", "pila petaca", "pila detector de humo", "pila de 9 volts", "pila quadrada"],
+    "sinonimos": ["pila 9V", "pila cuadrada", "6LR61", "pila petaca", "pila detector de humo", "pila de 9 volts", "pila quadrada", "9v battery", "pile 9v"],
     "consejo": "Si es para un detector de humo, la alcalina dura más que la de zinc-carbón.",
-    "tiendas": {"shop=electronics": 0.9, "shop=hardware": 0.8, "shop=variety_store": 0.7, "shop=supermarket": 0.6, "shop=convenience": 0.4}
+    "tiendas": {"shop=electronics": 0.9, "shop=hardware": 0.8, "shop=variety_store": 0.7, "shop=supermarket": 0.6, "shop=convenience": 0.4},
+    "foto": "Duracell 9 Volt 0849.jpg"
   },
   {
     "id": "pilas-recargables",
     "nombre": "Pilas recargables y cargador",
-    "sinonimos": ["pilas recargables", "baterías recargables", "NiMH", "cargador de pilas", "piles recarregables", "carregador de piles"],
+    "sinonimos": ["pilas recargables", "baterías recargables", "NiMH", "cargador de pilas", "piles recarregables", "carregador de piles", "rechargeable batteries", "battery charger", "piles rechargeables", "chargeur de piles"],
     "consejo": "Busca las de baja autodescarga (LSD): mantienen la carga meses guardadas.",
-    "tiendas": {"shop=electronics": 0.85, "shop=hardware": 0.5, "shop=variety_store": 0.5, "shop=supermarket": 0.4, "shop=department_store": 0.6, "shop=photo": 0.4}
+    "tiendas": {"shop=electronics": 0.85, "shop=hardware": 0.5, "shop=variety_store": 0.5, "shop=supermarket": 0.4, "shop=department_store": 0.6, "shop=photo": 0.4},
+    "foto": "IKEA LADDA rechargeable AA-batteries.jpg"
   },
   {
     "id": "bombilla-e27",
     "nombre": "Bombilla LED E27 (rosca gruesa)",
-    "sinonimos": ["bombilla", "bombilla normal", "bombilla rosca gorda", "E27", "bombilla LED", "bombeta", "bombeta E27", "lámpara LED"],
+    "sinonimos": ["bombilla", "bombilla normal", "bombilla rosca gorda", "E27", "bombilla LED", "bombeta", "bombeta E27", "lámpara LED", "light bulb", "led bulb", "e27 bulb", "ampoule", "ampoule led"],
     "consejo": "Fíjate en los lúmenes (unos 800 lm equivalen a 60 W) y en el tono: 2700 K es cálida, 4000 K neutra.",
-    "tiendas": {"shop=lighting": 0.95, "shop=hardware": 0.9, "shop=doityourself": 0.9, "shop=electrical": 0.9, "shop=variety_store": 0.8, "shop=supermarket": 0.6, "shop=electronics": 0.4, "shop=convenience": 0.3}
+    "tiendas": {"shop=lighting": 0.95, "shop=hardware": 0.9, "shop=doityourself": 0.9, "shop=electrical": 0.9, "shop=variety_store": 0.8, "shop=supermarket": 0.6, "shop=electronics": 0.4, "shop=convenience": 0.3},
+    "foto": "Led-lampa.jpg"
   },
   {
     "id": "bombilla-e14",
     "nombre": "Bombilla E14 (rosca fina)",
-    "sinonimos": ["bombilla rosca fina", "bombilla rosca pequeña", "E14", "bombilla vela", "bombilla de lámpara de mesa", "bombeta E14", "rosca petita"],
+    "sinonimos": ["bombilla rosca fina", "bombilla rosca pequeña", "E14", "bombilla vela", "bombilla de lámpara de mesa", "bombeta E14", "rosca petita", "small light bulb", "e14 bulb", "ampoule e14"],
     "consejo": "La E14 es la rosca estrecha de lámparas de mesa y campanas; mide el casquillo si dudas.",
-    "tiendas": {"shop=lighting": 0.9, "shop=hardware": 0.85, "shop=doityourself": 0.9, "shop=electrical": 0.85, "shop=variety_store": 0.7, "shop=supermarket": 0.5}
+    "tiendas": {"shop=lighting": 0.9, "shop=hardware": 0.85, "shop=doityourself": 0.9, "shop=electrical": 0.85, "shop=variety_store": 0.7, "shop=supermarket": 0.5},
+    "foto": "LED 3W clear candle bulb energy saving silver.JPG"
   },
   {
     "id": "bombilla-gu10",
     "nombre": "Bombilla GU10 / dicroica (foco empotrado)",
-    "sinonimos": ["GU10", "MR16", "GU5.3", "dicroica", "halógena", "foco empotrado", "ojo de buey", "bombeta dicroica"],
+    "sinonimos": ["GU10", "MR16", "GU5.3", "dicroica", "halógena", "foco empotrado", "ojo de buey", "bombeta dicroica", "gu10 bulb", "spotlight bulb", "ampoule gu10"],
     "consejo": "GU10 tiene dos patillas con tope y va a 230 V; MR16/GU5.3 tiene patillas finas y va a 12 V. No son intercambiables.",
-    "tiendas": {"shop=lighting": 0.9, "shop=electrical": 0.9, "shop=doityourself": 0.9, "shop=hardware": 0.85, "shop=variety_store": 0.6, "shop=supermarket": 0.3}
+    "tiendas": {"shop=lighting": 0.9, "shop=electrical": 0.9, "shop=doityourself": 0.9, "shop=hardware": 0.85, "shop=variety_store": 0.6, "shop=supermarket": 0.3},
+    "foto": "LED acme GU10.JPG"
   },
   {
     "id": "bombilla-nevera",
     "nombre": "Bombilla de nevera u horno",
-    "sinonimos": ["bombilla nevera", "bombilla horno", "bombilla frigorífico", "bombilla campana extractora", "bombeta nevera", "bombeta forn"],
+    "sinonimos": ["bombilla nevera", "bombilla horno", "bombilla frigorífico", "bombilla campana extractora", "bombeta nevera", "bombeta forn", "fridge bulb", "oven bulb", "ampoule de frigo", "ampoule de four"],
     "consejo": "Las de horno deben aguantar 300 °C; no pongas una normal.",
-    "tiendas": {"shop=electrical": 0.75, "shop=hardware": 0.7, "shop=lighting": 0.6, "shop=doityourself": 0.7, "shop=variety_store": 0.5, "shop=houseware": 0.3, "shop=supermarket": 0.3}
+    "tiendas": {"shop=electrical": 0.75, "shop=hardware": 0.7, "shop=lighting": 0.6, "shop=doityourself": 0.7, "shop=variety_store": 0.5, "shop=houseware": 0.3, "shop=supermarket": 0.3},
+    "foto": "Gluehlampe 01 KMJ.jpg"
   },
   {
     "id": "tubo-fluorescente",
     "nombre": "Tubo fluorescente o tubo LED (T8)",
-    "sinonimos": ["fluorescente", "tubo LED", "tubo fluorescente", "T8", "cebador", "fluorescent", "tub LED"],
+    "sinonimos": ["fluorescente", "tubo LED", "tubo fluorescente", "T8", "cebador", "fluorescent", "tub LED", "fluorescent tube", "led tube", "tube fluorescent"],
     "consejo": "Mide la longitud (60, 120 o 150 cm). Para pasar a LED quizá haya que quitar el cebador.",
-    "tiendas": {"shop=electrical": 0.9, "shop=lighting": 0.8, "shop=doityourself": 0.8, "shop=hardware": 0.6}
+    "tiendas": {"shop=electrical": 0.9, "shop=lighting": 0.8, "shop=doityourself": 0.8, "shop=hardware": 0.6},
+    "foto": "Linear fluorescent lamps T5 T8 T12.jpg"
   },
   {
     "id": "tornillos",
     "nombre": "Tornillos",
-    "sinonimos": ["tornillo", "tornillos madera", "tornillería", "cargols", "cargol", "tirafondos", "tornillo rosca chapa"],
+    "sinonimos": ["tornillo", "tornillos madera", "tornillería", "cargols", "cargol", "tirafondos", "tornillo rosca chapa", "screws", "screw", "vis"],
     "consejo": "Lleva un tornillo de muestra: en la ferretería los venden sueltos y comparan medida y rosca.",
-    "tiendas": {"shop=hardware": 0.95, "shop=doityourself": 0.95, "shop=trade": 0.5, "shop=variety_store": 0.6}
+    "tiendas": {"shop=hardware": 0.95, "shop=doityourself": 0.95, "shop=trade": 0.5, "shop=variety_store": 0.6},
+    "foto": "Ŝraŭbo m6.jpg"
   },
   {
     "id": "tacos",
     "nombre": "Tacos de pared",
-    "sinonimos": ["tacos", "taco fischer", "tacos pared", "anclaje", "tacs", "taco pladur", "anclaje pladur"],
+    "sinonimos": ["tacos", "taco fischer", "tacos pared", "anclaje", "tacs", "taco pladur", "anclaje pladur", "wall plugs", "rawl plugs", "anchors", "chevilles"],
     "consejo": "El taco depende de la pared: ladrillo, hormigón y pladur llevan tacos distintos.",
-    "tiendas": {"shop=hardware": 0.95, "shop=doityourself": 0.95, "shop=trade": 0.5, "shop=variety_store": 0.6}
+    "tiendas": {"shop=hardware": 0.95, "shop=doityourself": 0.95, "shop=trade": 0.5, "shop=variety_store": 0.6},
+    "foto": "Fischer Universaldübel UX 10 aus Biowerkstoff-8365.jpg"
   },
   {
     "id": "clavos",
     "nombre": "Clavos y alcayatas",
-    "sinonimos": ["clavo", "clavos", "puntas", "alcayata", "escarpia", "claus", "clau", "punta de acer"],
+    "sinonimos": ["clavo", "clavos", "puntas", "alcayata", "escarpia", "claus", "clau", "punta de acer", "nails", "hooks", "clous", "crochets"],
     "consejo": "Para colgar cuadros en pared dura usa clavos de acero o alcayatas con taco.",
-    "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.9, "shop=variety_store": 0.6}
+    "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.9, "shop=variety_store": 0.6},
+    "foto": "Nails.jpg"
   },
   {
     "id": "tuercas",
     "nombre": "Tuercas, arandelas y pernos",
-    "sinonimos": ["tuerca", "arandela", "perno", "varilla roscada", "femella", "volandera", "pern", "rosca métrica"],
+    "sinonimos": ["tuerca", "arandela", "perno", "varilla roscada", "femella", "volandera", "pern", "rosca métrica", "nuts and bolts", "washers", "bolts", "écrous", "boulons", "rondelles"],
     "consejo": "Lleva la pieza o mide el diámetro (M6, M8…): las roscas métricas y en pulgadas no encajan.",
-    "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.85, "shop=trade": 0.5, "shop=car_parts": 0.3, "shop=bicycle": 0.2}
+    "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.85, "shop=trade": 0.5, "shop=car_parts": 0.3, "shop=bicycle": 0.2},
+    "foto": "Bolts,Nuts & Washers.jpg"
   },
   {
     "id": "tubo-pvc",
     "nombre": "Tubo de PVC de desagüe (32, 40, 50 mm)",
-    "sinonimos": ["tubo PVC", "tubo PVC 40 mm", "tubería PVC", "tubo desagüe", "codo PVC", "manguito PVC", "tub de PVC", "canonada PVC"],
+    "sinonimos": ["tubo PVC", "tubo PVC 40 mm", "tubería PVC", "tubo desagüe", "codo PVC", "manguito PVC", "tub de PVC", "canonada PVC", "pvc pipe", "drain pipe", "tuyau pvc"],
     "consejo": "Mide el diámetro exterior y, si puedes, lleva un trozo. Los tubos de presión y los de desagüe no son iguales.",
-    "tiendas": {"shop=doityourself": 0.9, "shop=trade": 0.85, "shop=hardware": 0.7, "shop=bathroom_furnishing": 0.4}
+    "tiendas": {"shop=doityourself": 0.9, "shop=trade": 0.85, "shop=hardware": 0.7, "shop=bathroom_furnishing": 0.4},
+    "foto": "PVC pipes, Reaghan - geograph.org.uk - 6579844.jpg"
   },
   {
     "id": "cola-pvc",
     "nombre": "Pegamento para PVC",
-    "sinonimos": ["cola PVC", "adhesivo PVC", "tangit", "pegamento tubería", "cola per PVC", "limpiador PVC"],
+    "sinonimos": ["cola PVC", "adhesivo PVC", "tangit", "pegamento tubería", "cola per PVC", "limpiador PVC", "pvc glue", "pvc cement", "colle pvc"],
     "consejo": "Limpia las dos piezas con limpiador de PVC antes de pegar; si no, la unión puede gotear.",
-    "tiendas": {"shop=doityourself": 0.9, "shop=trade": 0.8, "shop=hardware": 0.8}
+    "tiendas": {"shop=doityourself": 0.9, "shop=trade": 0.8, "shop=hardware": 0.8},
+    "foto": "Glue primer and.jpg"
   },
   {
     "id": "junta-grifo",
     "nombre": "Junta o zapata de grifo",
-    "sinonimos": ["junta grifo", "goma grifo", "zapata grifo", "grifo gotea", "junta tórica", "arandela de goma", "junta aixeta", "aixeta degota"],
+    "sinonimos": ["junta grifo", "goma grifo", "zapata grifo", "grifo gotea", "junta tórica", "arandela de goma", "junta aixeta", "aixeta degota", "tap washer", "faucet washer", "joint de robinet"],
     "consejo": "Cierra la llave de paso, desmonta la pieza y llévala a la tienda para encontrar la misma medida.",
-    "tiendas": {"shop=hardware": 0.85, "shop=doityourself": 0.85, "shop=trade": 0.7, "shop=bathroom_furnishing": 0.5}
+    "tiendas": {"shop=hardware": 0.85, "shop=doityourself": 0.85, "shop=trade": 0.7, "shop=bathroom_furnishing": 0.5},
+    "foto": "Rubber washer.jpg"
   },
   {
     "id": "silicona",
     "nombre": "Silicona selladora",
-    "sinonimos": ["silicona", "silicona sanitaria", "silicona blanca", "silicona transparente", "masilla", "sellador", "silicona baño", "pistola silicona"],
+    "sinonimos": ["silicona", "silicona sanitaria", "silicona blanca", "silicona transparente", "masilla", "sellador", "silicona baño", "pistola silicona", "silicone sealant", "sealant", "silicone", "mastic silicone"],
     "consejo": "Para baño y cocina, compra silicona sanitaria antimoho. El cartucho necesita pistola.",
-    "tiendas": {"shop=doityourself": 0.95, "shop=hardware": 0.9, "shop=paint": 0.6, "shop=variety_store": 0.5, "shop=chemist": 0.4, "shop=trade": 0.6}
+    "tiendas": {"shop=doityourself": 0.95, "shop=hardware": 0.9, "shop=paint": 0.6, "shop=variety_store": 0.5, "shop=chemist": 0.4, "shop=trade": 0.6},
+    "foto": "Caulking.jpg"
   },
   {
     "id": "pegamento-instantaneo",
     "nombre": "Pegamento instantáneo (Super Glue)",
-    "sinonimos": ["super glue", "superglue", "loctite", "cianoacrilato", "pegamento rápido", "pegamento instantáneo", "cola ràpida", "cola instantània"],
+    "sinonimos": ["super glue", "superglue", "loctite", "cianoacrilato", "pegamento rápido", "pegamento instantáneo", "cola ràpida", "cola instantània", "instant glue", "glue", "colle forte", "super glu", "colle"],
     "consejo": "El formato gel no gotea y va mejor en superficies verticales o porosas.",
-    "tiendas": {"shop=hardware": 0.85, "shop=variety_store": 0.85, "shop=doityourself": 0.8, "shop=stationery": 0.7, "shop=supermarket": 0.6, "shop=convenience": 0.5, "shop=chemist": 0.5, "shop=newsagent": 0.4}
+    "tiendas": {"shop=hardware": 0.85, "shop=variety_store": 0.85, "shop=doityourself": 0.8, "shop=stationery": 0.7, "shop=supermarket": 0.6, "shop=convenience": 0.5, "shop=chemist": 0.5, "shop=newsagent": 0.4},
+    "foto": "Bolt super glue.jpg"
   },
   {
     "id": "cola-blanca",
     "nombre": "Cola blanca (de carpintero)",
-    "sinonimos": ["cola blanca", "cola de carpintero", "cola vinílica", "cola madera", "cola de fusta", "cola blanca escolar"],
+    "sinonimos": ["cola blanca", "cola de carpintero", "cola vinílica", "cola madera", "cola de fusta", "cola blanca escolar", "pva glue", "wood glue", "white glue", "colle blanche", "colle à bois"],
     "consejo": "Para madera, sujeta las piezas con pinzas al menos una hora mientras seca.",
-    "tiendas": {"shop=doityourself": 0.85, "shop=hardware": 0.8, "shop=stationery": 0.8, "shop=variety_store": 0.7}
+    "tiendas": {"shop=doityourself": 0.85, "shop=hardware": 0.8, "shop=stationery": 0.8, "shop=variety_store": 0.7},
+    "foto": "Wood glue.jpg"
   },
   {
     "id": "pegamento-barra",
     "nombre": "Pegamento de barra",
-    "sinonimos": ["pritt", "barra adhesiva", "pegamento de barra", "pegamento papel", "cola de barra", "pegament de barra"],
+    "sinonimos": ["pritt", "barra adhesiva", "pegamento de barra", "pegamento papel", "cola de barra", "pegament de barra", "glue stick", "bâton de colle", "colle en bâton"],
     "consejo": "Las barras grandes salen más baratas por gramo y duran más sin secarse si las tapas bien.",
-    "tiendas": {"shop=stationery": 0.95, "shop=variety_store": 0.8, "shop=supermarket": 0.5, "shop=newsagent": 0.5, "shop=books": 0.4, "shop=convenience": 0.3}
+    "tiendas": {"shop=stationery": 0.95, "shop=variety_store": 0.8, "shop=supermarket": 0.5, "shop=newsagent": 0.5, "shop=books": 0.4, "shop=convenience": 0.3},
+    "foto": "Stick Glue (51999232280).jpg"
   },
   {
     "id": "cinta-americana",
     "nombre": "Cinta americana",
-    "sinonimos": ["cinta americana", "cinta gris", "duct tape", "cinta plateada", "cinta americana negra", "cinta de tela"],
+    "sinonimos": ["cinta americana", "cinta gris", "duct tape", "cinta plateada", "cinta americana negra", "cinta de tela", "gaffer tape", "ruban adhésif toilé"],
     "consejo": "Si la vas a usar fuera, búscala resistente al agua.",
-    "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.9, "shop=variety_store": 0.8, "shop=stationery": 0.3, "shop=supermarket": 0.3}
+    "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.9, "shop=variety_store": 0.8, "shop=stationery": 0.3, "shop=supermarket": 0.3},
+    "foto": "Duct-tape.jpg"
   },
   {
     "id": "cinta-aislante",
     "nombre": "Cinta aislante",
-    "sinonimos": ["cinta aislante", "cinta eléctrica", "cinta de electricista", "cinta aïllant", "cinta negra"],
+    "sinonimos": ["cinta aislante", "cinta eléctrica", "cinta de electricista", "cinta aïllant", "cinta negra", "electrical tape", "insulating tape", "ruban isolant", "chatterton"],
     "consejo": "Es para aislar empalmes pequeños; para algo serio mejor usa regletas de conexión.",
-    "tiendas": {"shop=hardware": 0.9, "shop=electrical": 0.9, "shop=doityourself": 0.9, "shop=variety_store": 0.7, "shop=electronics": 0.5}
+    "tiendas": {"shop=hardware": 0.9, "shop=electrical": 0.9, "shop=doityourself": 0.9, "shop=variety_store": 0.7, "shop=electronics": 0.5},
+    "foto": "Electrical-tape black.jpg"
   },
   {
     "id": "celo",
     "nombre": "Celo (cinta adhesiva transparente)",
-    "sinonimos": ["celo", "cinta adhesiva", "cinta transparente", "fixo", "cel·lo", "papel cello", "cinta d'embalar", "cinta de embalar"],
+    "sinonimos": ["celo", "cinta adhesiva", "cinta transparente", "fixo", "cel·lo", "papel cello", "cinta d'embalar", "cinta de embalar", "sticky tape", "scotch tape", "adhesive tape", "tape", "scotch", "ruban adhésif"],
     "consejo": "Para cajas usa cinta de embalar ancha; el celo normal se despega con el peso.",
-    "tiendas": {"shop=stationery": 0.95, "shop=variety_store": 0.85, "shop=supermarket": 0.5, "shop=newsagent": 0.5, "shop=hardware": 0.5, "shop=convenience": 0.4}
+    "tiendas": {"shop=stationery": 0.95, "shop=variety_store": 0.85, "shop=supermarket": 0.5, "shop=newsagent": 0.5, "shop=hardware": 0.5, "shop=convenience": 0.4},
+    "foto": "Sticky tape.jpg"
   },
   {
     "id": "bridas",
     "nombre": "Bridas de plástico",
-    "sinonimos": ["bridas", "brida", "cincho", "abrazadera de plástico", "brides", "lazo de plástico", "tie wrap"],
+    "sinonimos": ["bridas", "brida", "cincho", "abrazadera de plástico", "brides", "lazo de plástico", "tie wrap", "cable ties", "zip ties", "colliers de serrage", "serre-câbles"],
     "consejo": "Las negras aguantan mejor el sol que las blancas.",
-    "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.9, "shop=electrical": 0.8, "shop=variety_store": 0.8, "shop=electronics": 0.5}
+    "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.9, "shop=electrical": 0.8, "shop=variety_store": 0.8, "shop=electronics": 0.5},
+    "foto": "Cable ties.jpg"
   },
   {
     "id": "candado",
     "nombre": "Candado",
-    "sinonimos": ["candado", "cadenat", "candau", "candado taquilla", "candado combinación", "cadena bici"],
+    "sinonimos": ["candado", "cadenat", "candau", "candado taquilla", "candado combinación", "cadena bici", "padlock", "cadenas"],
     "consejo": "Para bici compra un candado en U o de cadena gruesa: los de cable se cortan en segundos.",
-    "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.85, "shop=variety_store": 0.7, "shop=locksmith": 0.6, "shop=bicycle": 0.5, "shop=sports": 0.4}
+    "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.85, "shop=variety_store": 0.7, "shop=locksmith": 0.6, "shop=bicycle": 0.5, "shop=sports": 0.4},
+    "foto": "Padlock klódka ubt.JPG"
   },
   {
     "id": "copia-llave",
     "nombre": "Copia de llave",
-    "sinonimos": ["copia llave", "duplicado llave", "hacer una llave", "copiar llave", "còpia de clau", "fer una clau", "llave"],
+    "sinonimos": ["copia llave", "duplicado llave", "hacer una llave", "copiar llave", "còpia de clau", "fer una clau", "llave", "key copy", "key cutting", "spare key", "double de clé"],
     "consejo": "Las llaves de seguridad con tarjeta solo se copian presentando la tarjeta y a veces en tiendas concretas.",
-    "tiendas": {"craft=key_cutter": 0.95, "shop=locksmith": 0.95, "craft=shoemaker": 0.7, "shop=hardware": 0.6, "shop=doityourself": 0.4}
+    "tiendas": {"craft=key_cutter": 0.95, "shop=locksmith": 0.95, "craft=shoemaker": 0.7, "shop=hardware": 0.6, "shop=doityourself": 0.4},
+    "foto": "Padlock klódka ubt.JPG"
   },
   {
     "id": "lija",
     "nombre": "Papel de lija",
-    "sinonimos": ["lija", "papel de lija", "paper de vidre", "lijar", "esponja abrasiva", "grano 120"],
+    "sinonimos": ["lija", "papel de lija", "paper de vidre", "lijar", "esponja abrasiva", "grano 120", "sandpaper", "papier de verre"],
     "consejo": "El número es el grano: 80 es basto, 120 es medio y 240 sirve para acabados finos.",
-    "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.9, "shop=paint": 0.8}
+    "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.9, "shop=paint": 0.8},
+    "foto": "Schleifpapier verschiedene Sorten.jpg"
   },
   {
     "id": "pintura-spray",
     "nombre": "Pintura en spray",
-    "sinonimos": ["spray", "pintura spray", "aerosol pintura", "esprai", "pintura en aerosol", "spray negro"],
+    "sinonimos": ["spray", "pintura spray", "aerosol pintura", "esprai", "pintura en aerosol", "spray negro", "spray paint", "peinture en spray", "bombe de peinture"],
     "consejo": "Si es para metal o plástico, compra imprimación específica: si no, se pela.",
-    "tiendas": {"shop=paint": 0.9, "shop=doityourself": 0.9, "shop=hardware": 0.8, "shop=variety_store": 0.5, "shop=car_parts": 0.4}
+    "tiendas": {"shop=paint": 0.9, "shop=doityourself": 0.9, "shop=hardware": 0.8, "shop=variety_store": 0.5, "shop=car_parts": 0.4},
+    "foto": "Cans of Spray paint (45290577254).jpg"
   },
   {
     "id": "cable-usb-c",
     "nombre": "Cable USB-C",
-    "sinonimos": ["cable USB C", "cable tipo C", "cable cargador", "cable móvil", "cable usb", "USB-C", "cable de càrrega"],
+    "sinonimos": ["cable USB C", "cable tipo C", "cable cargador", "cable móvil", "cable usb", "USB-C", "cable de càrrega", "usb c cable", "usb-c cable", "type c cable", "câble usb c"],
     "consejo": "Comprueba qué extremo necesitas (USB-A o USB-C al otro lado) y si te importa la carga rápida.",
-    "tiendas": {"shop=mobile_phone": 0.9, "shop=electronics": 0.9, "shop=computer": 0.85, "shop=variety_store": 0.7, "shop=department_store": 0.6, "shop=supermarket": 0.4, "shop=convenience": 0.3}
+    "tiendas": {"shop=mobile_phone": 0.9, "shop=electronics": 0.9, "shop=computer": 0.85, "shop=variety_store": 0.7, "shop=department_store": 0.6, "shop=supermarket": 0.4, "shop=convenience": 0.3},
+    "foto": "USB-C cable 2017 A.jpg"
   },
   {
     "id": "cable-lightning",
     "nombre": "Cable Lightning (iPhone)",
-    "sinonimos": ["cable iPhone", "lightning", "cable Apple", "cargador iPhone", "cable iphone antic"],
+    "sinonimos": ["cable iPhone", "lightning", "cable Apple", "cargador iPhone", "cable iphone antic", "lightning cable", "iphone cable", "iphone charger cable", "câble lightning", "câble iphone"],
     "consejo": "Los iPhone desde el 15 usan USB-C; Lightning es para modelos anteriores.",
-    "tiendas": {"shop=mobile_phone": 0.85, "shop=electronics": 0.8, "shop=computer": 0.7, "shop=variety_store": 0.6, "shop=department_store": 0.5}
+    "tiendas": {"shop=mobile_phone": 0.85, "shop=electronics": 0.8, "shop=computer": 0.7, "shop=variety_store": 0.6, "shop=department_store": 0.5},
+    "foto": "Lightning Cable (51826100650).jpg"
   },
   {
     "id": "cargador-movil",
     "nombre": "Cargador de móvil (enchufe USB)",
-    "sinonimos": ["cargador", "cargador móvil", "cargador USB", "adaptador USB enchufe", "carregador", "carregador mòbil", "cargador rápido"],
+    "sinonimos": ["cargador", "cargador móvil", "cargador USB", "adaptador USB enchufe", "carregador", "carregador mòbil", "cargador rápido", "phone charger", "charger", "mobile charger", "wall charger", "iphone charger", "chargeur", "chargeur de téléphone"],
     "consejo": "Mira los vatios que admite tu móvil; un cargador de 20 W o más suele bastar para carga rápida.",
-    "tiendas": {"shop=mobile_phone": 0.9, "shop=electronics": 0.85, "shop=computer": 0.7, "shop=variety_store": 0.7, "shop=department_store": 0.6, "shop=supermarket": 0.3}
+    "tiendas": {"shop=mobile_phone": 0.9, "shop=electronics": 0.85, "shop=computer": 0.7, "shop=variety_store": 0.7, "shop=department_store": 0.6, "shop=supermarket": 0.3},
+    "foto": "USB power adapter for Apple iPod, Model A1205, by Foxlink Technology Ltd-1048.jpg"
   },
   {
     "id": "cable-hdmi",
     "nombre": "Cable HDMI",
-    "sinonimos": ["HDMI", "cable HDMI", "cable tele", "cable televisión", "cable monitor", "cable tv"],
+    "sinonimos": ["HDMI", "cable HDMI", "cable tele", "cable televisión", "cable monitor", "cable tv", "hdmi cable", "câble hdmi"],
     "consejo": "Para 4K a 60 Hz basta un HDMI \"High Speed\"; para 120 Hz busca \"Ultra High Speed\".",
-    "tiendas": {"shop=computer": 0.9, "shop=electronics": 0.85, "shop=department_store": 0.5, "shop=variety_store": 0.4, "shop=mobile_phone": 0.3}
+    "tiendas": {"shop=computer": 0.9, "shop=electronics": 0.85, "shop=department_store": 0.5, "shop=variety_store": 0.4, "shop=mobile_phone": 0.3},
+    "foto": "HDMI-Connector.jpg"
   },
   {
     "id": "regleta",
     "nombre": "Regleta / alargador",
-    "sinonimos": ["regleta", "alargador", "alargo", "ladrón", "base múltiple", "allargador", "lladre", "enchufe múltiple"],
+    "sinonimos": ["regleta", "alargador", "alargo", "ladrón", "base múltiple", "allargador", "lladre", "enchufe múltiple", "power strip", "extension lead", "multi plug", "multiprise"],
     "consejo": "Comprueba la potencia máxima: estufas y hornos no deben ir en regletas baratas.",
-    "tiendas": {"shop=hardware": 0.9, "shop=electrical": 0.9, "shop=doityourself": 0.9, "shop=variety_store": 0.8, "shop=electronics": 0.6, "shop=supermarket": 0.4}
+    "tiendas": {"shop=hardware": 0.9, "shop=electrical": 0.9, "shop=doityourself": 0.9, "shop=variety_store": 0.8, "shop=electronics": 0.6, "shop=supermarket": 0.4},
+    "foto": "Pikendusjuhe.jpg"
   },
   {
     "id": "adaptador-viaje",
     "nombre": "Adaptador de enchufe de viaje",
-    "sinonimos": ["adaptador enchufe", "adaptador viaje", "adaptador UK", "adaptador inglés", "adaptador americano", "adaptador de corrent", "enchufe inglés"],
+    "sinonimos": ["adaptador enchufe", "adaptador viaje", "adaptador UK", "adaptador inglés", "adaptador americano", "adaptador de corrent", "enchufe inglés", "travel adapter", "plug adapter", "uk adapter", "us adapter", "adaptateur de voyage", "adaptateur prise"],
     "consejo": "Reino Unido usa el tipo G y EE. UU. los tipos A y B; un adaptador universal sirve para casi todo.",
-    "tiendas": {"shop=electronics": 0.7, "shop=variety_store": 0.6, "shop=hardware": 0.6, "shop=electrical": 0.5, "shop=department_store": 0.5, "shop=mobile_phone": 0.3}
+    "tiendas": {"shop=electronics": 0.7, "shop=variety_store": 0.6, "shop=hardware": 0.6, "shop=electrical": 0.5, "shop=department_store": 0.5, "shop=mobile_phone": 0.3},
+    "foto": "Two AC Converter Adapters.jpg"
   },
   {
     "id": "enchufe-interruptor",
     "nombre": "Enchufe o interruptor de pared",
-    "sinonimos": ["enchufe", "interruptor", "base de enchufe", "mecanismo", "endoll", "interruptor de llum", "toma de corriente"],
+    "sinonimos": ["enchufe", "interruptor", "base de enchufe", "mecanismo", "endoll", "interruptor de llum", "toma de corriente", "wall socket", "light switch", "prise murale", "interrupteur"],
     "consejo": "Haz una foto del que tienes: cada marca tiene su embellecedor y no siempre combinan.",
-    "tiendas": {"shop=electrical": 0.9, "shop=doityourself": 0.9, "shop=hardware": 0.8}
+    "tiendas": {"shop=electrical": 0.9, "shop=doityourself": 0.9, "shop=hardware": 0.8},
+    "foto": "Small-outline Schuko socket module 01(DXO).jpg"
   },
   {
     "id": "cable-electrico",
     "nombre": "Cable eléctrico por metros",
-    "sinonimos": ["cable eléctrico", "manguera eléctrica", "cable 1,5 mm", "cable 2,5 mm", "cable de llum", "cable flexible"],
+    "sinonimos": ["cable eléctrico", "manguera eléctrica", "cable 1,5 mm", "cable 2,5 mm", "cable de llum", "cable flexible", "electrical wire", "electric cable", "câble électrique"],
     "consejo": "Luces: 1,5 mm². Enchufes: 2,5 mm². Si dudas, pide consejo en la tienda de material eléctrico.",
-    "tiendas": {"shop=electrical": 0.95, "shop=doityourself": 0.85, "shop=hardware": 0.7, "shop=trade": 0.6}
+    "tiendas": {"shop=electrical": 0.95, "shop=doityourself": 0.85, "shop=hardware": 0.7, "shop=trade": 0.6},
+    "foto": "Electric guide 3×2.5 mm.jpg"
   },
   {
     "id": "fusible",
     "nombre": "Fusibles",
-    "sinonimos": ["fusible", "fusibles coche", "fusible cristal", "fusible enchufe", "fusibles"],
+    "sinonimos": ["fusible", "fusibles coche", "fusible cristal", "fusible enchufe", "fusibles", "fuse", "fuses"],
     "consejo": "Sustitúyelo por uno del mismo amperaje (viene impreso en el fusible).",
-    "tiendas": {"shop=electronics": 0.7, "shop=electrical": 0.7, "shop=car_parts": 0.7, "shop=hardware": 0.5}
+    "tiendas": {"shop=electronics": 0.7, "shop=electrical": 0.7, "shop=car_parts": 0.7, "shop=hardware": 0.5},
+    "foto": "Different Types of 5x20 Fuses.jpg"
   },
   {
     "id": "boligrafo",
     "nombre": "Bolígrafo",
-    "sinonimos": ["boli", "bolígrafo", "bolígraf", "boli bic", "pluma", "rotulador", "boli azul"],
+    "sinonimos": ["boli", "bolígrafo", "bolígraf", "boli bic", "pluma", "rotulador", "boli azul", "pen", "ballpoint pen", "biro", "stylo", "stylo bille"],
     "consejo": "Si es para un trámite oficial, normalmente piden tinta azul o negra.",
-    "tiendas": {"shop=stationery": 0.95, "shop=variety_store": 0.8, "shop=newsagent": 0.7, "shop=kiosk": 0.6, "shop=supermarket": 0.6, "shop=convenience": 0.5, "shop=books": 0.5, "shop=tobacco": 0.4}
+    "tiendas": {"shop=stationery": 0.95, "shop=variety_store": 0.8, "shop=newsagent": 0.7, "shop=kiosk": 0.6, "shop=supermarket": 0.6, "shop=convenience": 0.5, "shop=books": 0.5, "shop=tobacco": 0.4},
+    "foto": "03-BICcristal2008-03-26.jpg"
   },
   {
     "id": "libreta",
     "nombre": "Libreta o cuaderno",
-    "sinonimos": ["libreta", "cuaderno", "bloc de notas", "llibreta", "quadern", "agenda"],
+    "sinonimos": ["libreta", "cuaderno", "bloc de notas", "llibreta", "quadern", "agenda", "notebook", "notepad", "cahier", "carnet"],
     "consejo": "Las papelerías tienen más formatos (cuadrícula, punteado); los súper solo los básicos.",
-    "tiendas": {"shop=stationery": 0.95, "shop=variety_store": 0.8, "shop=supermarket": 0.6, "shop=newsagent": 0.6, "shop=books": 0.6}
+    "tiendas": {"shop=stationery": 0.95, "shop=variety_store": 0.8, "shop=supermarket": 0.6, "shop=newsagent": 0.6, "shop=books": 0.6},
+    "foto": "Spiralbinderücken -- 2022 -- 9722.jpg"
   },
   {
     "id": "folios",
     "nombre": "Folios A4",
-    "sinonimos": ["folios", "papel impresora", "paquete de folios", "papel A4", "fulls", "fulls A4", "paper DIN A4"],
+    "sinonimos": ["folios", "papel impresora", "paquete de folios", "papel A4", "fulls", "fulls A4", "paper DIN A4", "a4 paper", "printer paper", "papier a4", "ramette"],
     "consejo": "Si solo necesitas unas pocas hojas, en una copistería te las venden sueltas.",
-    "tiendas": {"shop=stationery": 0.9, "shop=copyshop": 0.8, "shop=supermarket": 0.5, "shop=variety_store": 0.5, "shop=computer": 0.5}
+    "tiendas": {"shop=stationery": 0.9, "shop=copyshop": 0.8, "shop=supermarket": 0.5, "shop=variety_store": 0.5, "shop=computer": 0.5},
+    "foto": "15 reams of paper stacked on the floor.jpg"
   },
   {
     "id": "fotocopias",
     "nombre": "Imprimir o fotocopiar",
-    "sinonimos": ["fotocopia", "fotocopias", "imprimir", "impresión", "escanear", "impressió", "fotocòpia", "imprimir documento"],
+    "sinonimos": ["fotocopia", "fotocopias", "imprimir", "impresión", "escanear", "impressió", "fotocòpia", "imprimir documento", "photocopy", "print documents", "printing", "photocopie", "impression"],
     "consejo": "Lleva el archivo en el móvil o en PDF: casi todas las copisterías imprimen desde un email o un USB.",
-    "tiendas": {"shop=copyshop": 0.95, "shop=stationery": 0.6, "shop=computer": 0.3, "shop=tobacco": 0.2}
+    "tiendas": {"shop=copyshop": 0.95, "shop=stationery": 0.6, "shop=computer": 0.3, "shop=tobacco": 0.2},
+    "foto": "Xerox photocopier in GlenOak High School library 2004.jpg"
   },
   {
     "id": "cartucho-tinta",
     "nombre": "Cartucho de tinta o tóner",
-    "sinonimos": ["tinta", "cartucho", "cartucho de tinta", "tóner", "tinta impresora", "cartutx", "cartutx de tinta"],
+    "sinonimos": ["tinta", "cartucho", "cartucho de tinta", "tóner", "tinta impresora", "cartutx", "cartutx de tinta", "ink cartridge", "printer ink", "toner", "cartouche d'encre"],
     "consejo": "Apunta el código del cartucho (no el de la impresora): está impreso en el cartucho viejo.",
-    "tiendas": {"shop=computer": 0.8, "shop=stationery": 0.7, "shop=electronics": 0.6, "shop=copyshop": 0.5, "shop=department_store": 0.4}
+    "tiendas": {"shop=computer": 0.8, "shop=stationery": 0.7, "shop=electronics": 0.6, "shop=copyshop": 0.5, "shop=department_store": 0.4},
+    "foto": "HP Black Print Cartridge 45-5062.jpg"
   },
   {
     "id": "sobres",
     "nombre": "Sobres",
-    "sinonimos": ["sobre", "sobres", "sobre carta", "sobre acolchado", "sobres blancos", "sobre de correus"],
+    "sinonimos": ["sobre", "sobres", "sobre carta", "sobre acolchado", "sobres blancos", "sobre de correus", "envelopes", "envelope", "enveloppes"],
     "consejo": "En el estanco venden sobres y sellos juntos si vas a enviar una carta.",
-    "tiendas": {"shop=stationery": 0.9, "shop=tobacco": 0.8, "amenity=post_office": 0.8, "shop=variety_store": 0.6, "shop=newsagent": 0.5, "shop=copyshop": 0.5}
+    "tiendas": {"shop=stationery": 0.9, "shop=tobacco": 0.8, "amenity=post_office": 0.8, "shop=variety_store": 0.6, "shop=newsagent": 0.5, "shop=copyshop": 0.5},
+    "foto": "Briefumschlag (fcm).jpg"
   },
   {
     "id": "sellos",
     "nombre": "Sellos de correos",
-    "sinonimos": ["sello", "sellos", "segell", "segells", "sello correos", "franqueo"],
+    "sinonimos": ["sello", "sellos", "segell", "segells", "sello correos", "franqueo", "stamps", "postage stamps", "timbres"],
     "consejo": "Los estancos venden sellos y suelen abrir más horas que Correos.",
-    "tiendas": {"amenity=post_office": 0.99, "shop=tobacco": 0.95, "shop=newsagent": 0.2}
+    "tiendas": {"amenity=post_office": 0.99, "shop=tobacco": 0.95, "shop=newsagent": 0.2},
+    "foto": "Salvador 1892 Sc74.jpg"
   },
   {
     "id": "tijeras",
     "nombre": "Tijeras",
-    "sinonimos": ["tijeras", "tisores", "tijera", "tijeras cocina", "tijeras de oficina"],
+    "sinonimos": ["tijeras", "tisores", "tijera", "tijeras cocina", "tijeras de oficina", "scissors", "ciseaux"],
     "consejo": "Para tela, mejor unas tijeras de costura de mercería: cortan sin enganchar.",
-    "tiendas": {"shop=stationery": 0.85, "shop=variety_store": 0.85, "shop=hardware": 0.6, "shop=houseware": 0.6, "shop=sewing": 0.5, "shop=supermarket": 0.4}
+    "tiendas": {"shop=stationery": 0.85, "shop=variety_store": 0.85, "shop=hardware": 0.6, "shop=houseware": 0.6, "shop=sewing": 0.5, "shop=supermarket": 0.4},
+    "foto": "Scissors collection.jpg"
   },
   {
     "id": "hilo-agujas",
     "nombre": "Hilo y agujas de coser",
-    "sinonimos": ["hilo", "hilo de coser", "aguja", "agujas", "fil de cosir", "agulla", "costurero"],
+    "sinonimos": ["hilo", "hilo de coser", "aguja", "agujas", "fil de cosir", "agulla", "costurero", "needle and thread", "sewing kit", "fil et aiguille", "kit de couture"],
     "consejo": "Lleva la prenda o un trozo de tela para acertar con el color del hilo.",
-    "tiendas": {"shop=sewing": 0.95, "shop=haberdashery": 0.95, "shop=fabric": 0.7, "shop=variety_store": 0.7, "shop=department_store": 0.5, "shop=supermarket": 0.3}
+    "tiendas": {"shop=sewing": 0.95, "shop=haberdashery": 0.95, "shop=fabric": 0.7, "shop=variety_store": 0.7, "shop=department_store": 0.5, "shop=supermarket": 0.3},
+    "foto": "Aiguille os 246.1 Global.jpg"
   },
   {
     "id": "cremallera-botones",
     "nombre": "Cremallera o botones",
-    "sinonimos": ["cremallera", "botón", "botones", "cremallera pantalón", "botó", "botons", "corchete", "velcro"],
+    "sinonimos": ["cremallera", "botón", "botones", "cremallera pantalón", "botó", "botons", "corchete", "velcro", "zip", "zipper", "buttons", "fermeture éclair", "boutons"],
     "consejo": "Mide la cremallera de punta a punta y fíjate si es separable (de chaqueta) o no.",
-    "tiendas": {"shop=sewing": 0.9, "shop=haberdashery": 0.9, "shop=fabric": 0.6, "shop=variety_store": 0.4, "craft=tailor": 0.5}
+    "tiendas": {"shop=sewing": 0.9, "shop=haberdashery": 0.9, "shop=fabric": 0.6, "shop=variety_store": 0.4, "craft=tailor": 0.5},
+    "foto": "Coil plastic and metal zippers.jpg"
   },
   {
     "id": "camara-bici",
     "nombre": "Cámara o parches de bicicleta",
-    "sinonimos": ["cámara bici", "cámara bicicleta", "parche bici", "pinchazo bici", "càmera bici", "pegats bici", "válvula bici"],
+    "sinonimos": ["cámara bici", "cámara bicicleta", "parche bici", "pinchazo bici", "càmera bici", "pegats bici", "válvula bici", "bike tube", "inner tube", "puncture repair kit", "chambre à air", "rustines"],
     "consejo": "La medida está en el lateral de la cubierta (ej. 700x28C o 26x1.95) y fíjate en el tipo de válvula.",
-    "tiendas": {"shop=bicycle": 0.95, "shop=sports": 0.5, "shop=doityourself": 0.4, "shop=department_store": 0.3}
+    "tiendas": {"shop=bicycle": 0.95, "shop=sports": 0.5, "shop=doityourself": 0.4, "shop=department_store": 0.3},
+    "foto": "Fahrradschlaeuche.jpg"
   },
   {
     "id": "bolsas-basura",
     "nombre": "Bolsas de basura",
-    "sinonimos": ["bolsas de basura", "bolsa basura", "bosses d'escombraries", "bossa escombraries", "bolsas autocierre"],
+    "sinonimos": ["bolsas de basura", "bolsa basura", "bosses d'escombraries", "bossa escombraries", "bolsas autocierre", "bin bags", "trash bags", "garbage bags", "sacs poubelle"],
     "consejo": "Mira la capacidad en litros del cubo antes de comprar.",
-    "tiendas": {"shop=supermarket": 0.95, "shop=convenience": 0.9, "shop=chemist": 0.8, "shop=variety_store": 0.8, "shop=houseware": 0.5}
+    "tiendas": {"shop=supermarket": 0.95, "shop=convenience": 0.9, "shop=chemist": 0.8, "shop=variety_store": 0.8, "shop=houseware": 0.5},
+    "foto": "Vuilniszak.jpg"
   },
   {
     "id": "pila-mando-garaje-12v",
     "nombre": "Pila de 12V pequeña (A23 / 23A)",
-    "sinonimos": ["A23", "23A", "pila 12V", "pila mando garaje 12V", "pila timbre", "MN21", "pila 12 volts"],
+    "sinonimos": ["A23", "23A", "pila 12V", "pila mando garaje 12V", "pila timbre", "MN21", "pila 12 volts", "a23 battery", "12v battery", "garage remote battery", "pile 12v"],
     "consejo": "Algunos mandos de garaje y timbres inalámbricos usan esta pila alargada en vez de la de botón.",
-    "tiendas": {"shop=electronics": 0.85, "shop=hardware": 0.7, "craft=watchmaker": 0.4, "shop=variety_store": 0.5, "shop=locksmith": 0.4}
+    "tiendas": {"shop=electronics": 0.85, "shop=hardware": 0.7, "craft=watchmaker": 0.4, "shop=variety_store": 0.5, "shop=locksmith": 0.4},
+    "foto": "A23-open-closed.jpg"
   }
 ]
