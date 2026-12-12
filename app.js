@@ -166,8 +166,6 @@ const PALABRAS_VACIAS = new Set(('a al con de del el en la las lo los mi me para
 // =====================================================================
 const estado = {
   pos: null,            // { lat, lon } de la persona
-  catalogo: [],
-  categorias: [],
   terminos: [],         // nombres, sinónimos y palabras clave normalizados
   fuseTerminos: null,   // solo para erratas
   zona: null,           // { clave, elementos } tiendas descargadas
@@ -424,7 +422,8 @@ $('#form-direccion').addEventListener('submit', async (e) => {
     let lugar = null;
     try {
       lugar = (await sugerirDirecciones(texto))[0] || null;
-    } catch {
+    } catch { /* Photon caído: se prueba Nominatim */ }
+    if (!lugar) {                                 // Photon caído o sin resultados
       const n = await geocodificar(texto);
       if (n) lugar = { lat: Number(n.lat), lon: Number(n.lon), corta: direccionCorta(n) };
     }
@@ -471,12 +470,18 @@ function guardarZona(clave, elementos) {
   } catch { /* almacenamiento lleno: se usa sin guardar */ }
 }
 
+// Recuadro que cubre el radio de búsqueda desde cualquier punto de la celda.
+function recuadro(lat, lon) {
+  const dLat = RADIO_ZONA_M / 111320;
+  const dLon = RADIO_ZONA_M / (111320 * Math.cos((lat * Math.PI) / 180));
+  return { s: lat - dLat, n: lat + dLat, o: lon - dLon, e: lon + dLon };
+}
+
 // Se pide un recuadro (bbox), que Overpass resuelve mucho más rápido que un círculo;
 // el radio exacto de 1,5 km se aplica después, en el navegador.
 function consultaZona(lat, lon) {
-  const dLat = RADIO_ZONA_M / 111320;
-  const dLon = RADIO_ZONA_M / (111320 * Math.cos((lat * Math.PI) / 180));
-  const bbox = [lat - dLat, lon - dLon, lat + dLat, lon + dLon].map((n) => n.toFixed(5)).join(',');
+  const { s, n, o, e } = recuadro(lat, lon);
+  const bbox = [s, o, n, e].map((x) => x.toFixed(5)).join(',');
   return `[out:json][timeout:60][bbox:${bbox}];(
     nwr["shop"];
     nwr["amenity"~"^(pharmacy|post_office|fuel)$"];
@@ -519,9 +524,7 @@ async function zonaPreparada(lat, lon) {
   const indice = await indicePreparado;
   if (!indice) return null;
   const disponibles = new Set(indice.teselas);
-  const dLat = RADIO_ZONA_M / 111320;
-  const dLon = RADIO_ZONA_M / (111320 * Math.cos((lat * Math.PI) / 180));
-  const s = lat - dLat, n = lat + dLat, o = lon - dLon, e = lon + dLon;
+  const { s, n, o, e } = recuadro(lat, lon);
   const claves = [];
   for (let i = Math.floor(s / TESELA); i <= Math.floor(n / TESELA); i++) {
     for (let k = Math.floor(o / TESELA); k <= Math.floor(e / TESELA); k++) claves.push(`${i}_${k}`);
@@ -620,8 +623,6 @@ async function cargarDatos() {
     fetch('catalogo.json').then((r) => r.json()),
     fetch('categorias.json').then((r) => r.json()),
   ]);
-  estado.catalogo = catalogo;
-  estado.categorias = categorias;
   // Un "término" por cada nombre, sinónimo o palabra clave, normalizado (sin tildes, minúsculas).
   estado.terminos = [
     ...catalogo.flatMap((p) => [p.nombre, ...p.sinonimos].map((t) => ({ fuente: 'producto', item: p, texto: t }))),
@@ -896,12 +897,12 @@ function distanciaM(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-function puntuar(el, prob, tag, motivo, consulta) {
+function puntuar(el, prob, tag, motivo, consulta, confirmaciones) {
   const d = distanciaM(estado.pos, el);
   if (d > RADIO_M) return null;
   const cercania = Math.max(0, 1 - d / RADIO_M);
   const horario = leerHorario(el);
-  const conf = leerConfirmacion(consulta.clave, el.id);
+  const conf = confirmaciones[`${consulta.clave}|${el.id}`] || null;
   let puntos = prob * (0.3 + 0.7 * cercania);
   if (horario.abierta) puntos *= 1.2;
   if (conf === 'si') puntos *= 1.5;
@@ -913,9 +914,10 @@ function puntuar(el, prob, tag, motivo, consulta) {
 }
 
 function calcularResultados(consulta, elementos) {
+  const confirmaciones = leerConfirmaciones();   // una sola lectura del almacenamiento por búsqueda
   // Tiendas cuyo nombre coincide: primero, con probabilidad máxima
   const porNombre = (consulta.tipo === 'abierta' ? tiendasPorNombre(consulta.texto, elementos) : [])
-    .map((el) => puntuar(el, 1, tagDeTienda(el.tags), 'El nombre de la tienda coincide con tu búsqueda.', consulta))
+    .map((el) => puntuar(el, 1, tagDeTienda(el.tags), 'El nombre de la tienda coincide con tu búsqueda.', consulta, confirmaciones))
     .filter(Boolean);                          // solo las que están dentro del radio
   if (porNombre.length) {
     consulta.porNombre = true;
@@ -933,7 +935,7 @@ function calcularResultados(consulta, elementos) {
     const motivo = consulta.tipo === 'abierta'
       ? `Es ${conArticulo(mejor.tag)}: venden de todo un poco.`
       : `Es ${conArticulo(mejor.tag)}: suelen tenerlo.`;
-    const r = puntuar(el, mejor.p, mejor.tag, motivo, consulta);
+    const r = puntuar(el, mejor.p, mejor.tag, motivo, consulta, confirmaciones);
     if (r) resultados.push(r);
   }
   return resultados;
@@ -1159,15 +1161,12 @@ function seleccionar(id, desdeMapa) {
 function leerConfirmaciones() {
   try { return JSON.parse(localStorage.getItem('confirmaciones')) || {}; } catch { return {}; }
 }
-function leerConfirmacion(clave, tiendaId) {
-  return leerConfirmaciones()[`${clave}|${tiendaId}`] || null;
-}
 function guardarConfirmacion(clave, tiendaId, valor) {
   const todas = leerConfirmaciones();
   const k = `${clave}|${tiendaId}`;
   if (todas[k] === valor) delete todas[k];   // pulsar otra vez lo desmarca
   else todas[k] = valor;
-  localStorage.setItem('confirmaciones', JSON.stringify(todas));
+  guardar('confirmaciones', todas);   // si el almacenamiento está lleno, no rompe el botón
 }
 
 // =====================================================================
