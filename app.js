@@ -718,11 +718,11 @@ function interpretar(texto, sinDiccionario = false) {
   const m = sinDiccionario ? null : mejorCoincidencia(texto);
   if (m?.fuente === 'producto') {
     const p = m.item;
-    return { tipo: 'producto', clave: p.id, texto, lengua: m.lengua, titulo: loc(p, 'nombre'), icono: iconoProducto(p), consejo: loc(p, 'consejo'), tiendas: p.tiendas, foto: p.foto || null };
+    return { tipo: 'producto', clave: p.id, texto, lengua: m.lengua, titulo: loc(p, 'nombre'), icono: iconoProducto(p), consejo: loc(p, 'consejo'), tiendas: p.tiendas };
   }
   const cat = m?.item;
   if (cat) {
-    return { tipo: 'categoria', clave: `cat:${cat.id}`, texto, lengua: m.lengua, titulo: capitalizar(texto), subtitulo: loc(cat, 'nombre'), icono: iconoProducto(cat), consejo: loc(cat, 'consejo'), tiendas: cat.tiendas, palabraFoto: m.texto };
+    return { tipo: 'categoria', clave: `cat:${cat.id}`, texto, lengua: m.lengua, titulo: capitalizar(texto), subtitulo: loc(cat, 'nombre'), icono: iconoProducto(cat), consejo: loc(cat, 'consejo'), tiendas: cat.tiendas };
   }
   return {
     tipo: 'abierta', clave: `txt:${normalizar(texto)}`, titulo: capitalizar(texto), icono: 't-tienda', texto,
@@ -804,63 +804,6 @@ async function traducir(texto, desde) {
   } catch {
     return null;   // sin conexión o servicio caído: se sigue sin traducir
   }
-}
-
-// ---------------------------------------------------------------------
-// Foto del objeto (Wikimedia Commons). Los productos del catálogo llevan su
-// foto elegida a mano; para lo demás se busca en Wikidata un objeto cuyo
-// nombre coincida exactamente con la palabra entendida.
-// ---------------------------------------------------------------------
-const WIKIDATA_URL = 'https://www.wikidata.org/w/api.php';
-// Descripciones que delatan que no es un objeto (un pueblo, un grupo de música…)
-const NO_ES_OBJETO = new RegExp([
-  'municipio', 'localidad', 'ciudad', 'pueblo', 'comuna', 'apellido', 'nombre propio', 'grupo musical', 'álbum', 'canción',
-  'película', 'serie de', 'empresa', 'restaurante', 'desambiguación', 'estación de', 'personaje', 'novela', 'revista',
-  'especie', 'género de', 'molusco', 'caracol', 'taxón', 'municion', 'munición', 'armas? de fuego', 'alguien que', 'persona que', 'intermediario', 'propietario', 'curso de agua', 'montaña',
-  '\\b(municipality|village|town|city|surname|family name|given name|band|album|song|film|company|restaurant|disambiguation|railway station|character|river|mountain|genus|species|ammunition|firearm|weapon)\\b',
-].join('|'), 'i');
-
-function urlFoto(archivo, ancho = 160) {
-  return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(archivo)}?width=${ancho}`;
-}
-
-async function pedirWikidata(params) {
-  const url = `${WIKIDATA_URL}?${new URLSearchParams({ ...params, format: 'json', origin: '*' })}`;
-  const r = await fetch(url, { signal: AbortSignal.timeout(6000) });
-  if (!r.ok) throw new Error(`Wikidata ${r.status}`);
-  return r.json();
-}
-
-async function fotoDePalabra(palabra) {
-  const clave = `foto|${normalizar(palabra)}`;
-  const guardada = leerGuardado(clave);
-  if (guardada) return guardada.f;
-  const objetivo = normalizar(palabra).replace(/\s+/g, ' ');
-  let archivo = '';
-  for (const idioma of ['es', 'en', 'ca', 'fr']) {
-    const d = await pedirWikidata({
-      action: 'wbsearchentities', search: palabra, language: idioma, uselang: 'es', type: 'item', limit: '7',
-    });
-    const ids = (d.search || [])
-      .filter((r) => normalizar(r.match?.text || '').replace(/\s+/g, ' ') === objetivo && !NO_ES_OBJETO.test(r.description || ''))
-      .map((r) => r.id);
-    if (!ids.length) continue;
-    const e = await pedirWikidata({ action: 'wbgetentities', ids: ids.join('|'), props: 'claims' });
-    const id = ids.find((i) => e.entities?.[i]?.claims?.P18);
-    if (id) { archivo = e.entities[id].claims.P18[0].mainsnak.datavalue.value; break; }
-  }
-  guardar(clave, { f: archivo });
-  return archivo;
-}
-
-async function cargarFoto(consulta) {
-  if (consulta.foto || !consulta.palabraFoto) return;
-  try {
-    const archivo = await fotoDePalabra(consulta.palabraFoto);
-    if (!archivo) return;
-    consulta.foto = archivo;
-    if (estado.consulta === consulta) pintarResumen(consulta);
-  } catch { /* sin foto: se queda el icono */ }
 }
 
 // Tiendas cuyo nombre coincide con lo escrito (ej.: "Decathlon", "Mercadona")
@@ -967,6 +910,7 @@ function irAResultados() {
 }
 
 function irAInicio() {
+  cerrarRuta();
   estado.consulta = null;
   $('#inicio').hidden = false;
   $('#resultados').hidden = true;
@@ -975,17 +919,12 @@ function irAInicio() {
 }
 
 function pintarResumen(c) {
-  const visual = c.foto
-    ? `<a class="resumen-foto" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c.foto)}" target="_blank" rel="noopener"
-         title="Wikimedia Commons"><img src="${urlFoto(c.foto)}" alt="${esc(t('foto_de', { x: c.titulo }))}" width="64" height="64"></a>`
-    : `<div class="resumen-icono">${svg(c.icono)}</div>`;
   let html = `<div class="tarjeta resumen">
     <div class="resumen-cab">
-      ${visual}
+      <div class="resumen-icono">${svg(c.icono)}</div>
       <div>
         <h2 class="resumen-titulo">${esc(c.titulo)}</h2>
         ${c.subtitulo ? `<div class="resumen-sub">${esc(c.subtitulo)}</div>` : ''}
-        ${c.foto ? `<div class="resumen-credito">${esc(t('es_esto'))}</div>` : ''}
       </div>
     </div>`;
   if (c.consejo) html += `<p class="consejo">${svg('i-idea')}<span>${esc(c.consejo)}</span></p>`;
@@ -1003,16 +942,11 @@ function pintarResumen(c) {
   }
   html += `<p class="aviso">${svg('i-info')}<span>${esc(t('aviso_prob'))}</span></p></div>`;
   $('#resumen').innerHTML = html;
-  // Si la foto no carga, vuelve el icono
-  $('#resumen .resumen-foto img')?.addEventListener('error', () => {
-    c.foto = null;
-    c.palabraFoto = null;
-    if (estado.consulta === c) pintarResumen(c);
-  }, { once: true });
 }
 
 async function buscar(texto) {
   if (!estado.fuseTerminos) return;
+  cerrarRuta();
   $('#q').value = texto;
   $('#q').blur();
   let consulta = interpretar(texto);
@@ -1043,7 +977,6 @@ async function buscar(texto) {
       estado.consulta = consulta;
     }
   }
-  cargarFoto(consulta);
   await mostrarResultados();
 }
 
@@ -1093,18 +1026,22 @@ function nivelProb(p) {
 function pintarLista(resultados) {
   estado.resultados = resultados;
   resultados.sort((a, b) => b.puntos - a.puntos);
-  const visibles = resultados.filter((r, i) => i < 25 || r.conf); // las marcadas se ven siempre, para poder desmarcarlas
+  const candidatas = estado.soloAbiertas ? resultados.filter((r) => r.horario.abierta) : resultados;
+  const visibles = candidatas.filter((r, i) => i < 25 || r.conf); // las marcadas se ven siempre, para poder desmarcarlas
   capaTiendas.clearLayers();
   marcadores.clear();
 
+  const filtro = `<button type="button" class="filtro" id="btn-abiertas" aria-pressed="${!!estado.soloAbiertas}">
+    <span class="filtro-punto"></span>${esc(t('solo_abiertas'))}</button>`;
   if (!visibles.length) {
     $('#lista').innerHTML = '';
-    $('#mensaje').innerHTML = `<div class="mensaje">${esc(t('sin_tiendas'))}</div>`;
+    $('#mensaje').innerHTML = (resultados.length ? `<div class="lista-cab">${filtro}</div>` : '')
+      + `<div class="mensaje">${esc(t(resultados.length ? 'sin_abiertas' : 'sin_tiendas'))}</div>`;
     return;
   }
-  const cuantas = resultados.length > visibles.length ? t('n_de_m', { n: visibles.length, m: resultados.length })
+  const cuantas = candidatas.length > visibles.length ? t('n_de_m', { n: visibles.length, m: candidatas.length })
     : visibles.length === 1 ? t('una_tienda') : t('n_tiendas', { n: visibles.length });
-  $('#mensaje').innerHTML = `<p class="lista-cab">${esc(cuantas)} · ${esc(t('orden'))}</p>`;
+  $('#mensaje').innerHTML = `<div class="lista-cab"><span>${esc(cuantas)} · ${esc(t('orden'))}</span>${filtro}</div>`;
 
   $('#lista').innerHTML = visibles.map((r, i) => {
     const tags = r.el.tags;
@@ -1128,9 +1065,9 @@ function pintarLista(resultados) {
         </div>
         ${tags.opening_hours ? `<div class="horario-raw">${esc(t('horario', { h: horarioLegible(tags.opening_hours) }))}</div>` : ''}
         <div class="acciones">
-          <a class="boton boton-primario boton-llegar" target="_blank" rel="noopener"
-             href="https://www.google.com/maps/dir/?api=1&destination=${r.el.lat},${r.el.lon}&travelmode=walking">${svg('i-ruta')}${esc(t('como_llegar'))}</a>
-          ${tel ? `<a class="boton boton-secundario" href="tel:${esc(tel.replace(/\s/g, ''))}" aria-label="${esc(t('llamar_a', { tel }))}">${svg('i-telefono')}${esc(t('llamar'))}</a>` : ''}
+          <button type="button" class="boton boton-primario boton-llegar" data-ruta>${svg('i-ruta')}<span>${esc(t('como_llegar'))}</span></button>
+          ${tel ? `<a class="boton boton-secundario boton-icono" href="tel:${esc(tel.replace(/\s/g, ''))}" aria-label="${esc(t('llamar_a', { tel }))}" title="${esc(t('llamar_a', { tel }))}">${svg('i-telefono')}</a>` : ''}
+          <button type="button" class="boton boton-secundario boton-icono" data-compartir aria-label="${esc(t('compartir'))}" title="${esc(t('compartir'))}">${svg('i-compartir')}</button>
         </div>
         <div class="feedback">
           <span class="feedback-pregunta">${esc(t(r.conf === 'si' ? 'marcaste_si' : r.conf === 'no' ? 'marcaste_no' : 'fuiste'))}</span>
@@ -1184,6 +1121,269 @@ function seleccionar(id, desdeMapa) {
 }
 
 // =====================================================================
+// 7. Cómo llegar: ruta a pie dentro de la app (OSRM de FOSSGIS, gratis y sin clave)
+//    Se pide la ruta al pulsar "Cómo llegar" y, si te desvías, como mucho una vez cada 15 s.
+// =====================================================================
+const RUTAS_URL = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot';
+const capaRuta = L.layerGroup().addTo(mapa);
+const ruta = { activa: false, siguiendo: false, vigilante: null, ultimaPeticion: 0 };
+
+// Metros entre dos puntos [lat, lon] (aproximación plana: sobra para distancias de barrio)
+function metros(a, b) {
+  const x = (b[1] - a[1]) * 111320 * Math.cos(((a[0] + b[0]) / 2) * Math.PI / 180);
+  const y = (b[0] - a[0]) * 110540;
+  return Math.hypot(x, y);
+}
+
+async function pedirRuta(desde, hasta) {
+  const url = `${RUTAS_URL}/${desde[1]},${desde[0]};${hasta[1]},${hasta[0]}?overview=full&geometries=geojson&steps=true`;
+  const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
+  const d = await r.json();
+  if (d.code !== 'Ok' || !d.routes?.length) throw new Error(d.code || 'sin ruta');
+  const res = d.routes[0];
+  const puntos = res.geometry.coordinates.map(([lon, lat]) => [lat, lon]);
+  // Distancia acumulada en cada punto, para saber cuánto falta
+  const acumulada = [0];
+  for (let i = 1; i < puntos.length; i++) acumulada.push(acumulada[i - 1] + metros(puntos[i - 1], puntos[i]));
+  return { puntos, acumulada, total: acumulada.at(-1), velocidad: res.distance / Math.max(res.duration, 1), pasos: simplificarPasos(res.legs[0].steps, puntos) };
+}
+
+// OSRM da muchos pasos cortos al cruzar en los chaflanes del Eixample. Se juntan los de la
+// misma calle y se ignora un tramo corto que vuelve a la calle de antes (calle A → B 20 m → A).
+function simplificarPasos(pasos, puntos) {
+  const base = pasos.map((s) => ({
+    tipo: s.maneuver.type, giro: s.maneuver.modifier || 'straight', salida: s.maneuver.exit, calle: s.name || '',
+    distancia: s.distance, lugar: [s.maneuver.location[1], s.maneuver.location[0]],
+  }));
+  const salida = [];
+  for (let i = 0; i < base.length; i++) {
+    const p = base[i];
+    const prev = salida.at(-1);
+    const siguiente = base[i + 1];
+    if (prev && p.tipo !== 'arrive' && prev.tipo !== 'arrive') {
+      const mismaCalle = p.calle && p.calle === prev.calle;
+      const rodeoCorto = p.distancia < 40 && siguiente && siguiente.tipo !== 'arrive' && siguiente.calle === prev.calle;
+      if (mismaCalle || rodeoCorto) { prev.distancia += p.distancia; continue; }
+    }
+    salida.push({ ...p });
+  }
+  // Índice del punto de la ruta donde está cada maniobra
+  let desde = 0;
+  for (const p of salida) {
+    let mejor = desde;
+    for (let i = desde; i < puntos.length; i++) if (metros(puntos[i], p.lugar) < metros(puntos[mejor], p.lugar)) mejor = i;
+    p.indice = mejor;
+    desde = mejor;
+  }
+  return salida;
+}
+
+function textoPaso(p, destino) {
+  if (p.tipo === 'depart') return p.calle ? t('paso_salida_calle', { calle: p.calle }) : t('paso_salida');
+  if (p.tipo === 'arrive') return t('paso_llegada', { destino });
+  const calle = p.calle ? t('paso_calle', { calle: p.calle }) : '';
+  if ((p.tipo === 'roundabout' || p.tipo === 'rotary') && p.salida) return t('paso_rotonda', { n: p.salida }) + calle;
+  return t(`paso_${p.giro}`) + calle;
+}
+
+const GIRO_GRADOS = { straight: 0, 'slight right': 45, right: 90, 'sharp right': 135, 'slight left': -45, left: -90, 'sharp left': -135 };
+function iconoPaso(p) {
+  if (p.tipo === 'arrive') return svg('i-bandera');
+  if (p.tipo === 'depart') return svg('i-andar');
+  if (p.tipo === 'roundabout' || p.tipo === 'rotary') return svg('i-rotonda');
+  if (p.giro === 'uturn') return svg('i-vuelta');
+  return `<span class="giro" style="transform:rotate(${GIRO_GRADOS[p.giro] ?? 0}deg)">${svg('i-flecha')}</span>`;
+}
+
+// Punto de la ruta más cercano a donde estás: índice y distancia en metros
+function puntoMasCercano(pos) {
+  let mejor = 0;
+  let dist = Infinity;
+  ruta.datos.puntos.forEach((p, i) => { const d = metros(pos, p); if (d < dist) { dist = d; mejor = i; } });
+  return { indice: mejor, dist };
+}
+
+async function abrirRuta(r) {
+  const nombre = r.el.tags.name || capitalizar(infoTipo(r.tag)[0]);
+  Object.assign(ruta, { activa: true, tienda: r, nombre, destino: [r.el.lat, r.el.lon], datos: null, error: false, aviso: null, llegado: false });
+  document.body.classList.add('en-ruta');
+  $('#resultados').hidden = true;
+  $('#ruta').hidden = false;
+  $('#ruta-pasos').hidden = false;
+  scrollTo(0, 0);
+  pintarRuta();
+  setTimeout(() => mapa.invalidateSize(), 0);
+  await calcularRuta([estado.pos.lat, estado.pos.lon]);
+}
+
+async function calcularRuta(desde) {
+  ruta.ultimaPeticion = Date.now();
+  try {
+    ruta.datos = await pedirRuta(desde, ruta.destino);
+    ruta.error = false;
+    ruta.aviso = null;
+  } catch {
+    if (!ruta.datos) ruta.error = true;
+  }
+  if (!ruta.activa) return;
+  dibujarRuta();
+  pintarRuta();
+}
+
+function dibujarRuta() {
+  capaRuta.clearLayers();
+  capaTiendas.clearLayers();
+  L.marker(ruta.destino, {
+    icon: L.divIcon({ className: '', html: '<div class="pin top activo"><span>★</span></div>', iconSize: [34, 34], iconAnchor: [17, 34] }),
+  }).bindTooltip(esc(ruta.nombre)).addTo(capaRuta);
+  if (!ruta.datos) return;
+  L.polyline(ruta.datos.puntos, { color: '#fff', weight: 9, opacity: 0.9 }).addTo(capaRuta);
+  L.polyline(ruta.datos.puntos, { color: '#2563eb', weight: 5.5, opacity: 0.95 }).addTo(capaRuta);
+  if (!ruta.siguiendo) mapa.fitBounds(L.latLngBounds(ruta.datos.puntos), { padding: [40, 40], maxZoom: 18 });
+}
+
+// Lo que falta desde donde estás (o desde el principio si no te está siguiendo)
+function estadoRuta() {
+  const { datos } = ruta;
+  const indice = ruta.siguiendo && ruta.cercano ? ruta.cercano.indice : 0;
+  const falta = datos.total - datos.acumulada[indice];
+  const proximo = datos.pasos.find((p) => p.indice > indice && p.tipo !== 'depart') || datos.pasos.at(-1);
+  const hastaProximo = Math.max(0, datos.acumulada[proximo.indice] - datos.acumulada[indice]);
+  return { falta, minutos: Math.max(1, Math.round(falta / datos.velocidad / 60)), proximo, hastaProximo };
+}
+
+function pintarRuta() {
+  const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${ruta.destino[0]},${ruta.destino[1]}&travelmode=walking`;
+  let cuerpo = '';
+  if (ruta.error) {
+    cuerpo = `<p class="suposicion">${svg('i-aviso')}<span>${esc(t('ruta_error'))}</span></p>
+      <a class="boton boton-primario" href="${gmaps}" target="_blank" rel="noopener">${esc(t('abrir_gmaps'))}</a>`;
+  } else if (!ruta.datos) {
+    cuerpo = `<p class="ruta-cargando"><span class="girando">${svg('i-ruta')}</span>${esc(t('calculando_ruta'))}</p>`;
+  } else if (ruta.llegado) {
+    cuerpo = `<div class="ruta-proximo llegado">${svg('i-bandera')}<strong>${esc(t('has_llegado', { destino: ruta.nombre }))}</strong></div>`;
+  } else {
+    const e = estadoRuta();
+    const llegada = new Date(Date.now() + e.minutos * 60000);
+    cuerpo = `<div class="ruta-resumen"><strong>${e.minutos} min</strong> · ${textoDistancia(e.falta)}
+        <span>${esc(t('llegada', { h: hora(llegada) }))}</span></div>
+      ${ruta.aviso ? `<p class="aviso">${svg('i-info')}<span>${esc(t(ruta.aviso))}</span></p>` : ''}
+      <div class="ruta-proximo">${iconoPaso(e.proximo)}<div>
+        ${(e.proximo.tipo !== 'arrive' || ruta.siguiendo) && e.hastaProximo >= 15 ? `<small>${esc(t('en_dist', { d: textoDistancia(e.hastaProximo) }))}</small>` : ''}
+        <strong>${esc(textoPaso(e.proximo, ruta.nombre))}</strong></div></div>
+      <div class="ruta-botones">
+        <button type="button" class="boton ${ruta.siguiendo ? 'boton-secundario' : 'boton-primario'}" id="btn-seguir">
+          ${svg(ruta.siguiendo ? 'i-no' : 'i-gps')}${esc(t(ruta.siguiendo ? 'parar' : 'empezar'))}</button>
+        <a class="boton boton-secundario" href="${gmaps}" target="_blank" rel="noopener">${esc(t('abrir_gmaps'))}</a>
+      </div>
+      ${ruta.siguiendo ? `<p class="ruta-siguiendo"><span class="punto-vivo"></span>${esc(t('siguiendo'))}</p>` : ''}`;
+  }
+  $('#ruta').innerHTML = `<div class="tarjeta ruta-tarjeta">
+      <button type="button" class="boton-enlace ruta-volver" id="btn-volver">${svg('i-volver')}${esc(t('volver'))}</button>
+      <h2 class="ruta-destino">${esc(ruta.nombre)}</h2>
+      ${cuerpo}
+    </div>`;
+  // Lista de pasos (debajo del mapa en el móvil)
+  if (ruta.datos && !ruta.error) {
+    const actual = ruta.llegado ? null : estadoRuta().proximo;
+    $('#ruta-pasos').innerHTML = `<h3>${esc(t('pasos'))}</h3><ol class="pasos-ruta">${ruta.datos.pasos.map((p) =>
+      `<li class="${p === actual ? 'actual' : ''}">${iconoPaso(p)}<span>${esc(textoPaso(p, ruta.nombre))}</span>
+        ${p.tipo !== 'arrive' ? `<small>${textoDistancia(p.distancia)}</small>` : ''}</li>`).join('')}</ol>
+      <p class="ruta-datos">${esc(t('ruta_datos'))}</p>`;
+  } else {
+    $('#ruta-pasos').innerHTML = '';
+  }
+}
+
+function seguir() {
+  if (!navigator.geolocation) { ruta.aviso = 'gps_necesario'; pintarRuta(); return; }
+  ruta.siguiendo = true;
+  ruta.llegado = false;
+  pintarRuta();
+  ruta.vigilante = navigator.geolocation.watchPosition(nuevaPosicion, () => {
+    pararSeguimiento();
+    ruta.aviso = 'gps_necesario';
+    pintarRuta();
+  }, { enableHighAccuracy: true, maximumAge: 3000, timeout: 20000 });
+}
+
+function pararSeguimiento() {
+  if (ruta.vigilante != null) navigator.geolocation.clearWatch(ruta.vigilante);
+  ruta.vigilante = null;
+  ruta.siguiendo = false;
+  ruta.cercano = null;
+  if (marcadorYo && estado.pos) marcadorYo.setLatLng([estado.pos.lat, estado.pos.lon]);
+}
+
+function nuevaPosicion(p) {
+  if (!ruta.activa || !ruta.datos) return;
+  const pos = [p.coords.latitude, p.coords.longitude];
+  marcadorYo?.setLatLng(pos);
+  mapa.setView(pos, Math.max(mapa.getZoom(), 17));
+  if (metros(pos, ruta.destino) < 20) {
+    ruta.llegado = true;
+    pararSeguimiento();
+    marcadorYo?.setLatLng(pos);
+    pintarRuta();
+    return;
+  }
+  ruta.cercano = puntoMasCercano(pos);
+  // Desviado más de 35 m (con una señal GPS fiable): ruta nueva desde aquí, como mucho cada 15 s
+  const desviado = ruta.cercano.dist > 35 && p.coords.accuracy < 50;
+  ruta.aviso = desviado ? 'recalculando' : null;
+  if (desviado && Date.now() - ruta.ultimaPeticion > 15000) {
+    calcularRuta(pos).then(() => { if (ruta.siguiendo) ruta.cercano = puntoMasCercano(pos); pintarRuta(); });
+  }
+  pintarRuta();
+}
+
+function cerrarRuta() {
+  if (!ruta.activa) return;
+  pararSeguimiento();
+  ruta.activa = false;
+  capaRuta.clearLayers();
+  document.body.classList.remove('en-ruta');
+  $('#ruta').hidden = true;
+  $('#ruta-pasos').hidden = true;
+  $('#resultados').hidden = false;
+}
+
+$('#ruta').addEventListener('click', (e) => {
+  if (e.target.closest('#btn-volver')) {
+    const id = ruta.tienda.el.id;
+    cerrarRuta();
+    pintarLista(estado.resultados);
+    seleccionar(id, false);
+    document.querySelector(`.tienda[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'center' });
+  } else if (e.target.closest('#btn-seguir')) {
+    if (ruta.siguiendo) { pararSeguimiento(); pintarRuta(); } else seguir();
+  }
+});
+
+// Compartir una tienda: menú del móvil (WhatsApp, etc.) o, si no hay, copiar el enlace
+async function compartirTienda(r) {
+  const nombre = r.el.tags.name || capitalizar(infoTipo(r.tag)[0]);
+  const url = `https://www.google.com/maps/search/?api=1&query=${r.el.lat},${r.el.lon}`;
+  const texto = `${nombre} · ${capitalizar(infoTipo(r.tag)[0])}`;
+  if (navigator.share) {
+    try { await navigator.share({ title: nombre, text: texto, url }); } catch { /* cancelado */ }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(`${texto}\n${url}`);
+    avisoFlotante(t('copiado'));
+  } catch { /* sin portapapeles */ }
+}
+
+function avisoFlotante(texto) {
+  const caja = $('#aviso-flotante');
+  caja.textContent = texto;
+  caja.hidden = false;
+  clearTimeout(avisoFlotante.temporizador);
+  avisoFlotante.temporizador = setTimeout(() => { caja.hidden = true; }, 2200);
+}
+
+// =====================================================================
 // 6. Confirmaciones locales
 // =====================================================================
 function leerConfirmaciones() {
@@ -1223,8 +1423,17 @@ $('#lista').addEventListener('click', (e) => {
     document.querySelector(`.tienda[data-id="${CSS.escape(li.dataset.id)}"]`)?.scrollIntoView({ block: 'center' });
     return;
   }
+  const r = estado.resultados.find((x) => String(x.el.id) === li.dataset.id);
+  if (e.target.closest('[data-ruta]')) { abrirRuta(r); return; }
+  if (e.target.closest('[data-compartir]')) { compartirTienda(r); return; }
   if (e.target.closest('a')) return;
   seleccionar(li.dataset.id, false);
+});
+
+$('#mensaje').addEventListener('click', (e) => {
+  if (!e.target.closest('#btn-abiertas')) return;
+  estado.soloAbiertas = !estado.soloAbiertas;
+  pintarLista(estado.resultados);
 });
 
 function cambiarVista(vista) {
@@ -1268,7 +1477,8 @@ $('#idioma').addEventListener('change', (e) => {
   idioma = e.target.value;
   try { localStorage.setItem('idioma', idioma); } catch { /* sin almacenamiento: solo para esta visita */ }
   aplicarIdioma();
-  if (estado.consulta) buscar(estado.consulta.texto);
+  if (ruta.activa) pintarRuta();
+  else if (estado.consulta) buscar(estado.consulta.texto);
 });
 aplicarIdioma();
 

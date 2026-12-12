@@ -38,10 +38,17 @@ no está en ese idioma, gana la tienda ("apple" en castellano → Apple Store; e
 Si no reconoce lo escrito y la app no está en castellano, lo traduce desde el idioma elegido con
 MyMemory y vuelve a interpretarlo. En castellano no traduce nunca, para no cambiar nombres de marca.
 
-**Foto del objeto.** Los 53 productos del catálogo llevan una foto de Wikimedia Commons elegida a
-mano (campo `foto` de `catalogo.json`). Para lo demás, la app busca en Wikidata un objeto cuyo
-nombre coincida exactamente con la palabra entendida y descarta pueblos, apellidos, especies,
-empresas, etc. Si no hay una foto fiable, se queda el icono.
+## Cómo llegar (dentro de la app)
+
+Al pulsar «Cómo llegar», la app pide la ruta a pie al servidor OSRM de FOSSGIS
+(`routing.openstreetmap.de`, gratis y sin clave) y la dibuja en el mapa con el tiempo, la distancia,
+la hora de llegada y los pasos. Los pasos cortos al cruzar los chaflanes se juntan en uno.
+Con «Empezar», la app te sigue con el GPS: marca el paso actual y, si te desvías más de 35 m,
+recalcula la ruta (como mucho una vez cada 15 s). El botón «Abrir en Google Maps» sigue ahí.
+
+**Filtro y compartir.** «Solo abiertas» oculta las tiendas cerradas o sin horario conocido.
+El botón de compartir abre el menú del móvil (WhatsApp, etc.) con un enlace a la tienda; en el
+ordenador, copia el enlace.
 
 ## Velocidad
 
@@ -103,10 +110,10 @@ así que la app usa Overpass en directo.
   el nombre del proyecto. En la app, solo fuera de la zona preparada: una descarga por zona cada
   7 días, con reintentos espaciados.
 - **Teselas OSM**: con atribución visible.
+- **OSRM de FOSSGIS** (rutas a pie, gratis y sin clave): una petición al pulsar «Cómo llegar» y,
+  si te desvías, como mucho una cada 15 s.
 - **MyMemory** (traductor gratuito, sin clave): solo cuando no se entiende lo escrito. Unas 5.000
   letras al día por dispositivo; cada traducción se guarda en el móvil y no se vuelve a pedir.
-- **Wikidata / Wikimedia Commons**: una búsqueda por palabra nueva, guardada en el móvil. Las fotos
-  llevan el crédito «Foto: Wikimedia Commons» y enlazan a su página con autor y licencia.
 
 ## Derechos
 

@@ -7,7 +7,6 @@
     "sinonimos_fr": ["pile bouton", "pile plate"],
     "consejo": "Mira el código grabado en la pila vieja (CR2032, CR2025…): los dos últimos dígitos son el grosor y no son intercambiables.",
     "tiendas": {"shop=electronics": 0.9, "shop=hardware": 0.8, "craft=watchmaker": 0.7, "shop=watches": 0.7, "shop=variety_store": 0.6, "shop=photo": 0.5, "shop=supermarket": 0.4, "shop=chemist": 0.4, "shop=convenience": 0.3},
-    "foto": "CR2032 battery, KTS-2728.jpg",
     "i18n": {"ca": {"nombre": "Pila de botó 3V (CR2032 / CR2025 / CR2016)", "consejo": "Mira el codi gravat a la pila vella (CR2032, CR2025…): els dos últims dígits són el gruix i no són intercanviables."}, "en": {"nombre": "3V coin battery (CR2032 / CR2025 / CR2016)", "consejo": "Check the code printed on the old battery (CR2032, CR2025…): the last two digits are the thickness and they aren't interchangeable."}, "fr": {"nombre": "Pile bouton 3V (CR2032 / CR2025 / CR2016)", "consejo": "Regardez le code gravé sur l'ancienne pile (CR2032, CR2025…) : les deux derniers chiffres indiquent l'épaisseur et ne sont pas interchangeables."}}
   },
   {
@@ -18,7 +17,6 @@
     "sinonimos_fr": ["pile de montre"],
     "consejo": "Lleva la pila vieja o el reloj: hay decenas de tamaños y en la relojería te la cambian al momento.",
     "tiendas": {"craft=watchmaker": 0.95, "shop=watches": 0.9, "shop=electronics": 0.6, "shop=variety_store": 0.5, "shop=hardware": 0.4, "shop=photo": 0.3},
-    "foto": "Coin-cells.jpg",
     "i18n": {"ca": {"nombre": "Pila de rellotge (botó petita: SR626, LR44…)", "consejo": "Porta la pila vella o el rellotge: n'hi ha desenes de mides i a la rellotgeria te la canvien al moment."}, "en": {"nombre": "Watch battery (small button: SR626, LR44…)", "consejo": "Bring the old battery or the watch: there are dozens of sizes and a watchmaker will change it on the spot."}, "fr": {"nombre": "Pile de montre (petit bouton : SR626, LR44…)", "consejo": "Apportez l'ancienne pile ou la montre : il existe des dizaines de tailles et l'horloger la change sur place."}}
   },
   {
@@ -29,7 +27,6 @@
     "sinonimos_fr": ["pile auditive"],
     "consejo": "El número y el color de la pegatina (amarillo 10, marrón 312, naranja 13, azul 675) indican el tamaño.",
     "tiendas": {"shop=hearing_aids": 0.95, "amenity=pharmacy": 0.7, "shop=optician": 0.6, "shop=electronics": 0.3, "shop=chemist": 0.2},
-    "foto": "Coin-cells.jpg",
     "i18n": {"ca": {"nombre": "Piles d'audiòfon (10, 312, 13, 675)", "consejo": "El número i el color de l'adhesiu (groc 10, marró 312, taronja 13, blau 675) indiquen la mida."}, "en": {"nombre": "Hearing aid batteries (10, 312, 13, 675)", "consejo": "The number and sticker colour (yellow 10, brown 312, orange 13, blue 675) show the size."}, "fr": {"nombre": "Piles auditives (10, 312, 13, 675)", "consejo": "Le numéro et la couleur de l'étiquette (jaune 10, marron 312, orange 13, bleu 675) indiquent la taille."}}
   },
   {
@@ -40,7 +37,6 @@
     "sinonimos_fr": ["pile aa", "piles aa"],
     "consejo": "Las alcalinas sirven para casi todo; para mandos y juguetes que gastan mucho compensan las recargables.",
     "tiendas": {"shop=supermarket": 0.95, "shop=variety_store": 0.9, "shop=electronics": 0.85, "shop=convenience": 0.8, "shop=hardware": 0.8, "shop=chemist": 0.6, "shop=stationery": 0.5, "shop=newsagent": 0.4, "shop=kiosk": 0.4},
-    "foto": "02 - Single Energizer Battery.jpg",
     "i18n": {"ca": {"nombre": "Piles AA (LR6)", "consejo": "Les alcalines serveixen per a gairebé tot; per a comandaments i joguines que gasten molt, compensen les recarregables."}, "en": {"nombre": "AA batteries (LR6)", "consejo": "Alkaline ones work for almost everything; for power-hungry remotes and toys, rechargeables pay off."}, "fr": {"nombre": "Piles AA (LR6)", "consejo": "Les alcalines conviennent presque partout ; pour les télécommandes et jouets gourmands, les rechargeables sont rentables."}}
   },
   {
@@ -51,7 +47,6 @@
     "sinonimos_fr": ["pile aaa", "piles aaa"],
     "consejo": "Las AAA son más finas que las AA; compara con la vieja antes de comprar.",
     "tiendas": {"shop=supermarket": 0.95, "shop=variety_store": 0.9, "shop=electronics": 0.85, "shop=convenience": 0.8, "shop=hardware": 0.8, "shop=chemist": 0.6, "shop=stationery": 0.5, "shop=newsagent": 0.4, "shop=kiosk": 0.4},
-    "foto": "AAA Alkaline IMGP6972 wp.jpg",
     "i18n": {"ca": {"nombre": "Piles AAA (LR03)", "consejo": "Les AAA són més primes que les AA; compara-la amb la vella abans de comprar."}, "en": {"nombre": "AAA batteries (LR03)", "consejo": "AAA batteries are thinner than AA; compare with the old one before buying."}, "fr": {"nombre": "Piles AAA (LR03)", "consejo": "Les AAA sont plus fines que les AA ; comparez avec l'ancienne avant d'acheter."}}
   },
   {
@@ -62,7 +57,6 @@
     "sinonimos_fr": ["pile 9v"],
     "consejo": "Si es para un detector de humo, la alcalina dura más que la de zinc-carbón.",
     "tiendas": {"shop=electronics": 0.9, "shop=hardware": 0.8, "shop=variety_store": 0.7, "shop=supermarket": 0.6, "shop=convenience": 0.4},
-    "foto": "Duracell 9 Volt 0849.jpg",
     "i18n": {"ca": {"nombre": "Pila de 9V (quadrada)", "consejo": "Si és per a un detector de fum, l'alcalina dura més que la de zinc-carboni."}, "en": {"nombre": "9V battery (rectangular)", "consejo": "For a smoke detector, an alkaline battery lasts longer than a zinc-carbon one."}, "fr": {"nombre": "Pile 9V (carrée)", "consejo": "Pour un détecteur de fumée, l'alcaline dure plus longtemps que la saline."}}
   },
   {
@@ -73,7 +67,6 @@
     "sinonimos_fr": ["piles rechargeables", "chargeur de piles"],
     "consejo": "Busca las de baja autodescarga (LSD): mantienen la carga meses guardadas.",
     "tiendas": {"shop=electronics": 0.85, "shop=hardware": 0.5, "shop=variety_store": 0.5, "shop=supermarket": 0.4, "shop=department_store": 0.6, "shop=photo": 0.4},
-    "foto": "IKEA LADDA rechargeable AA-batteries.jpg",
     "i18n": {"ca": {"nombre": "Piles recarregables i carregador", "consejo": "Busca les de baixa autodescàrrega (LSD): mantenen la càrrega mesos guardades."}, "en": {"nombre": "Rechargeable batteries and charger", "consejo": "Look for low self-discharge (LSD) ones: they hold their charge for months in storage."}, "fr": {"nombre": "Piles rechargeables et chargeur", "consejo": "Choisissez des piles à faible autodécharge (LSD) : elles gardent leur charge des mois."}}
   },
   {
@@ -84,7 +77,6 @@
     "sinonimos_fr": ["ampoule", "ampoule led"],
     "consejo": "Fíjate en los lúmenes (unos 800 lm equivalen a 60 W) y en el tono: 2700 K es cálida, 4000 K neutra.",
     "tiendas": {"shop=lighting": 0.95, "shop=hardware": 0.9, "shop=doityourself": 0.9, "shop=electrical": 0.9, "shop=variety_store": 0.8, "shop=supermarket": 0.6, "shop=electronics": 0.4, "shop=convenience": 0.3},
-    "foto": "Led-lampa.jpg",
     "i18n": {"ca": {"nombre": "Bombeta LED E27 (rosca grossa)", "consejo": "Fixa't en els lúmens (uns 800 lm equivalen a 60 W) i en el to: 2700 K és càlida, 4000 K neutra."}, "en": {"nombre": "LED bulb E27 (large screw)", "consejo": "Check the lumens (about 800 lm equals 60 W) and the tone: 2700 K is warm, 4000 K neutral."}, "fr": {"nombre": "Ampoule LED E27 (gros culot)", "consejo": "Regardez les lumens (environ 800 lm = 60 W) et la teinte : 2700 K est chaude, 4000 K neutre."}}
   },
   {
@@ -95,7 +87,6 @@
     "sinonimos_fr": ["ampoule e14"],
     "consejo": "La E14 es la rosca estrecha de lámparas de mesa y campanas; mide el casquillo si dudas.",
     "tiendas": {"shop=lighting": 0.9, "shop=hardware": 0.85, "shop=doityourself": 0.9, "shop=electrical": 0.85, "shop=variety_store": 0.7, "shop=supermarket": 0.5},
-    "foto": "LED 3W clear candle bulb energy saving silver.JPG",
     "i18n": {"ca": {"nombre": "Bombeta E14 (rosca fina)", "consejo": "L'E14 és la rosca estreta dels llums de taula i les campanes; mesura el casquet si dubtes."}, "en": {"nombre": "E14 bulb (small screw)", "consejo": "E14 is the narrow screw used in table lamps and cooker hoods; measure the base if unsure."}, "fr": {"nombre": "Ampoule E14 (petit culot)", "consejo": "L'E14 est le culot étroit des lampes de chevet et des hottes ; mesurez-le en cas de doute."}}
   },
   {
@@ -106,7 +97,6 @@
     "sinonimos_fr": ["ampoule gu10"],
     "consejo": "GU10 tiene dos patillas con tope y va a 230 V; MR16/GU5.3 tiene patillas finas y va a 12 V. No son intercambiables.",
     "tiendas": {"shop=lighting": 0.9, "shop=electrical": 0.9, "shop=doityourself": 0.9, "shop=hardware": 0.85, "shop=variety_store": 0.6, "shop=supermarket": 0.3},
-    "foto": "LED acme GU10.JPG",
     "i18n": {"ca": {"nombre": "Bombeta GU10 / dicroica (focus encastat)", "consejo": "GU10 té dues potes amb topall i va a 230 V; MR16/GU5.3 té potes fines i va a 12 V. No són intercanviables."}, "en": {"nombre": "GU10 / halogen spot bulb", "consejo": "GU10 has two pins with a stop and runs on 230 V; MR16/GU5.3 has thin pins and runs on 12 V. They aren't interchangeable."}, "fr": {"nombre": "Ampoule GU10 / spot encastré", "consejo": "La GU10 a deux broches à ergots et fonctionne en 230 V ; la MR16/GU5.3 a des broches fines et fonctionne en 12 V. Elles ne sont pas interchangeables."}}
   },
   {
@@ -117,7 +107,6 @@
     "sinonimos_fr": ["ampoule de frigo", "ampoule de four"],
     "consejo": "Las de horno deben aguantar 300 °C; no pongas una normal.",
     "tiendas": {"shop=electrical": 0.75, "shop=hardware": 0.7, "shop=lighting": 0.6, "shop=doityourself": 0.7, "shop=variety_store": 0.5, "shop=houseware": 0.3, "shop=supermarket": 0.3},
-    "foto": "Gluehlampe 01 KMJ.jpg",
     "i18n": {"ca": {"nombre": "Bombeta de nevera o forn", "consejo": "Les de forn han d'aguantar 300 °C; no en posis una de normal."}, "en": {"nombre": "Fridge or oven bulb", "consejo": "Oven bulbs must withstand 300 °C; don't fit a normal one."}, "fr": {"nombre": "Ampoule de frigo ou de four", "consejo": "Les ampoules de four doivent supporter 300 °C ; n'en mettez pas une normale."}}
   },
   {
@@ -128,7 +117,6 @@
     "sinonimos_fr": ["tube fluorescent"],
     "consejo": "Mide la longitud (60, 120 o 150 cm). Para pasar a LED quizá haya que quitar el cebador.",
     "tiendas": {"shop=electrical": 0.9, "shop=lighting": 0.8, "shop=doityourself": 0.8, "shop=hardware": 0.6},
-    "foto": "Linear fluorescent lamps T5 T8 T12.jpg",
     "i18n": {"ca": {"nombre": "Tub fluorescent o tub LED (T8)", "consejo": "Mesura la llargada (60, 120 o 150 cm). Per passar a LED potser caldrà treure el cebador."}, "en": {"nombre": "Fluorescent or LED tube (T8)", "consejo": "Measure the length (60, 120 or 150 cm). Switching to LED may require removing the starter."}, "fr": {"nombre": "Tube fluorescent ou tube LED (T8)", "consejo": "Mesurez la longueur (60, 120 ou 150 cm). Pour passer au LED, il faut parfois retirer le starter."}}
   },
   {
@@ -139,7 +127,6 @@
     "sinonimos_fr": ["vis"],
     "consejo": "Lleva un tornillo de muestra: en la ferretería los venden sueltos y comparan medida y rosca.",
     "tiendas": {"shop=hardware": 0.95, "shop=doityourself": 0.95, "shop=trade": 0.5, "shop=variety_store": 0.6},
-    "foto": "Ŝraŭbo m6.jpg",
     "i18n": {"ca": {"nombre": "Cargols", "consejo": "Porta un cargol de mostra: a la ferreteria els venen solts i comparen mida i rosca."}, "en": {"nombre": "Screws", "consejo": "Bring a sample screw: hardware stores sell them loose and can match size and thread."}, "fr": {"nombre": "Vis", "consejo": "Apportez une vis témoin : la quincaillerie les vend à l'unité et compare taille et filetage."}}
   },
   {
@@ -150,7 +137,6 @@
     "sinonimos_fr": ["chevilles"],
     "consejo": "El taco depende de la pared: ladrillo, hormigón y pladur llevan tacos distintos.",
     "tiendas": {"shop=hardware": 0.95, "shop=doityourself": 0.95, "shop=trade": 0.5, "shop=variety_store": 0.6},
-    "foto": "Fischer Universaldübel UX 10 aus Biowerkstoff-8365.jpg",
     "i18n": {"ca": {"nombre": "Tacs de paret", "consejo": "El tac depèn de la paret: maó, formigó i pladur porten tacs diferents."}, "en": {"nombre": "Wall plugs", "consejo": "The plug depends on the wall: brick, concrete and plasterboard need different ones."}, "fr": {"nombre": "Chevilles", "consejo": "La cheville dépend du mur : brique, béton et placo demandent des chevilles différentes."}}
   },
   {
@@ -161,7 +147,6 @@
     "sinonimos_fr": ["clous", "crochets"],
     "consejo": "Para colgar cuadros en pared dura usa clavos de acero o alcayatas con taco.",
     "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.9, "shop=variety_store": 0.6},
-    "foto": "Nails.jpg",
     "i18n": {"ca": {"nombre": "Claus i escàpules", "consejo": "Per penjar quadres en paret dura fes servir claus d'acer o escàpules amb tac."}, "en": {"nombre": "Nails and hooks", "consejo": "To hang pictures on hard walls use steel nails or hooks with a plug."}, "fr": {"nombre": "Clous et crochets", "consejo": "Pour accrocher des cadres sur un mur dur, utilisez des clous en acier ou des crochets avec cheville."}}
   },
   {
@@ -172,7 +157,6 @@
     "sinonimos_fr": ["écrous", "boulons", "rondelles"],
     "consejo": "Lleva la pieza o mide el diámetro (M6, M8…): las roscas métricas y en pulgadas no encajan.",
     "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.85, "shop=trade": 0.5, "shop=car_parts": 0.3, "shop=bicycle": 0.2},
-    "foto": "Bolts,Nuts & Washers.jpg",
     "i18n": {"ca": {"nombre": "Femelles, volanderes i perns", "consejo": "Porta la peça o mesura el diàmetre (M6, M8…): les rosques mètriques i en polzades no encaixen."}, "en": {"nombre": "Nuts, washers and bolts", "consejo": "Bring the part or measure the diameter (M6, M8…): metric and imperial threads don't match."}, "fr": {"nombre": "Écrous, rondelles et boulons", "consejo": "Apportez la pièce ou mesurez le diamètre (M6, M8…) : filetages métriques et en pouces ne sont pas compatibles."}}
   },
   {
@@ -183,7 +167,6 @@
     "sinonimos_fr": ["tuyau pvc"],
     "consejo": "Mide el diámetro exterior y, si puedes, lleva un trozo. Los tubos de presión y los de desagüe no son iguales.",
     "tiendas": {"shop=doityourself": 0.9, "shop=trade": 0.85, "shop=hardware": 0.7, "shop=bathroom_furnishing": 0.4},
-    "foto": "PVC pipes, Reaghan - geograph.org.uk - 6579844.jpg",
     "i18n": {"ca": {"nombre": "Tub de PVC de desguàs (32, 40, 50 mm)", "consejo": "Mesura el diàmetre exterior i, si pots, porta'n un tros. Els tubs de pressió i els de desguàs no són iguals."}, "en": {"nombre": "PVC drain pipe (32, 40, 50 mm)", "consejo": "Measure the outside diameter and bring a piece if you can. Pressure pipes and drain pipes aren't the same."}, "fr": {"nombre": "Tuyau PVC d'évacuation (32, 40, 50 mm)", "consejo": "Mesurez le diamètre extérieur et apportez un morceau si possible. Tuyaux de pression et d'évacuation sont différents."}}
   },
   {
@@ -194,7 +177,6 @@
     "sinonimos_fr": ["colle pvc"],
     "consejo": "Limpia las dos piezas con limpiador de PVC antes de pegar; si no, la unión puede gotear.",
     "tiendas": {"shop=doityourself": 0.9, "shop=trade": 0.8, "shop=hardware": 0.8},
-    "foto": "Glue primer and.jpg",
     "i18n": {"ca": {"nombre": "Cola per a PVC", "consejo": "Neteja les dues peces amb netejador de PVC abans d'enganxar; si no, la unió pot degotar."}, "en": {"nombre": "PVC glue", "consejo": "Clean both parts with PVC cleaner before gluing, or the joint may leak."}, "fr": {"nombre": "Colle PVC", "consejo": "Nettoyez les deux pièces au décapant PVC avant de coller, sinon le raccord peut fuir."}}
   },
   {
@@ -205,7 +187,6 @@
     "sinonimos_fr": ["joint de robinet"],
     "consejo": "Cierra la llave de paso, desmonta la pieza y llévala a la tienda para encontrar la misma medida.",
     "tiendas": {"shop=hardware": 0.85, "shop=doityourself": 0.85, "shop=trade": 0.7, "shop=bathroom_furnishing": 0.5},
-    "foto": "Rubber washer.jpg",
     "i18n": {"ca": {"nombre": "Junta o sabata d'aixeta", "consejo": "Tanca la clau de pas, desmunta la peça i porta-la a la botiga per trobar la mateixa mida."}, "en": {"nombre": "Tap washer", "consejo": "Turn off the stopcock, remove the part and take it to the shop to find the same size."}, "fr": {"nombre": "Joint de robinet", "consejo": "Coupez l'arrivée d'eau, démontez la pièce et apportez-la au magasin pour trouver la même taille."}}
   },
   {
@@ -216,7 +197,6 @@
     "sinonimos_fr": ["mastic silicone"],
     "consejo": "Para baño y cocina, compra silicona sanitaria antimoho. El cartucho necesita pistola.",
     "tiendas": {"shop=doityourself": 0.95, "shop=hardware": 0.9, "shop=paint": 0.6, "shop=variety_store": 0.5, "shop=chemist": 0.4, "shop=trade": 0.6},
-    "foto": "Caulking.jpg",
     "i18n": {"ca": {"nombre": "Silicona segelladora", "consejo": "Per a bany i cuina, compra silicona sanitària antifongs. El cartutx necessita pistola."}, "en": {"nombre": "Silicone sealant", "consejo": "For bathrooms and kitchens buy anti-mould sanitary silicone. Cartridges need a gun."}, "fr": {"nombre": "Mastic silicone", "consejo": "Pour salle de bain et cuisine, prenez un silicone sanitaire anti-moisissure. La cartouche nécessite un pistolet."}}
   },
   {
@@ -227,7 +207,6 @@
     "sinonimos_fr": ["colle forte", "super glu", "colle"],
     "consejo": "El formato gel no gotea y va mejor en superficies verticales o porosas.",
     "tiendas": {"shop=hardware": 0.85, "shop=variety_store": 0.85, "shop=doityourself": 0.8, "shop=stationery": 0.7, "shop=supermarket": 0.6, "shop=convenience": 0.5, "shop=chemist": 0.5, "shop=newsagent": 0.4},
-    "foto": "Bolt super glue.jpg",
     "i18n": {"ca": {"nombre": "Cola instantània (Super Glue)", "consejo": "El format gel no regalima i va millor en superfícies verticals o poroses."}, "en": {"nombre": "Super glue", "consejo": "The gel version doesn't drip and works better on vertical or porous surfaces."}, "fr": {"nombre": "Colle instantanée (Super Glue)", "consejo": "La version gel ne coule pas et convient mieux aux surfaces verticales ou poreuses."}}
   },
   {
@@ -238,7 +217,6 @@
     "sinonimos_fr": ["colle blanche", "colle à bois"],
     "consejo": "Para madera, sujeta las piezas con pinzas al menos una hora mientras seca.",
     "tiendas": {"shop=doityourself": 0.85, "shop=hardware": 0.8, "shop=stationery": 0.8, "shop=variety_store": 0.7},
-    "foto": "Wood glue.jpg",
     "i18n": {"ca": {"nombre": "Cola blanca (de fuster)", "consejo": "Per a fusta, subjecta les peces amb pinces almenys una hora mentre s'asseca."}, "en": {"nombre": "Wood glue (PVA)", "consejo": "For wood, clamp the pieces for at least an hour while it dries."}, "fr": {"nombre": "Colle blanche (à bois)", "consejo": "Pour le bois, serrez les pièces avec des serre-joints au moins une heure pendant le séchage."}}
   },
   {
@@ -249,7 +227,6 @@
     "sinonimos_fr": ["bâton de colle", "colle en bâton"],
     "consejo": "Las barras grandes salen más baratas por gramo y duran más sin secarse si las tapas bien.",
     "tiendas": {"shop=stationery": 0.95, "shop=variety_store": 0.8, "shop=supermarket": 0.5, "shop=newsagent": 0.5, "shop=books": 0.4, "shop=convenience": 0.3},
-    "foto": "Stick Glue (51999232280).jpg",
     "i18n": {"ca": {"nombre": "Cola de barra", "consejo": "Les barres grans surten més barates per gram i duren més sense assecar-se si les tapes bé."}, "en": {"nombre": "Glue stick", "consejo": "Large sticks are cheaper per gram and last longer if you cap them properly."}, "fr": {"nombre": "Bâton de colle", "consejo": "Les gros bâtons reviennent moins cher au gramme et sèchent moins vite s'ils sont bien rebouchés."}}
   },
   {
@@ -260,7 +237,6 @@
     "sinonimos_fr": ["ruban adhésif toilé"],
     "consejo": "Si la vas a usar fuera, búscala resistente al agua.",
     "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.9, "shop=variety_store": 0.8, "shop=stationery": 0.3, "shop=supermarket": 0.3},
-    "foto": "Duct-tape.jpg",
     "i18n": {"ca": {"nombre": "Cinta americana", "consejo": "Si l'has de fer servir a fora, busca-la resistent a l'aigua."}, "en": {"nombre": "Duct tape", "consejo": "If you'll use it outdoors, get a waterproof one."}, "fr": {"nombre": "Ruban adhésif toilé", "consejo": "Pour l'extérieur, choisissez-le résistant à l'eau."}}
   },
   {
@@ -271,7 +247,6 @@
     "sinonimos_fr": ["ruban isolant", "chatterton"],
     "consejo": "Es para aislar empalmes pequeños; para algo serio mejor usa regletas de conexión.",
     "tiendas": {"shop=hardware": 0.9, "shop=electrical": 0.9, "shop=doityourself": 0.9, "shop=variety_store": 0.7, "shop=electronics": 0.5},
-    "foto": "Electrical-tape black.jpg",
     "i18n": {"ca": {"nombre": "Cinta aïllant", "consejo": "És per aïllar empalmaments petits; per a coses serioses millor regletes de connexió."}, "en": {"nombre": "Electrical tape", "consejo": "It's for insulating small splices; for anything serious use connector blocks."}, "fr": {"nombre": "Ruban isolant", "consejo": "Il sert à isoler de petites jonctions ; pour du sérieux, utilisez des dominos."}}
   },
   {
@@ -282,7 +257,6 @@
     "sinonimos_fr": ["scotch", "ruban adhésif"],
     "consejo": "Para cajas usa cinta de embalar ancha; el celo normal se despega con el peso.",
     "tiendas": {"shop=stationery": 0.95, "shop=variety_store": 0.85, "shop=supermarket": 0.5, "shop=newsagent": 0.5, "shop=hardware": 0.5, "shop=convenience": 0.4},
-    "foto": "Sticky tape.jpg",
     "i18n": {"ca": {"nombre": "Cel·lo (cinta adhesiva transparent)", "consejo": "Per a caixes fes servir cinta d'embalar ampla; el cel·lo normal es desenganxa amb el pes."}, "en": {"nombre": "Sticky tape (clear)", "consejo": "For boxes use wide packing tape; normal sticky tape comes off under weight."}, "fr": {"nombre": "Scotch (ruban adhésif transparent)", "consejo": "Pour les cartons, prenez du ruban d'emballage large ; le scotch normal se décolle avec le poids."}}
   },
   {
@@ -293,7 +267,6 @@
     "sinonimos_fr": ["colliers de serrage", "serre-câbles"],
     "consejo": "Las negras aguantan mejor el sol que las blancas.",
     "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.9, "shop=electrical": 0.8, "shop=variety_store": 0.8, "shop=electronics": 0.5},
-    "foto": "Cable ties.jpg",
     "i18n": {"ca": {"nombre": "Brides de plàstic", "consejo": "Les negres aguanten millor el sol que les blanques."}, "en": {"nombre": "Cable ties", "consejo": "Black ones stand up to sunlight better than white ones."}, "fr": {"nombre": "Colliers de serrage", "consejo": "Les noirs résistent mieux au soleil que les blancs."}}
   },
   {
@@ -304,7 +277,6 @@
     "sinonimos_fr": ["cadenas"],
     "consejo": "Para bici compra un candado en U o de cadena gruesa: los de cable se cortan en segundos.",
     "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.85, "shop=variety_store": 0.7, "shop=locksmith": 0.6, "shop=bicycle": 0.5, "shop=sports": 0.4},
-    "foto": "Padlock klódka ubt.JPG",
     "i18n": {"ca": {"nombre": "Cadenat", "consejo": "Per a la bici compra un cadenat en U o de cadena gruixuda: els de cable es tallen en segons."}, "en": {"nombre": "Padlock", "consejo": "For a bike buy a U-lock or a thick chain: cable locks can be cut in seconds."}, "fr": {"nombre": "Cadenas", "consejo": "Pour un vélo, prenez un antivol en U ou une grosse chaîne : les câbles se coupent en quelques secondes."}}
   },
   {
@@ -315,7 +287,6 @@
     "sinonimos_fr": ["double de clé"],
     "consejo": "Las llaves de seguridad con tarjeta solo se copian presentando la tarjeta y a veces en tiendas concretas.",
     "tiendas": {"craft=key_cutter": 0.95, "shop=locksmith": 0.95, "craft=shoemaker": 0.7, "shop=hardware": 0.6, "shop=doityourself": 0.4},
-    "foto": "Padlock klódka ubt.JPG",
     "i18n": {"ca": {"nombre": "Còpia de clau", "consejo": "Les claus de seguretat amb targeta només es copien presentant la targeta i de vegades en botigues concretes."}, "en": {"nombre": "Key copy", "consejo": "Security keys with a card can only be copied by showing the card, sometimes only in specific shops."}, "fr": {"nombre": "Double de clé", "consejo": "Les clés de sécurité avec carte ne se copient qu'en présentant la carte, parfois dans des magasins précis."}}
   },
   {
@@ -326,7 +297,6 @@
     "sinonimos_fr": ["papier de verre"],
     "consejo": "El número es el grano: 80 es basto, 120 es medio y 240 sirve para acabados finos.",
     "tiendas": {"shop=hardware": 0.9, "shop=doityourself": 0.9, "shop=paint": 0.8},
-    "foto": "Schleifpapier verschiedene Sorten.jpg",
     "i18n": {"ca": {"nombre": "Paper de vidre", "consejo": "El número és el gra: 80 és bast, 120 és mitjà i 240 serveix per a acabats fins."}, "en": {"nombre": "Sandpaper", "consejo": "The number is the grit: 80 is coarse, 120 medium and 240 for fine finishes."}, "fr": {"nombre": "Papier de verre", "consejo": "Le numéro est le grain : 80 est gros, 120 moyen et 240 pour les finitions fines."}}
   },
   {
@@ -337,7 +307,6 @@
     "sinonimos_fr": ["peinture en spray", "bombe de peinture"],
     "consejo": "Si es para metal o plástico, compra imprimación específica: si no, se pela.",
     "tiendas": {"shop=paint": 0.9, "shop=doityourself": 0.9, "shop=hardware": 0.8, "shop=variety_store": 0.5, "shop=car_parts": 0.4},
-    "foto": "Cans of Spray paint (45290577254).jpg",
     "i18n": {"ca": {"nombre": "Pintura en esprai", "consejo": "Si és per a metall o plàstic, compra imprimació específica: si no, es pela."}, "en": {"nombre": "Spray paint", "consejo": "For metal or plastic, buy a matching primer or it will peel."}, "fr": {"nombre": "Peinture en bombe", "consejo": "Pour le métal ou le plastique, achetez un apprêt adapté, sinon elle s'écaille."}}
   },
   {
@@ -348,7 +317,6 @@
     "sinonimos_fr": ["câble usb c"],
     "consejo": "Comprueba qué extremo necesitas (USB-A o USB-C al otro lado) y si te importa la carga rápida.",
     "tiendas": {"shop=mobile_phone": 0.9, "shop=electronics": 0.9, "shop=computer": 0.85, "shop=variety_store": 0.7, "shop=department_store": 0.6, "shop=supermarket": 0.4, "shop=convenience": 0.3},
-    "foto": "USB-C cable 2017 A.jpg",
     "i18n": {"ca": {"nombre": "Cable USB-C", "consejo": "Comprova quin extrem necessites (USB-A o USB-C a l'altre costat) i si t'importa la càrrega ràpida."}, "en": {"nombre": "USB-C cable", "consejo": "Check which end you need (USB-A or USB-C on the other side) and whether fast charging matters."}, "fr": {"nombre": "Câble USB-C", "consejo": "Vérifiez l'autre extrémité nécessaire (USB-A ou USB-C) et si la charge rapide compte pour vous."}}
   },
   {
@@ -359,7 +327,6 @@
     "sinonimos_fr": ["câble lightning", "câble iphone"],
     "consejo": "Los iPhone desde el 15 usan USB-C; Lightning es para modelos anteriores.",
     "tiendas": {"shop=mobile_phone": 0.85, "shop=electronics": 0.8, "shop=computer": 0.7, "shop=variety_store": 0.6, "shop=department_store": 0.5},
-    "foto": "Lightning Cable (51826100650).jpg",
     "i18n": {"ca": {"nombre": "Cable Lightning (iPhone)", "consejo": "Els iPhone des del 15 fan servir USB-C; Lightning és per a models anteriors."}, "en": {"nombre": "Lightning cable (iPhone)", "consejo": "iPhones from the 15 onwards use USB-C; Lightning is for older models."}, "fr": {"nombre": "Câble Lightning (iPhone)", "consejo": "Les iPhone depuis le 15 utilisent l'USB-C ; le Lightning sert aux modèles plus anciens."}}
   },
   {
@@ -370,7 +337,6 @@
     "sinonimos_fr": ["chargeur", "chargeur de téléphone"],
     "consejo": "Mira los vatios que admite tu móvil; un cargador de 20 W o más suele bastar para carga rápida.",
     "tiendas": {"shop=mobile_phone": 0.9, "shop=electronics": 0.85, "shop=computer": 0.7, "shop=variety_store": 0.7, "shop=department_store": 0.6, "shop=supermarket": 0.3},
-    "foto": "USB power adapter for Apple iPod, Model A1205, by Foxlink Technology Ltd-1048.jpg",
     "i18n": {"ca": {"nombre": "Carregador de mòbil (endoll USB)", "consejo": "Mira els watts que admet el teu mòbil; un carregador de 20 W o més sol bastar per a càrrega ràpida."}, "en": {"nombre": "Phone charger (USB plug)", "consejo": "Check the watts your phone supports; a 20 W or higher charger is usually enough for fast charging."}, "fr": {"nombre": "Chargeur de téléphone (prise USB)", "consejo": "Vérifiez la puissance acceptée par votre téléphone ; un chargeur de 20 W ou plus suffit souvent pour la charge rapide."}}
   },
   {
@@ -381,7 +347,6 @@
     "sinonimos_fr": ["câble hdmi"],
     "consejo": "Para 4K a 60 Hz basta un HDMI \"High Speed\"; para 120 Hz busca \"Ultra High Speed\".",
     "tiendas": {"shop=computer": 0.9, "shop=electronics": 0.85, "shop=department_store": 0.5, "shop=variety_store": 0.4, "shop=mobile_phone": 0.3},
-    "foto": "HDMI-Connector.jpg",
     "i18n": {"ca": {"nombre": "Cable HDMI", "consejo": "Per a 4K a 60 Hz n'hi ha prou amb un HDMI \"High Speed\"; per a 120 Hz busca \"Ultra High Speed\"."}, "en": {"nombre": "HDMI cable", "consejo": "For 4K at 60 Hz a \"High Speed\" HDMI is enough; for 120 Hz get \"Ultra High Speed\"."}, "fr": {"nombre": "Câble HDMI", "consejo": "Pour la 4K à 60 Hz, un HDMI « High Speed » suffit ; pour 120 Hz, prenez un « Ultra High Speed »."}}
   },
   {
@@ -392,7 +357,6 @@
     "sinonimos_fr": ["multiprise"],
     "consejo": "Comprueba la potencia máxima: estufas y hornos no deben ir en regletas baratas.",
     "tiendas": {"shop=hardware": 0.9, "shop=electrical": 0.9, "shop=doityourself": 0.9, "shop=variety_store": 0.8, "shop=electronics": 0.6, "shop=supermarket": 0.4},
-    "foto": "Pikendusjuhe.jpg",
     "i18n": {"ca": {"nombre": "Regleta / allargador", "consejo": "Comprova la potència màxima: estufes i forns no han d'anar en regletes barates."}, "en": {"nombre": "Power strip / extension lead", "consejo": "Check the maximum power: heaters and ovens shouldn't go on cheap power strips."}, "fr": {"nombre": "Multiprise / rallonge", "consejo": "Vérifiez la puissance maximale : radiateurs et fours ne doivent pas aller sur des multiprises bon marché."}}
   },
   {
@@ -403,7 +367,6 @@
     "sinonimos_fr": ["adaptateur de voyage", "adaptateur prise"],
     "consejo": "Reino Unido usa el tipo G y EE. UU. los tipos A y B; un adaptador universal sirve para casi todo.",
     "tiendas": {"shop=electronics": 0.7, "shop=variety_store": 0.6, "shop=hardware": 0.6, "shop=electrical": 0.5, "shop=department_store": 0.5, "shop=mobile_phone": 0.3},
-    "foto": "Two AC Converter Adapters.jpg",
     "i18n": {"ca": {"nombre": "Adaptador d'endoll de viatge", "consejo": "El Regne Unit fa servir el tipus G i els EUA els tipus A i B; un adaptador universal serveix per a gairebé tot."}, "en": {"nombre": "Travel plug adapter", "consejo": "The UK uses type G and the US types A and B; a universal adapter covers almost everything."}, "fr": {"nombre": "Adaptateur de voyage", "consejo": "Le Royaume-Uni utilise le type G et les États-Unis les types A et B ; un adaptateur universel convient presque partout."}}
   },
   {
@@ -414,7 +377,6 @@
     "sinonimos_fr": ["prise murale", "interrupteur"],
     "consejo": "Haz una foto del que tienes: cada marca tiene su embellecedor y no siempre combinan.",
     "tiendas": {"shop=electrical": 0.9, "shop=doityourself": 0.9, "shop=hardware": 0.8},
-    "foto": "Small-outline Schuko socket module 01(DXO).jpg",
     "i18n": {"ca": {"nombre": "Endoll o interruptor de paret", "consejo": "Fes una foto del que tens: cada marca té el seu embellidor i no sempre combinen."}, "en": {"nombre": "Wall socket or light switch", "consejo": "Take a photo of yours: each brand has its own cover plate and they don't always match."}, "fr": {"nombre": "Prise ou interrupteur mural", "consejo": "Prenez une photo du vôtre : chaque marque a sa plaque et elles ne vont pas toujours ensemble."}}
   },
   {
@@ -425,7 +387,6 @@
     "sinonimos_fr": ["câble électrique"],
     "consejo": "Luces: 1,5 mm². Enchufes: 2,5 mm². Si dudas, pide consejo en la tienda de material eléctrico.",
     "tiendas": {"shop=electrical": 0.95, "shop=doityourself": 0.85, "shop=hardware": 0.7, "shop=trade": 0.6},
-    "foto": "Electric guide 3×2.5 mm.jpg",
     "i18n": {"ca": {"nombre": "Cable elèctric per metres", "consejo": "Llums: 1,5 mm². Endolls: 2,5 mm². Si dubtes, demana consell a la botiga de material elèctric."}, "en": {"nombre": "Electrical cable by the metre", "consejo": "Lights: 1.5 mm². Sockets: 2.5 mm². If unsure, ask at an electrical supplies shop."}, "fr": {"nombre": "Câble électrique au mètre", "consejo": "Éclairage : 1,5 mm². Prises : 2,5 mm². En cas de doute, demandez conseil au magasin de matériel électrique."}}
   },
   {
@@ -436,7 +397,6 @@
     "sinonimos_fr": ["fusible"],
     "consejo": "Sustitúyelo por uno del mismo amperaje (viene impreso en el fusible).",
     "tiendas": {"shop=electronics": 0.7, "shop=electrical": 0.7, "shop=car_parts": 0.7, "shop=hardware": 0.5},
-    "foto": "Different Types of 5x20 Fuses.jpg",
     "i18n": {"ca": {"nombre": "Fusibles", "consejo": "Substitueix-lo per un del mateix amperatge (ve imprès al fusible)."}, "en": {"nombre": "Fuses", "consejo": "Replace it with one of the same amperage (printed on the fuse)."}, "fr": {"nombre": "Fusibles", "consejo": "Remplacez-le par un fusible du même ampérage (imprimé dessus)."}}
   },
   {
@@ -447,7 +407,6 @@
     "sinonimos_fr": ["stylo", "stylo bille"],
     "consejo": "Si es para un trámite oficial, normalmente piden tinta azul o negra.",
     "tiendas": {"shop=stationery": 0.95, "shop=variety_store": 0.8, "shop=newsagent": 0.7, "shop=kiosk": 0.6, "shop=supermarket": 0.6, "shop=convenience": 0.5, "shop=books": 0.5, "shop=tobacco": 0.4},
-    "foto": "03-BICcristal2008-03-26.jpg",
     "i18n": {"ca": {"nombre": "Bolígraf", "consejo": "Si és per a un tràmit oficial, normalment demanen tinta blava o negra."}, "en": {"nombre": "Ballpoint pen", "consejo": "For official paperwork they usually ask for blue or black ink."}, "fr": {"nombre": "Stylo bille", "consejo": "Pour une démarche officielle, on demande en général de l'encre bleue ou noire."}}
   },
   {
@@ -458,7 +417,6 @@
     "sinonimos_fr": ["cahier", "carnet"],
     "consejo": "Las papelerías tienen más formatos (cuadrícula, punteado); los súper solo los básicos.",
     "tiendas": {"shop=stationery": 0.95, "shop=variety_store": 0.8, "shop=supermarket": 0.6, "shop=newsagent": 0.6, "shop=books": 0.6},
-    "foto": "Spiralbinderücken -- 2022 -- 9722.jpg",
     "i18n": {"ca": {"nombre": "Llibreta o quadern", "consejo": "Les papereries tenen més formats (quadrícula, puntejat); els súpers només els bàsics."}, "en": {"nombre": "Notebook", "consejo": "Stationers have more formats (squared, dotted); supermarkets only the basics."}, "fr": {"nombre": "Carnet ou cahier", "consejo": "Les papeteries ont plus de formats (quadrillé, pointillé) ; les supermarchés, seulement les basiques."}}
   },
   {
@@ -469,7 +427,6 @@
     "sinonimos_fr": ["papier a4", "ramette"],
     "consejo": "Si solo necesitas unas pocas hojas, en una copistería te las venden sueltas.",
     "tiendas": {"shop=stationery": 0.9, "shop=copyshop": 0.8, "shop=supermarket": 0.5, "shop=variety_store": 0.5, "shop=computer": 0.5},
-    "foto": "15 reams of paper stacked on the floor.jpg",
     "i18n": {"ca": {"nombre": "Fulls A4", "consejo": "Si només necessites uns quants fulls, en una copisteria te'ls venen solts."}, "en": {"nombre": "A4 paper", "consejo": "If you only need a few sheets, a copy shop will sell them loose."}, "fr": {"nombre": "Feuilles A4", "consejo": "Si vous n'avez besoin que de quelques feuilles, une reprographie les vend à l'unité."}}
   },
   {
@@ -480,7 +437,6 @@
     "sinonimos_fr": ["photocopie", "impression"],
     "consejo": "Lleva el archivo en el móvil o en PDF: casi todas las copisterías imprimen desde un email o un USB.",
     "tiendas": {"shop=copyshop": 0.95, "shop=stationery": 0.6, "shop=computer": 0.3, "shop=tobacco": 0.2},
-    "foto": "Xerox photocopier in GlenOak High School library 2004.jpg",
     "i18n": {"ca": {"nombre": "Imprimir o fotocopiar", "consejo": "Porta l'arxiu al mòbil o en PDF: gairebé totes les copisteries imprimeixen des d'un correu o un USB."}, "en": {"nombre": "Printing or photocopying", "consejo": "Bring the file on your phone or as a PDF: almost all copy shops print from email or USB."}, "fr": {"nombre": "Imprimer ou photocopier", "consejo": "Apportez le fichier sur votre téléphone ou en PDF : presque toutes les reprographies impriment depuis un e-mail ou une clé USB."}}
   },
   {
@@ -491,7 +447,6 @@
     "sinonimos_fr": ["cartouche d'encre"],
     "consejo": "Apunta el código del cartucho (no el de la impresora): está impreso en el cartucho viejo.",
     "tiendas": {"shop=computer": 0.8, "shop=stationery": 0.7, "shop=electronics": 0.6, "shop=copyshop": 0.5, "shop=department_store": 0.4},
-    "foto": "HP Black Print Cartridge 45-5062.jpg",
     "i18n": {"ca": {"nombre": "Cartutx de tinta o tòner", "consejo": "Apunta el codi del cartutx (no el de la impressora): està imprès al cartutx vell."}, "en": {"nombre": "Ink cartridge or toner", "consejo": "Note the cartridge code (not the printer's): it's printed on the old cartridge."}, "fr": {"nombre": "Cartouche d'encre ou toner", "consejo": "Notez le code de la cartouche (pas celui de l'imprimante) : il est imprimé sur l'ancienne."}}
   },
   {
@@ -502,7 +457,6 @@
     "sinonimos_fr": ["enveloppes"],
     "consejo": "En el estanco venden sobres y sellos juntos si vas a enviar una carta.",
     "tiendas": {"shop=stationery": 0.9, "shop=tobacco": 0.8, "amenity=post_office": 0.8, "shop=variety_store": 0.6, "shop=newsagent": 0.5, "shop=copyshop": 0.5},
-    "foto": "Briefumschlag (fcm).jpg",
     "i18n": {"ca": {"nombre": "Sobres", "consejo": "A l'estanc venen sobres i segells junts si has d'enviar una carta."}, "en": {"nombre": "Envelopes", "consejo": "Tobacconists sell envelopes and stamps together if you're sending a letter."}, "fr": {"nombre": "Enveloppes", "consejo": "Les bureaux de tabac vendent enveloppes et timbres ensemble pour envoyer une lettre."}}
   },
   {
@@ -513,7 +467,6 @@
     "sinonimos_fr": ["timbres"],
     "consejo": "Los estancos venden sellos y suelen abrir más horas que Correos.",
     "tiendas": {"amenity=post_office": 0.99, "shop=tobacco": 0.95, "shop=newsagent": 0.2},
-    "foto": "Salvador 1892 Sc74.jpg",
     "i18n": {"ca": {"nombre": "Segells de correus", "consejo": "Els estancs venen segells i solen obrir més hores que Correus."}, "en": {"nombre": "Postage stamps", "consejo": "Tobacconists sell stamps and are usually open longer than the post office."}, "fr": {"nombre": "Timbres", "consejo": "Les bureaux de tabac vendent des timbres et ouvrent souvent plus longtemps que la poste."}}
   },
   {
@@ -524,7 +477,6 @@
     "sinonimos_fr": ["ciseaux"],
     "consejo": "Para tela, mejor unas tijeras de costura de mercería: cortan sin enganchar.",
     "tiendas": {"shop=stationery": 0.85, "shop=variety_store": 0.85, "shop=hardware": 0.6, "shop=houseware": 0.6, "shop=sewing": 0.5, "shop=supermarket": 0.4},
-    "foto": "Scissors collection.jpg",
     "i18n": {"ca": {"nombre": "Tisores", "consejo": "Per a roba, millor unes tisores de cosir de merceria: tallen sense enganxar."}, "en": {"nombre": "Scissors", "consejo": "For fabric, sewing scissors from a haberdashery cut without snagging."}, "fr": {"nombre": "Ciseaux", "consejo": "Pour le tissu, préférez des ciseaux de couture de mercerie : ils coupent sans accrocher."}}
   },
   {
@@ -535,7 +487,6 @@
     "sinonimos_fr": ["fil et aiguille", "kit de couture"],
     "consejo": "Lleva la prenda o un trozo de tela para acertar con el color del hilo.",
     "tiendas": {"shop=sewing": 0.95, "shop=haberdashery": 0.95, "shop=fabric": 0.7, "shop=variety_store": 0.7, "shop=department_store": 0.5, "shop=supermarket": 0.3},
-    "foto": "Aiguille os 246.1 Global.jpg",
     "i18n": {"ca": {"nombre": "Fil i agulles de cosir", "consejo": "Porta la peça o un tros de roba per encertar el color del fil."}, "en": {"nombre": "Needle and thread", "consejo": "Bring the garment or a piece of fabric to match the thread colour."}, "fr": {"nombre": "Fil et aiguilles", "consejo": "Apportez le vêtement ou un morceau de tissu pour trouver la bonne couleur de fil."}}
   },
   {
@@ -546,7 +497,6 @@
     "sinonimos_fr": ["fermeture éclair", "boutons"],
     "consejo": "Mide la cremallera de punta a punta y fíjate si es separable (de chaqueta) o no.",
     "tiendas": {"shop=sewing": 0.9, "shop=haberdashery": 0.9, "shop=fabric": 0.6, "shop=variety_store": 0.4, "craft=tailor": 0.5},
-    "foto": "Coil plastic and metal zippers.jpg",
     "i18n": {"ca": {"nombre": "Cremallera o botons", "consejo": "Mesura la cremallera de punta a punta i fixa't si és separable (de jaqueta) o no."}, "en": {"nombre": "Zip or buttons", "consejo": "Measure the zip end to end and check whether it's separating (jacket type) or not."}, "fr": {"nombre": "Fermeture éclair ou boutons", "consejo": "Mesurez la fermeture d'un bout à l'autre et vérifiez si elle est séparable (type veste) ou non."}}
   },
   {
@@ -557,7 +507,6 @@
     "sinonimos_fr": ["chambre à air", "rustines"],
     "consejo": "La medida está en el lateral de la cubierta (ej. 700x28C o 26x1.95) y fíjate en el tipo de válvula.",
     "tiendas": {"shop=bicycle": 0.95, "shop=sports": 0.5, "shop=doityourself": 0.4, "shop=department_store": 0.3},
-    "foto": "Fahrradschlaeuche.jpg",
     "i18n": {"ca": {"nombre": "Càmera o pegats de bicicleta", "consejo": "La mida és al lateral de la coberta (p. ex. 700x28C o 26x1.95) i fixa't en el tipus de vàlvula."}, "en": {"nombre": "Bike inner tube or patches", "consejo": "The size is on the side of the tyre (e.g. 700x28C or 26x1.95); also check the valve type."}, "fr": {"nombre": "Chambre à air ou rustines", "consejo": "La taille est sur le flanc du pneu (ex. 700x28C ou 26x1.95) ; vérifiez aussi le type de valve."}}
   },
   {
@@ -568,7 +517,6 @@
     "sinonimos_fr": ["sacs poubelle"],
     "consejo": "Mira la capacidad en litros del cubo antes de comprar.",
     "tiendas": {"shop=supermarket": 0.95, "shop=convenience": 0.9, "shop=chemist": 0.8, "shop=variety_store": 0.8, "shop=houseware": 0.5},
-    "foto": "Vuilniszak.jpg",
     "i18n": {"ca": {"nombre": "Bosses d'escombraries", "consejo": "Mira la capacitat en litres del cubell abans de comprar."}, "en": {"nombre": "Bin bags", "consejo": "Check your bin's capacity in litres before buying."}, "fr": {"nombre": "Sacs poubelle", "consejo": "Vérifiez la contenance de votre poubelle en litres avant d'acheter."}}
   },
   {
@@ -579,7 +527,6 @@
     "sinonimos_fr": ["pile 12v"],
     "consejo": "Algunos mandos de garaje y timbres inalámbricos usan esta pila alargada en vez de la de botón.",
     "tiendas": {"shop=electronics": 0.85, "shop=hardware": 0.7, "craft=watchmaker": 0.4, "shop=variety_store": 0.5, "shop=locksmith": 0.4},
-    "foto": "A23-open-closed.jpg",
     "i18n": {"ca": {"nombre": "Pila de 12V petita (A23 / 23A)", "consejo": "Alguns comandaments de garatge i timbres sense fil fan servir aquesta pila allargada en lloc de la de botó."}, "en": {"nombre": "Small 12V battery (A23 / 23A)", "consejo": "Some garage remotes and wireless doorbells use this long battery instead of a coin cell."}, "fr": {"nombre": "Petite pile 12V (A23 / 23A)", "consejo": "Certaines télécommandes de garage et sonnettes sans fil utilisent cette pile allongée au lieu d'une pile bouton."}}
   }
 ]
