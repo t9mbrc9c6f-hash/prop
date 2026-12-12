@@ -20,7 +20,7 @@ SERVIDORES = [
 ]
 # Mismas etiquetas que guarda app.js
 TAGS_UTILES = ["name", "brand", "shop", "amenity", "craft", "opening_hours", "phone", "contact:phone"]
-AGENTE = "DondeLoEncuentro/1.0 (prototipo sin animo de lucro; " + \
+AGENTE = "Prop/1.0 (prototipo sin animo de lucro; " + \
     ("https://github.com/" + os.environ["GITHUB_REPOSITORY"] if os.environ.get("GITHUB_REPOSITORY") else "pruebas locales") + ")"
 
 

@@ -1,4 +1,6 @@
-# Dónde lo encuentro (prototipo)
+# Prop (prototipo)
+
+*Lo que necesitas, cerca de ti.* «Prop» significa «cerca» en catalán.
 
 Escribes lo que necesitas y te muestra las tiendas cercanas (1,5 km) donde es más
 probable encontrarlo. Sin backend, sin claves, sin coste.
