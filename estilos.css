@@ -199,18 +199,6 @@ main { padding: 24px 16px 8px; }
 .sugerencias { align-items: center; font-size: 13px; color: var(--texto-2); }
 
 /* ---------- Pestañas Lista / Mapa (solo móvil) ---------- */
-.vistas {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
-  margin: 16px 0 4px; padding: 4px; border-radius: 12px; background: var(--gris-suave);
-}
-.vistas button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 40px; border: 0; background: none; border-radius: 9px;
-  font-weight: 600; font-size: 14px; color: var(--texto-2);
-  transition: background-color var(--rapido), color var(--rapido);
-}
-.vistas button:hover { color: var(--texto); }
-.vistas button.activa { background: var(--blanco); color: var(--texto); box-shadow: 0 1px 3px rgb(15 23 42 / .12); }
 
 #mensaje:not(:empty) { margin: 12px 0; }
 .mensaje { padding: 20px 16px; text-align: center; color: var(--texto-2); }
@@ -307,12 +295,6 @@ main { padding: 24px 16px 8px; }
 @keyframes brillo { to { background-position: -200% 0; } }
 
 /* ---------- Mapa ---------- */
-#mapa {
-  display: none; height: 62vh; margin: 12px 16px 0;
-  border-radius: var(--radio); border: 1px solid var(--borde); overflow: hidden;
-}
-body.vista-mapa.con-resultados #mapa, body.en-ruta #mapa { display: block; }
-body.vista-mapa #lista, body.vista-mapa #mensaje { display: none; }
 .leaflet-container { font: inherit; }
 .leaflet-tooltip { font-size: 13px; font-weight: 600; border-radius: 8px; border-color: var(--borde); box-shadow: var(--sombra); }
 
@@ -343,9 +325,6 @@ body.vista-mapa #lista, body.vista-mapa #mensaje { display: none; }
     position: fixed !important; top: 0; bottom: 0; right: 0; left: var(--ancho-panel);
     height: auto; margin: 0; border: 0; border-radius: 0;
   }
-  .vistas { display: none; }
-  body.vista-mapa #lista { display: grid; }
-  body.vista-mapa #mensaje { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -385,7 +364,6 @@ body.vista-mapa #lista, body.vista-mapa #mensaje { display: none; }
 @media (max-width: 420px) { .marca-lema { display: none; } }
 
 /* ---------- Cómo llegar ---------- */
-body.en-ruta #mapa { height: 46vh; }
 .ruta-tarjeta { padding: 16px; }
 .ruta-volver { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin: -6px 0 4px -2px; }
 .ruta-destino { margin: 0 0 10px; font-size: 20px; font-weight: 700; line-height: 1.25; }
@@ -410,7 +388,7 @@ body.en-ruta #mapa { height: 46vh; }
 .ruta-cargando .girando { display: inline-flex; font-size: 20px; color: var(--primario); }
 .ruta-tarjeta .aviso { margin-top: 10px; }
 
-#ruta-pasos { padding: 16px 16px 0; }
+#ruta-pasos { padding-top: 16px; }
 #ruta-pasos h3 { margin: 0 0 8px; font-size: 15px; }
 .pasos-ruta { list-style: none; margin: 0; padding: 0; background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); }
 .pasos-ruta li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; font-size: 14.5px; }
@@ -428,7 +406,59 @@ body.en-ruta #mapa { height: 46vh; }
   box-shadow: 0 8px 24px rgb(15 23 42 / .2);
 }
 
-@media (min-width: 900px) {
-  body.en-ruta #mapa { height: auto; }
-}
 @media (prefers-reduced-motion: reduce) { .punto-vivo { animation: none; } }
+
+/* ---------- Escritorio: el asa de la hoja no se usa ---------- */
+.hoja-asa { display: none; }
+
+/* ---------- Móvil: mapa a pantalla completa y hoja deslizable ---------- */
+@media (max-width: 899px) {
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  #mapa {
+    position: fixed !important; inset: 0; z-index: 0;
+    height: auto; margin: 0; border: 0; border-radius: 0;
+  }
+  /* Los controles del mapa (zoom y créditos) quedan justo encima de la hoja */
+  #mapa .leaflet-bottom { bottom: var(--hoja-visible, 0px); transition: bottom 280ms cubic-bezier(.2, .8, .2, 1); }
+
+  .cabecera {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1100;
+    padding: 10px 10px 0; background: none; border: 0; pointer-events: none;
+  }
+  .cabecera > * { pointer-events: auto; }
+  .marca {
+    width: max-content; max-width: 100%; margin: 0 0 8px; padding: 6px 6px 6px 8px; gap: 8px;
+    background: var(--blanco); border-radius: 999px; box-shadow: var(--sombra);
+  }
+  .marca-lema { display: none; }
+  .marca-logo { width: 28px; height: 28px; font-size: 16px; border-radius: 50%; }
+  .marca-nombre { font-size: 17px; }
+  .selector-idioma { height: 30px; margin-left: 4px; }
+  body.con-resultados .marca, body.en-ruta .marca { display: none; }
+  .buscador { background: var(--blanco); box-shadow: 0 2px 6px rgb(15 23 42 / .12), 0 8px 24px rgb(15 23 42 / .1); }
+  .chip-ubicacion {
+    width: max-content; max-width: 100%; margin-top: 8px; padding: 6px 12px;
+    background: var(--blanco); border-radius: 999px; box-shadow: var(--sombra);
+  }
+  .form-direccion { margin-top: 8px; box-shadow: 0 8px 24px rgb(15 23 42 / .14); }
+
+  #hoja {
+    position: fixed; left: 0; right: 0; top: 0; z-index: 1050;
+    height: 100dvh; padding: 0 16px 32px;
+    background: var(--fondo); border-radius: 20px 20px 0 0;
+    box-shadow: 0 -4px 24px rgb(15 23 42 / .16);
+    overflow: hidden; overscroll-behavior: contain;
+    transform: translateY(52vh);
+    will-change: transform;
+  }
+  #hoja.arriba { overflow-y: auto; }
+  #hoja.animando { transition: transform 280ms cubic-bezier(.2, .8, .2, 1); }
+  .hoja-asa {
+    display: grid; place-items: center; position: sticky; top: 0; z-index: 2;
+    height: 26px; margin: 0 -16px 6px; background: var(--fondo); cursor: grab;
+  }
+  .hoja-asa span { width: 40px; height: 5px; border-radius: 999px; background: var(--borde-fuerte); }
+  .inicio h1 { font-size: 22px; }
+  .pasos { margin-top: 24px; }
+  .pie { padding: 24px 0 8px; }
+}

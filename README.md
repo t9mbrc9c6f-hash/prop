@@ -38,6 +38,13 @@ no está en ese idioma, gana la tienda ("apple" en castellano → Apple Store; e
 Si no reconoce lo escrito y la app no está en castellano, lo traduce desde el idioma elegido con
 MyMemory y vuelve a interpretarlo. En castellano no traduce nunca, para no cambiar nombres de marca.
 
+## En el móvil
+
+Como en Google Maps: el mapa ocupa toda la pantalla, el buscador flota encima y los resultados,
+la ruta y los pasos van en una hoja que se arrastra con el dedo (abajo, a media altura o arriba).
+Tocar el asa la sube o la baja; tocar un pin del mapa enseña esa tienda en la hoja.
+En el ordenador, la lista sigue a la izquierda y el mapa a la derecha.
+
 ## Cómo llegar (dentro de la app)
 
 Al pulsar «Cómo llegar», la app pide la ruta a pie al servidor OSRM de FOSSGIS

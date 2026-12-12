@@ -171,7 +171,6 @@ const estado = {
   zona: null,           // { clave, elementos } tiendas descargadas
   zonaPromesa: null,
   consulta: null,       // lo que se está buscando ahora
-  vista: 'lista',
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -247,7 +246,7 @@ function fijarUbicacion(lat, lon, texto, clave) {
     marcadorYo.setLatLng([lat, lon]);
     circuloRadio.setLatLng([lat, lon]);
   }
-  mapa.setView([lat, lon], 15);
+  centrarEn(L.latLng(lat, lon), 15);
   prepararZona().catch(() => {}); // empieza a descargar las tiendas ya, antes de que busques (el error se muestra aparte)
   if (estado.consulta) mostrarResultados();
 }
@@ -907,6 +906,8 @@ function irAResultados() {
   $('#inicio').hidden = true;
   $('#resultados').hidden = false;
   document.body.classList.add('con-resultados');
+  hoja.scrollTop = 0;
+  ponerHoja('medio');
 }
 
 function irAInicio() {
@@ -916,6 +917,8 @@ function irAInicio() {
   $('#resultados').hidden = true;
   document.body.classList.remove('con-resultados');
   capaTiendas.clearLayers();
+  hoja.scrollTop = 0;
+  ponerHoja('medio');
 }
 
 function pintarResumen(c) {
@@ -1097,10 +1100,10 @@ function pintarLista(resultados) {
   encuadrar();
 }
 
-// Encaja en el mapa tu posición y las mejores tiendas (si el mapa está oculto, se hace al mostrarlo).
+// Encaja en el mapa tu posición y las mejores tiendas, en la parte que no tapan el buscador ni la hoja.
 function encuadrar() {
   if (!estado.limites || mapa.getSize().x === 0) return;
-  mapa.fitBounds(estado.limites, { padding: [40, 40], maxZoom: 17 });
+  mapa.fitBounds(estado.limites, { ...margenesMapa(), maxZoom: 17 });
 }
 
 function seleccionar(id, desdeMapa) {
@@ -1112,10 +1115,14 @@ function seleccionar(id, desdeMapa) {
   if (!li) return;
   li.classList.add('activa');
   if (desdeMapa) {
-    if (estado.vista === 'mapa' && innerWidth < 900) cambiarVista('lista');
-    li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (esMovil()) {
+      ponerHoja('medio');
+      $('#hoja').scrollTo({ top: li.offsetTop - 28, behavior: 'smooth' });
+    } else {
+      li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   } else if (m) {
-    mapa.panTo(m.getLatLng());
+    centrarEn(m.getLatLng(), mapa.getZoom());
     m.openTooltip();
   }
 }
@@ -1211,6 +1218,8 @@ async function abrirRuta(r) {
   $('#ruta').hidden = false;
   $('#ruta-pasos').hidden = false;
   scrollTo(0, 0);
+  hoja.scrollTop = 0;
+  ponerHoja('medio');
   pintarRuta();
   setTimeout(() => mapa.invalidateSize(), 0);
   await calcularRuta([estado.pos.lat, estado.pos.lon]);
@@ -1239,7 +1248,7 @@ function dibujarRuta() {
   if (!ruta.datos) return;
   L.polyline(ruta.datos.puntos, { color: '#fff', weight: 9, opacity: 0.9 }).addTo(capaRuta);
   L.polyline(ruta.datos.puntos, { color: '#2563eb', weight: 5.5, opacity: 0.95 }).addTo(capaRuta);
-  if (!ruta.siguiendo) mapa.fitBounds(L.latLngBounds(ruta.datos.puntos), { padding: [40, 40], maxZoom: 18 });
+  if (!ruta.siguiendo) mapa.fitBounds(L.latLngBounds(ruta.datos.puntos), { ...margenesMapa(), maxZoom: 18 });
 }
 
 // Lo que falta desde donde estás (o desde el principio si no te está siguiendo)
@@ -1319,7 +1328,7 @@ function nuevaPosicion(p) {
   if (!ruta.activa || !ruta.datos) return;
   const pos = [p.coords.latitude, p.coords.longitude];
   marcadorYo?.setLatLng(pos);
-  mapa.setView(pos, Math.max(mapa.getZoom(), 17));
+  centrarEn(pos, Math.max(mapa.getZoom(), 17));
   if (metros(pos, ruta.destino) < 20) {
     ruta.llegado = true;
     pararSeguimiento();
@@ -1346,6 +1355,7 @@ function cerrarRuta() {
   $('#ruta').hidden = true;
   $('#ruta-pasos').hidden = true;
   $('#resultados').hidden = false;
+  ponerHoja('medio');
 }
 
 $('#ruta').addEventListener('click', (e) => {
@@ -1436,21 +1446,105 @@ $('#mensaje').addEventListener('click', (e) => {
   pintarLista(estado.resultados);
 });
 
-function cambiarVista(vista) {
-  estado.vista = vista;
-  document.body.classList.toggle('vista-mapa', vista === 'mapa');
-  document.querySelectorAll('.vistas button').forEach((b) => {
-    const activa = b.dataset.vista === vista;
-    b.classList.toggle('activa', activa);
-    b.setAttribute('aria-selected', activa);
-  });
-  if (vista === 'mapa') setTimeout(() => { mapa.invalidateSize(); encuadrar(); }, 0);
+// =====================================================================
+// Móvil: mapa a pantalla completa y hoja deslizable (como Google Maps).
+// La hoja tiene tres alturas: abajo (se ve el mapa), medio y arriba (se ve la lista).
+// =====================================================================
+const hoja = $('#hoja');
+let alturaHoja = 'medio';
+const esMovil = () => innerWidth < 900;
+
+function alturasHoja() {
+  const tope = $('.cabecera').getBoundingClientRect().bottom + 8;
+  return { abajo: 116, medio: Math.round(innerHeight * 0.48), arriba: Math.round(innerHeight - tope) };
 }
-document.querySelector('.vistas').addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-vista]');
-  if (b) cambiarVista(b.dataset.vista);
+
+// Mueve la hoja para que se vean "visible" píxeles; el mapa sabe cuánto queda tapado.
+function moverHoja(visible, animar) {
+  hoja.classList.toggle('animando', animar);
+  hoja.style.transform = `translateY(${innerHeight - visible}px)`;
+  document.documentElement.style.setProperty('--hoja-visible', `${visible}px`);
+}
+
+function ponerHoja(cual, animar = true) {
+  if (!esMovil()) { hoja.style.transform = ''; return; }
+  alturaHoja = cual;
+  hoja.classList.toggle('arriba', cual === 'arriba');
+  if (cual !== 'arriba') hoja.scrollTop = hoja.scrollTop; // la lista no se desplaza si la hoja no está arriba
+  moverHoja(alturasHoja()[cual], animar);
+}
+
+// Arrastre con el dedo. Si la hoja está arriba y la lista no está al principio, se desplaza la lista.
+let arrastre = null;
+hoja.addEventListener('touchstart', (e) => {
+  if (!esMovil() || e.touches.length > 1) return;
+  arrastre = { y0: e.touches[0].clientY, t0: Date.now(), inicio: alturasHoja()[alturaHoja], moviendo: false };
+}, { passive: true });
+
+hoja.addEventListener('touchmove', (e) => {
+  if (!arrastre) return;
+  const dy = e.touches[0].clientY - arrastre.y0;
+  if (!arrastre.moviendo) {
+    if (Math.abs(dy) < 6) return;
+    // Arriba: solo se arrastra hacia abajo y con la lista al principio; si no, se desplaza la lista
+    if (alturaHoja === 'arriba' && (dy < 0 || hoja.scrollTop > 0)) { arrastre = null; return; }
+    arrastre.moviendo = true;
+  }
+  e.preventDefault();
+  const a = alturasHoja();
+  moverHoja(Math.min(a.arriba, Math.max(a.abajo - 40, arrastre.inicio - dy)), false);
+}, { passive: false });
+
+hoja.addEventListener('touchend', (e) => {
+  if (!arrastre?.moviendo) { arrastre = null; return; }
+  const dy = e.changedTouches[0].clientY - arrastre.y0;
+  const velocidad = dy / Math.max(1, Date.now() - arrastre.t0);   // px/ms, positivo hacia abajo
+  const visible = arrastre.inicio - dy;
+  const orden = ['abajo', 'medio', 'arriba'];
+  const a = alturasHoja();
+  let cual = orden.reduce((m, k) => (Math.abs(a[k] - visible) < Math.abs(a[m] - visible) ? k : m), 'medio');
+  // Un gesto rápido salta a la altura siguiente aunque no haya llegado
+  if (Math.abs(velocidad) > 0.5) {
+    const i = orden.indexOf(alturaHoja) + (velocidad < 0 ? 1 : -1);
+    cual = orden[Math.min(2, Math.max(0, i))];
+  }
+  arrastre = null;
+  ponerHoja(cual);
+  setTimeout(encuadrarSegunPantalla, 260);
 });
-addEventListener('resize', () => mapa.invalidateSize());
+
+// Tocar el asa alterna entre medio y arriba (y sube si estaba abajo)
+hoja.querySelector('.hoja-asa').addEventListener('click', () => {
+  ponerHoja(alturaHoja === 'arriba' ? 'medio' : 'arriba');
+});
+
+// Márgenes para encajar cosas en el mapa sin que las tapen el buscador ni la hoja
+function margenesMapa() {
+  if (!esMovil()) return { padding: [40, 40] };
+  const arriba = $('.cabecera').getBoundingClientRect().bottom + 16;
+  const abajo = Math.min(alturasHoja()[alturaHoja], innerHeight * 0.6) + 16;
+  return { paddingTopLeft: [24, arriba], paddingBottomRight: [24, abajo] };
+}
+
+// Centra un punto en la parte visible del mapa
+function centrarEn(latlng, zoom) {
+  if (!esMovil()) { mapa.setView(latlng, zoom); return; }
+  const m = margenesMapa();
+  const desplazamiento = (m.paddingBottomRight[1] - m.paddingTopLeft[1]) / 2;
+  const punto = mapa.project(latlng, zoom).add([0, desplazamiento]);
+  mapa.setView(mapa.unproject(punto, zoom), zoom);
+}
+
+function encuadrarSegunPantalla() {
+  if (ruta.activa && ruta.datos && !ruta.siguiendo) mapa.fitBounds(L.latLngBounds(ruta.datos.puntos), { ...margenesMapa(), maxZoom: 18 });
+  else if (!ruta.activa && estado.consulta) encuadrar();
+}
+
+addEventListener('resize', () => {
+  mapa.invalidateSize();
+  ponerHoja(alturaHoja, false);
+});
+
 
 // =====================================================================
 // Arranque
@@ -1481,6 +1575,10 @@ $('#idioma').addEventListener('change', (e) => {
   else if (estado.consulta) buscar(estado.consulta.texto);
 });
 aplicarIdioma();
+
+// La cabecera cambia de alto (formulario de dirección, sugerencias): la hoja se recoloca
+new ResizeObserver(() => ponerHoja(alturaHoja, false)).observe($('.cabecera'));
+ponerHoja('medio', false);
 
 cargarDatos().catch(() => {
   $('#inicio').insertAdjacentHTML('afterbegin', `<p class="suposicion">${esc(t('datos_error'))}</p>`);

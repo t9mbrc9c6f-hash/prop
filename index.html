@@ -121,7 +121,8 @@
       <div id="estado-zona" class="estado-zona" role="status" aria-live="polite" hidden></div>
     </header>
 
-    <main>
+    <main id="hoja">
+      <div class="hoja-asa" aria-hidden="true"><span></span></div>
       <section id="inicio" class="inicio">
         <h1 data-t="inicio_titulo">¿Qué necesitas encontrar?</h1>
         <p class="inicio-texto" data-t="inicio_texto">Escribe lo que sea y te enseño las tiendas cercanas donde es más probable que lo tengan.</p>
@@ -135,29 +136,21 @@
 
       <section id="resultados" hidden>
         <div id="resumen"></div>
-        <div class="vistas" role="tablist" aria-label="Ver como" data-t-aria-label="ver_como">
-          <button type="button" role="tab" data-vista="lista" class="activa" aria-selected="true" aria-controls="lista">
-            <svg class="i" aria-hidden="true"><use href="#i-lista"/></svg> <span data-t="lista">Lista</span>
-          </button>
-          <button type="button" role="tab" data-vista="mapa" aria-selected="false" aria-controls="mapa">
-            <svg class="i" aria-hidden="true"><use href="#i-mapa"/></svg> <span data-t="mapa">Mapa</span>
-          </button>
-        </div>
         <div id="mensaje" role="status" aria-live="polite"></div>
         <ol id="lista" class="lista" aria-label="Tiendas cercanas" data-t-aria-label="lista_aria"></ol>
       </section>
 
       <section id="ruta" hidden aria-live="polite"></section>
+      <section id="ruta-pasos" hidden></section>
+
+      <footer class="pie">
+        © 2026 Prop · <span data-t="derechos">Todos los derechos reservados</span><br>
+        <span data-t="datos_osm">Datos de tiendas © colaboradores de OpenStreetMap</span>
+      </footer>
     </main>
 
     <div id="mapa" aria-label="Mapa de tiendas" data-t-aria-label="mapa_aria"></div>
-    <section id="ruta-pasos" hidden></section>
     <div id="aviso-flotante" role="status" hidden></div>
-
-    <footer class="pie">
-      © 2026 Prop · <span data-t="derechos">Todos los derechos reservados</span><br>
-      <span data-t="datos_osm">Datos de tiendas © colaboradores de OpenStreetMap</span>
-    </footer>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
