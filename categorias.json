@@ -60,21 +60,7 @@
    "mechero coche usb",
    "auriculars sense fil",
    "funda tauleta",
-   "tauleta",
-   "phone case",
-   "mobile phone",
-   "smartphone",
-   "phone screen protector",
-   "screen protector",
-   "sim card",
-   "phone repair",
-   "cracked screen",
-   "coque de téléphone",
-   "téléphone portable",
-   "protection écran",
-   "carte sim",
-   "réparation téléphone",
-   "écran cassé"
+   "tauleta"
   ],
   "tiendas": {
    "shop=mobile_phone": 0.9,
@@ -82,7 +68,39 @@
    "shop=computer": 0.5,
    "shop=variety_store": 0.5,
    "shop=department_store": 0.4
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Mòbils i accessoris",
+    "consejo": "Porta el mòbil o apunta el model exacte: fundes i protectors van per model."
+   },
+   "en": {
+    "nombre": "Phones and accessories",
+    "consejo": "Bring your phone or note the exact model: cases and screen protectors are model-specific."
+   },
+   "fr": {
+    "nombre": "Téléphones et accessoires",
+    "consejo": "Apportez votre téléphone ou notez le modèle exact : coques et protections dépendent du modèle."
+   }
+  },
+  "palabras_en": [
+   "phone case",
+   "mobile phone",
+   "smartphone",
+   "phone screen protector",
+   "screen protector",
+   "sim card",
+   "phone repair",
+   "cracked screen"
+  ],
+  "palabras_fr": [
+   "coque de téléphone",
+   "téléphone portable",
+   "protection écran",
+   "carte sim",
+   "réparation téléphone",
+   "écran cassé"
+  ]
  },
  {
   "id": "informatica",
@@ -98,9 +116,7 @@
    "microSD",
    "disco duro",
    "SSD",
-   "webcam",
    "alfombrilla",
-   "router",
    "cable de red",
    "ethernet",
    "impresora",
@@ -132,7 +148,6 @@
    "micrófono",
    "cámara web",
    "lector de tarjetas",
-   "pen drive",
    "usb",
    "pendrive 64gb",
    "cartucho impresora",
@@ -148,17 +163,44 @@
    "disc dur",
    "ratolí sense fil",
    "micròfon",
-   "impressora",
+   "impressora"
+  ],
+  "tiendas": {
+   "shop=computer": 0.9,
+   "shop=electronics": 0.7,
+   "shop=mobile_phone": 0.3,
+   "shop=department_store": 0.4
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Informàtica",
+    "consejo": "Comprova la connexió que necessites (USB-A, USB-C, HDMI…) abans d'anar-hi."
+   },
+   "en": {
+    "nombre": "Computers",
+    "consejo": "Check which connector you need (USB-A, USB-C, HDMI…) before you go."
+   },
+   "fr": {
+    "nombre": "Informatique",
+    "consejo": "Vérifiez la connectique nécessaire (USB-A, USB-C, HDMI…) avant d'y aller."
+   }
+  },
+  "palabras_en": [
    "computer",
    "laptop",
    "keyboard",
    "mouse",
    "usb stick",
    "flash drive",
+   "pen drive",
    "hard drive",
    "external hard drive",
    "printer",
+   "webcam",
    "headphones",
+   "router"
+  ],
+  "palabras_fr": [
    "ordinateur",
    "ordinateur portable",
    "clavier",
@@ -167,13 +209,7 @@
    "disque dur",
    "imprimante",
    "casque audio"
-  ],
-  "tiendas": {
-   "shop=computer": 0.9,
-   "shop=electronics": 0.7,
-   "shop=mobile_phone": 0.3,
-   "shop=department_store": 0.4
-  }
+  ]
  },
  {
   "id": "electronica",
@@ -185,7 +221,6 @@
    "mando a distancia",
    "mando tele",
    "altavoz",
-   "radio",
    "despertador",
    "consola",
    "videojuego",
@@ -232,7 +267,29 @@
    "llanterna",
    "projector",
    "antena",
-   "bàscula",
+   "bàscula"
+  ],
+  "tiendas": {
+   "shop=electronics": 0.9,
+   "shop=department_store": 0.5,
+   "shop=computer": 0.4,
+   "shop=variety_store": 0.3
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Electrònica, imatge i so",
+    "consejo": "Per a comandaments a distància, apunta la marca i el model de la tele."
+   },
+   "en": {
+    "nombre": "Electronics, TV and audio",
+    "consejo": "For remote controls, note the TV brand and model."
+   },
+   "fr": {
+    "nombre": "Électronique, image et son",
+    "consejo": "Pour une télécommande, notez la marque et le modèle de la télé."
+   }
+  },
+  "palabras_en": [
    "electronics",
    "speaker",
    "bluetooth speaker",
@@ -241,20 +298,17 @@
    "remote control",
    "tv remote",
    "antenna",
-   "alarm clock",
+   "radio",
+   "alarm clock"
+  ],
+  "palabras_fr": [
    "électronique",
    "enceinte",
    "écouteurs",
    "télécommande",
    "antenne",
    "réveil"
-  ],
-  "tiendas": {
-   "shop=electronics": 0.9,
-   "shop=department_store": 0.5,
-   "shop=computer": 0.4,
-   "shop=variety_store": 0.3
-  }
+  ]
  },
  {
   "id": "electrodomesticos",
@@ -338,7 +392,30 @@
    "nevera petita",
    "microones",
    "ventilador de sostre",
-   "estufa elèctrica",
+   "estufa elèctrica"
+  ],
+  "tiendas": {
+   "shop=appliance": 0.9,
+   "shop=electronics": 0.6,
+   "shop=department_store": 0.5,
+   "shop=hardware": 0.3,
+   "shop=variety_store": 0.3
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Petits electrodomèstics",
+    "consejo": "Per a recanvis (filtres, bosses, gerres) apunta el model que surt a l'etiqueta de l'aparell."
+   },
+   "en": {
+    "nombre": "Small appliances",
+    "consejo": "For spare parts (filters, bags, jugs) note the model on the appliance label."
+   },
+   "fr": {
+    "nombre": "Petit électroménager",
+    "consejo": "Pour les pièces (filtres, sacs, carafes), notez le modèle sur l'étiquette de l'appareil."
+   }
+  },
+  "palabras_en": [
    "kettle",
    "toaster",
    "microwave",
@@ -351,7 +428,9 @@
    "coffee machine",
    "air fryer",
    "washing machine",
-   "fridge",
+   "fridge"
+  ],
+  "palabras_fr": [
    "bouilloire",
    "grille-pain",
    "micro-ondes",
@@ -364,14 +443,7 @@
    "cafetière",
    "machine à café",
    "friteuse"
-  ],
-  "tiendas": {
-   "shop=appliance": 0.9,
-   "shop=electronics": 0.6,
-   "shop=department_store": 0.5,
-   "shop=hardware": 0.3,
-   "shop=variety_store": 0.3
-  }
+  ]
  },
  {
   "id": "herramientas",
@@ -515,7 +587,29 @@
    "pany de porta",
    "escala",
    "caixa d'eines",
-   "guants de treball",
+   "guants de treball"
+  ],
+  "tiendas": {
+   "shop=hardware": 0.9,
+   "shop=doityourself": 0.9,
+   "shop=variety_store": 0.4,
+   "shop=trade": 0.4
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Eines i ferreteria",
+    "consejo": "A la ferreteria de barri solen aconsellar-te; explica per a què ho necessites."
+   },
+   "en": {
+    "nombre": "Tools and hardware",
+    "consejo": "Local hardware stores usually give good advice; explain what you need it for."
+   },
+   "fr": {
+    "nombre": "Outils et quincaillerie",
+    "consejo": "La quincaillerie de quartier conseille volontiers ; expliquez à quoi ça doit servir."
+   }
+  },
+  "palabras_en": [
    "tools",
    "hammer",
    "screwdriver",
@@ -528,7 +622,9 @@
    "spirit level",
    "ladder",
    "nails",
-   "screws",
+   "screws"
+  ],
+  "palabras_fr": [
    "outils",
    "marteau",
    "tournevis",
@@ -541,13 +637,7 @@
    "échelle",
    "quincaillerie",
    "hardware store"
-  ],
-  "tiendas": {
-   "shop=hardware": 0.9,
-   "shop=doityourself": 0.9,
-   "shop=variety_store": 0.4,
-   "shop=trade": 0.4
-  }
+  ]
  },
  {
   "id": "pintura",
@@ -604,25 +694,43 @@
    "rotulador de pintura",
    "pintura per paret",
    "espàtula",
-   "paper pintat",
+   "paper pintat"
+  ],
+  "tiendas": {
+   "shop=paint": 0.9,
+   "shop=doityourself": 0.85,
+   "shop=hardware": 0.7
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Pintura",
+    "consejo": "Si és per retocar, porta un tros de pintura o una foto amb llum natural per igualar el color."
+   },
+   "en": {
+    "nombre": "Paint",
+    "consejo": "For touch-ups, bring a paint chip or a daylight photo to match the colour."
+   },
+   "fr": {
+    "nombre": "Peinture",
+    "consejo": "Pour une retouche, apportez un éclat de peinture ou une photo à la lumière du jour pour la teinte."
+   }
+  },
+  "palabras_en": [
    "paint",
    "wall paint",
    "paintbrush",
    "paint roller",
    "varnish",
    "primer",
-   "masking tape",
+   "masking tape"
+  ],
+  "palabras_fr": [
    "peinture",
    "pinceau",
    "rouleau de peinture",
    "vernis",
    "ruban de masquage"
-  ],
-  "tiendas": {
-   "shop=paint": 0.9,
-   "shop=doityourself": 0.85,
-   "shop=hardware": 0.7
-  }
+  ]
  },
  {
   "id": "fontaneria",
@@ -697,28 +805,46 @@
    "aixeta cuina",
    "rajola",
    "tassa del vàter",
-   "tap",
-   "desguàs",
-   "plumbing",
-   "faucet",
-   "pipe",
-   "shower head",
-   "toilet seat",
-   "drain unblocker",
-   "plumber",
-   "plomberie",
-   "robinet",
-   "tuyau",
-   "pommeau de douche",
-   "abattant wc",
-   "déboucheur"
+   "desguàs"
   ],
   "tiendas": {
    "shop=doityourself": 0.85,
    "shop=hardware": 0.75,
    "shop=trade": 0.7,
    "shop=bathroom_furnishing": 0.5
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Lampisteria",
+    "consejo": "Porta la peça vella: rosques i mides varien molt."
+   },
+   "en": {
+    "nombre": "Plumbing",
+    "consejo": "Bring the old part: threads and sizes vary a lot."
+   },
+   "fr": {
+    "nombre": "Plomberie",
+    "consejo": "Apportez l'ancienne pièce : filetages et tailles varient beaucoup."
+   }
+  },
+  "palabras_en": [
+   "plumbing",
+   "tap",
+   "faucet",
+   "pipe",
+   "shower head",
+   "toilet seat",
+   "drain unblocker",
+   "plumber"
+  ],
+  "palabras_fr": [
+   "plomberie",
+   "robinet",
+   "tuyau",
+   "pommeau de douche",
+   "abattant wc",
+   "déboucheur"
+  ]
  },
  {
   "id": "electricidad",
@@ -789,7 +915,29 @@
    "interruptor de llum",
    "endoll amb usb",
    "regleta de connexió",
-   "tub corrugat",
+   "tub corrugat"
+  ],
+  "tiendas": {
+   "shop=electrical": 0.9,
+   "shop=doityourself": 0.8,
+   "shop=hardware": 0.7,
+   "shop=lighting": 0.6
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Material elèctric",
+    "consejo": "Talla el corrent al quadre abans de canviar res de la instal·lació."
+   },
+   "en": {
+    "nombre": "Electrical supplies",
+    "consejo": "Switch off the power at the fuse box before changing anything."
+   },
+   "fr": {
+    "nombre": "Matériel électrique",
+    "consejo": "Coupez le courant au tableau avant de toucher à l'installation."
+   }
+  },
+  "palabras_en": [
    "light switch",
    "socket",
    "plug",
@@ -797,20 +945,16 @@
    "light bulb",
    "lamp",
    "wire",
-   "electrical",
+   "electrical"
+  ],
+  "palabras_fr": [
    "interrupteur",
    "prise électrique",
    "rallonge",
    "ampoule",
    "lampe",
    "fil électrique"
-  ],
-  "tiendas": {
-   "shop=electrical": 0.9,
-   "shop=doityourself": 0.8,
-   "shop=hardware": 0.7,
-   "shop=lighting": 0.6
-  }
+  ]
  },
  {
   "id": "jardin",
@@ -838,7 +982,6 @@
    "plato maceta",
    "tierra universal",
    "turba",
-   "compost",
    "fertilizante",
    "abono líquido",
    "humus",
@@ -898,22 +1041,7 @@
    "mànega de reg",
    "rasclet",
    "aixada",
-   "pala de jardí",
-   "garden",
-   "plant pot",
-   "soil",
-   "seeds",
-   "garden hose",
-   "watering can",
-   "fertilizer",
-   "lawn mower",
-   "jardin",
-   "pot de fleurs",
-   "terreau",
-   "graines",
-   "tuyau d'arrosage",
-   "arrosoir",
-   "engrais"
+   "pala de jardí"
   ],
   "tiendas": {
    "shop=garden_centre": 0.9,
@@ -921,7 +1049,41 @@
    "shop=doityourself": 0.6,
    "shop=hardware": 0.3,
    "shop=variety_store": 0.3
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Plantes i jardí",
+    "consejo": "Per a plantes d'interior, pregunta per la llum que necessiten."
+   },
+   "en": {
+    "nombre": "Plants and garden",
+    "consejo": "For houseplants, ask how much light they need."
+   },
+   "fr": {
+    "nombre": "Plantes et jardin",
+    "consejo": "Pour les plantes d'intérieur, demandez de quelle lumière elles ont besoin."
+   }
+  },
+  "palabras_en": [
+   "garden",
+   "plant pot",
+   "soil",
+   "compost",
+   "seeds",
+   "garden hose",
+   "watering can",
+   "fertilizer",
+   "lawn mower"
+  ],
+  "palabras_fr": [
+   "jardin",
+   "pot de fleurs",
+   "terreau",
+   "graines",
+   "tuyau d'arrosage",
+   "arrosoir",
+   "engrais"
+  ]
  },
  {
   "id": "flores",
@@ -935,7 +1097,6 @@
    "floristería",
    "flors",
    "ram de flors",
-   "roses",
    "floristeria",
    "ramo de novia",
    "corona de flores",
@@ -957,21 +1118,40 @@
    "tulipes",
    "margarides",
    "clavells",
-   "flor de nadal",
-   "flowers",
-   "bouquet",
-   "florist",
-   "plants",
-   "fleurs",
-   "bouquet de fleurs",
-   "fleuriste",
-   "plante"
+   "flor de nadal"
   ],
   "tiendas": {
    "shop=florist": 0.95,
    "shop=garden_centre": 0.6,
    "shop=supermarket": 0.2
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Flors",
+    "consejo": "Moltes floristeries preparen el ram al moment; truca abans si el vols gran."
+   },
+   "en": {
+    "nombre": "Flowers",
+    "consejo": "Many florists make bouquets on the spot; call ahead for a large one."
+   },
+   "fr": {
+    "nombre": "Fleurs",
+    "consejo": "Beaucoup de fleuristes composent le bouquet sur place ; appelez avant s'il est grand."
+   }
+  },
+  "palabras_en": [
+   "flowers",
+   "bouquet",
+   "roses",
+   "florist",
+   "plants"
+  ],
+  "palabras_fr": [
+   "fleurs",
+   "bouquet de fleurs",
+   "fleuriste",
+   "plante"
+  ]
  },
  {
   "id": "mascotas",
@@ -1042,7 +1222,28 @@
    "corretja",
    "bossa caca",
    "menjar ocells",
-   "peixera",
+   "peixera"
+  ],
+  "tiendas": {
+   "shop=pet": 0.95,
+   "shop=supermarket": 0.4,
+   "shop=garden_centre": 0.3
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Mascotes",
+    "consejo": "Apunta la marca i el tipus de pinso que fa servir el teu animal; canviar-lo de cop li pot sentar malament."
+   },
+   "en": {
+    "nombre": "Pets",
+    "consejo": "Note the brand and type of food your pet eats; changing suddenly can upset them."
+   },
+   "fr": {
+    "nombre": "Animaux",
+    "consejo": "Notez la marque et le type de croquettes de votre animal ; changer d'un coup peut le rendre malade."
+   }
+  },
+  "palabras_en": [
    "dog food",
    "cat food",
    "cat litter",
@@ -1051,7 +1252,9 @@
    "pet food",
    "pet shop",
    "fish tank",
-   "birdseed",
+   "birdseed"
+  ],
+  "palabras_fr": [
    "croquettes",
    "nourriture pour chien",
    "nourriture pour chat",
@@ -1059,12 +1262,7 @@
    "collier pour chien",
    "laisse",
    "animalerie"
-  ],
-  "tiendas": {
-   "shop=pet": 0.95,
-   "shop=supermarket": 0.4,
-   "shop=garden_centre": 0.3
-  }
+  ]
  },
  {
   "id": "farmacia",
@@ -1072,7 +1270,6 @@
   "consejo": "Algunos medicamentos necesitan receta. Por la noche busca la farmacia de guardia.",
   "palabras": [
    "farmacia",
-   "paracetamol",
    "ibuprofeno",
    "tiritas",
    "termómetro",
@@ -1199,10 +1396,32 @@
    "preservatius",
    "termòmetre",
    "mitges de compressió",
-   "polls",
+   "polls"
+  ],
+  "tiendas": {
+   "amenity=pharmacy": 0.95,
+   "shop=chemist": 0.3,
+   "shop=supermarket": 0.15
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Farmàcia i salut",
+    "consejo": "Alguns medicaments necessiten recepta. A la nit busca la farmàcia de guàrdia."
+   },
+   "en": {
+    "nombre": "Pharmacy and health",
+    "consejo": "Some medicines need a prescription. At night, look for the on-duty pharmacy."
+   },
+   "fr": {
+    "nombre": "Pharmacie et santé",
+    "consejo": "Certains médicaments sont sur ordonnance. La nuit, cherchez la pharmacie de garde."
+   }
+  },
+  "palabras_en": [
    "pharmacy",
    "chemist",
    "painkiller",
+   "paracetamol",
    "ibuprofen",
    "aspirin",
    "plasters",
@@ -1213,7 +1432,9 @@
    "condoms",
    "pregnancy test",
    "cough syrup",
-   "medicine",
+   "medicine"
+  ],
+  "palabras_fr": [
    "pharmacie",
    "médicament",
    "pansement",
@@ -1222,12 +1443,7 @@
    "préservatifs",
    "test de grossesse",
    "sirop pour la toux"
-  ],
-  "tiendas": {
-   "amenity=pharmacy": 0.95,
-   "shop=chemist": 0.3,
-   "shop=supermarket": 0.15
-  }
+  ]
  },
  {
   "id": "limpieza",
@@ -1343,7 +1559,6 @@
    "bolsas zip",
    "rentaplats",
    "sabó de rentar",
-   "detergent",
    "suavitzant",
    "amoníac",
    "salfumant",
@@ -1354,9 +1569,32 @@
    "raspall",
    "galleda",
    "recanvi fregona",
-   "insecticida paneroles",
+   "insecticida paneroles"
+  ],
+  "tiendas": {
+   "shop=chemist": 0.9,
+   "shop=supermarket": 0.85,
+   "shop=variety_store": 0.6,
+   "shop=convenience": 0.6
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Neteja i higiene",
+    "consejo": "Les drogueries solen tenir formats grans i marques que no hi ha al súper."
+   },
+   "en": {
+    "nombre": "Cleaning and hygiene",
+    "consejo": "Household-goods shops often have big sizes and brands the supermarket doesn't."
+   },
+   "fr": {
+    "nombre": "Ménage et hygiène",
+    "consejo": "Les drogueries ont souvent de grands formats et des marques absentes du supermarché."
+   }
+  },
+  "palabras_en": [
    "cleaning products",
    "bleach",
+   "detergent",
    "washing up liquid",
    "dish soap",
    "sponge",
@@ -1364,7 +1602,9 @@
    "broom",
    "bin bags",
    "laundry detergent",
-   "fabric softener",
+   "fabric softener"
+  ],
+  "palabras_fr": [
    "produits ménagers",
    "eau de javel",
    "lessive",
@@ -1373,13 +1613,7 @@
    "serpillière",
    "balai",
    "adoucissant"
-  ],
-  "tiendas": {
-   "shop=chemist": 0.9,
-   "shop=supermarket": 0.85,
-   "shop=variety_store": 0.6,
-   "shop=convenience": 0.6
-  }
+  ]
  },
  {
   "id": "cosmetica",
@@ -1388,7 +1622,6 @@
   "palabras": [
    "maquillaje",
    "pintalabios",
-   "perfume",
    "colonia",
    "crema hidratante",
    "esmalte de uñas",
@@ -1466,19 +1699,45 @@
    "ungles",
    "llima d'ungles",
    "tint de cabells",
-   "perruqueria",
+   "perruqueria"
+  ],
+  "tiendas": {
+   "shop=cosmetics": 0.9,
+   "shop=perfumery": 0.9,
+   "shop=chemist": 0.7,
+   "shop=department_store": 0.5,
+   "amenity=pharmacy": 0.3
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Perfumeria i cosmètica",
+    "consejo": "Demana una mostra si no coneixes el to o l'olor."
+   },
+   "en": {
+    "nombre": "Perfume and cosmetics",
+    "consejo": "Ask for a sample if you don't know the shade or scent."
+   },
+   "fr": {
+    "nombre": "Parfumerie et cosmétiques",
+    "consejo": "Demandez un échantillon si vous ne connaissez pas la teinte ou le parfum."
+   }
+  },
+  "palabras_en": [
    "makeup",
    "lipstick",
    "mascara",
    "shampoo",
    "conditioner",
+   "perfume",
    "deodorant",
    "moisturizer",
    "face cream",
    "nail polish",
    "razor",
    "toothbrush",
-   "toothpaste",
+   "toothpaste"
+  ],
+  "palabras_fr": [
    "maquillage",
    "rouge à lèvres",
    "shampooing",
@@ -1490,14 +1749,7 @@
    "rasoir",
    "brosse à dents",
    "dentifrice"
-  ],
-  "tiendas": {
-   "shop=cosmetics": 0.9,
-   "shop=perfumery": 0.9,
-   "shop=chemist": 0.7,
-   "shop=department_store": 0.5,
-   "amenity=pharmacy": 0.3
-  }
+  ]
  },
  {
   "id": "supermercado",
@@ -1508,7 +1760,6 @@
    "huevos",
    "aceite",
    "arroz",
-   "pasta",
    "azúcar",
    "sal",
    "agua",
@@ -1658,19 +1909,43 @@
    "refresc",
    "aigua amb gas",
    "gel",
-   "menjar preparat",
+   "menjar preparat"
+  ],
+  "tiendas": {
+   "shop=supermarket": 0.95,
+   "shop=convenience": 0.85,
+   "shop=variety_store": 0.2
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Alimentació i begudes",
+    "consejo": "Els colmados de barri obren fins tard i també els festius."
+   },
+   "en": {
+    "nombre": "Food and drink",
+    "consejo": "Corner shops open late and on public holidays too."
+   },
+   "fr": {
+    "nombre": "Alimentation et boissons",
+    "consejo": "Les épiceries de quartier ouvrent tard et aussi les jours fériés."
+   }
+  },
+  "palabras_en": [
    "supermarket",
    "groceries",
    "milk",
    "eggs",
    "rice",
+   "pasta",
    "oil",
    "sugar",
    "water",
    "coffee",
    "toilet paper",
    "yogurt",
-   "butter",
+   "butter"
+  ],
+  "palabras_fr": [
    "supermarché",
    "courses",
    "lait",
@@ -1683,12 +1958,7 @@
    "papier toilette",
    "yaourt",
    "beurre"
-  ],
-  "tiendas": {
-   "shop=supermarket": 0.95,
-   "shop=convenience": 0.85,
-   "shop=variety_store": 0.2
-  }
+  ]
  },
  {
   "id": "panaderia",
@@ -1697,7 +1967,6 @@
   "palabras": [
    "pan",
    "barra de pan",
-   "croissant",
    "cruasán",
    "bollería",
    "magdalenas",
@@ -1714,7 +1983,6 @@
    "pan de centeno",
    "pan sin gluten",
    "chapata",
-   "baguette",
    "pan de pueblo",
    "hogaza",
    "panecillos",
@@ -1753,24 +2021,44 @@
    "pastís d'aniversari",
    "coca de recapte",
    "magdalenes",
-   "bescuit",
-   "bakery",
-   "bread",
-   "cake",
-   "birthday cake",
-   "pastries",
-   "boulangerie",
-   "pâtisserie",
-   "gâteau",
-   "gâteau d'anniversaire",
-   "pain au chocolat"
+   "bescuit"
   ],
   "tiendas": {
    "shop=bakery": 0.95,
    "shop=pastry": 0.7,
    "shop=supermarket": 0.5,
    "shop=convenience": 0.3
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Pa i brioixeria",
+    "consejo": "A la tarda algunes fleques es queden sense barres; vés-hi d'hora."
+   },
+   "en": {
+    "nombre": "Bread and pastries",
+    "consejo": "Some bakeries run out of baguettes in the afternoon; go early."
+   },
+   "fr": {
+    "nombre": "Pain et viennoiseries",
+    "consejo": "L'après-midi, certaines boulangeries n'ont plus de baguettes ; allez-y tôt."
+   }
+  },
+  "palabras_en": [
+   "bakery",
+   "bread",
+   "baguette",
+   "croissant",
+   "cake",
+   "birthday cake",
+   "pastries"
+  ],
+  "palabras_fr": [
+   "boulangerie",
+   "pâtisserie",
+   "gâteau",
+   "gâteau d'anniversaire",
+   "pain au chocolat"
+  ]
  },
  {
   "id": "fruta",
@@ -1780,7 +2068,6 @@
    "fruta",
    "verdura",
    "plátanos",
-   "tomates",
    "manzanas",
    "naranjas",
    "patatas",
@@ -1869,7 +2156,28 @@
    "carxofes",
    "carbassa",
    "moniato",
-   "julivert",
+   "julivert"
+  ],
+  "tiendas": {
+   "shop=greengrocer": 0.95,
+   "shop=supermarket": 0.8,
+   "shop=convenience": 0.5
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Fruita i verdura",
+    "consejo": "A la fruiteria pots comprar la quantitat exacta que necessites."
+   },
+   "en": {
+    "nombre": "Fruit and vegetables",
+    "consejo": "At the greengrocer you can buy exactly the amount you need."
+   },
+   "fr": {
+    "nombre": "Fruits et légumes",
+    "consejo": "Chez le primeur, vous achetez la quantité exacte dont vous avez besoin."
+   }
+  },
+  "palabras_en": [
    "fruit",
    "vegetables",
    "apples",
@@ -1879,18 +2187,16 @@
    "potatoes",
    "onions",
    "greengrocer",
-   "fruits",
+   "fruits"
+  ],
+  "palabras_fr": [
    "légumes",
    "pommes",
    "bananes",
+   "tomates",
    "pommes de terre",
    "oignons"
-  ],
-  "tiendas": {
-   "shop=greengrocer": 0.95,
-   "shop=supermarket": 0.8,
-   "shop=convenience": 0.5
-  }
+  ]
  },
  {
   "id": "carne",
@@ -1906,7 +2212,6 @@
    "jamón",
    "carn",
    "pollastre",
-   "porc",
    "pernil",
    "filetes",
    "pechuga de pollo",
@@ -1947,26 +2252,45 @@
    "conill",
    "xai",
    "pit de pollastre",
-   "mandonguilles",
+   "mandonguilles"
+  ],
+  "tiendas": {
+   "shop=butcher": 0.95,
+   "shop=supermarket": 0.7,
+   "shop=convenience": 0.2
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Carn",
+    "consejo": "A la carnisseria te la poden tallar o picar al moment."
+   },
+   "en": {
+    "nombre": "Meat",
+    "consejo": "The butcher can cut or mince it for you on the spot."
+   },
+   "fr": {
+    "nombre": "Viande",
+    "consejo": "Le boucher peut la couper ou la hacher sur place."
+   }
+  },
+  "palabras_en": [
    "butcher",
    "meat",
    "chicken",
    "beef",
    "pork",
    "minced meat",
-   "sausages",
+   "sausages"
+  ],
+  "palabras_fr": [
    "boucherie",
    "viande",
    "poulet",
    "boeuf",
+   "porc",
    "viande hachée",
    "saucisses"
-  ],
-  "tiendas": {
-   "shop=butcher": 0.95,
-   "shop=supermarket": 0.7,
-   "shop=convenience": 0.2
-  }
+  ]
  },
  {
   "id": "pescado",
@@ -2020,25 +2344,43 @@
    "llagostins",
    "escamarlans",
    "rap",
-   "llenguado",
+   "llenguado"
+  ],
+  "tiendas": {
+   "shop=seafood": 0.95,
+   "shop=supermarket": 0.5
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Peix i marisc",
+    "consejo": "Les peixateries solen tancar els dilluns, perquè diumenge no hi ha llotja."
+   },
+   "en": {
+    "nombre": "Fish and seafood",
+    "consejo": "Fishmongers often close on Mondays because there's no fish market on Sunday."
+   },
+   "fr": {
+    "nombre": "Poisson et fruits de mer",
+    "consejo": "Les poissonneries ferment souvent le lundi, car il n'y a pas de criée le dimanche."
+   }
+  },
+  "palabras_en": [
    "fishmonger",
    "fish",
    "seafood",
    "salmon",
    "prawns",
    "shrimp",
-   "mussels",
+   "mussels"
+  ],
+  "palabras_fr": [
    "poissonnerie",
    "poisson",
    "fruits de mer",
    "saumon",
    "crevettes",
    "moules"
-  ],
-  "tiendas": {
-   "shop=seafood": 0.95,
-   "shop=supermarket": 0.5
-  }
+  ]
  },
  {
   "id": "bebidas-alcohol",
@@ -2047,7 +2389,6 @@
   "palabras": [
    "vino",
    "cava",
-   "whisky",
    "ginebra",
    "ron",
    "vermut",
@@ -2064,7 +2405,6 @@
    "priorat",
    "penedès",
    "cava brut",
-   "champagne",
    "sidra",
    "sangría",
    "cerveza artesana",
@@ -2076,7 +2416,6 @@
    "brandy",
    "coñac",
    "ron añejo",
-   "vodka",
    "tequila",
    "mezcal",
    "bourbon",
@@ -2090,23 +2429,44 @@
    "cervesa artesana",
    "ratafia",
    "conyac",
-   "rom",
-   "wine",
-   "beer",
-   "gin",
-   "liquor store",
-   "off licence",
-   "vin",
-   "bière",
-   "cave à vin",
-   "alcool"
+   "rom"
   ],
   "tiendas": {
    "shop=wine": 0.9,
    "shop=alcohol": 0.9,
    "shop=supermarket": 0.8,
    "shop=convenience": 0.7
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Vins i licors",
+    "consejo": "A les botigues de vins et recomanen segons el plat o el pressupost."
+   },
+   "en": {
+    "nombre": "Wine and spirits",
+    "consejo": "Wine shops will recommend something for your dish or budget."
+   },
+   "fr": {
+    "nombre": "Vins et spiritueux",
+    "consejo": "Les cavistes conseillent selon le plat ou le budget."
+   }
+  },
+  "palabras_en": [
+   "wine",
+   "beer",
+   "whisky",
+   "vodka",
+   "gin",
+   "champagne",
+   "liquor store",
+   "off licence"
+  ],
+  "palabras_fr": [
+   "vin",
+   "bière",
+   "cave à vin",
+   "alcool"
+  ]
  },
  {
   "id": "ropa",
@@ -2207,7 +2567,29 @@
    "davantal",
    "roba de feina",
    "guants de llana",
-   "barret",
+   "barret"
+  ],
+  "tiendas": {
+   "shop=clothes": 0.9,
+   "shop=department_store": 0.7,
+   "shop=variety_store": 0.3,
+   "shop=sports": 0.3
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Roba",
+    "consejo": "Si és per regalar, demana el tiquet regal per poder canviar la talla."
+   },
+   "en": {
+    "nombre": "Clothes",
+    "consejo": "If it's a gift, ask for a gift receipt so the size can be exchanged."
+   },
+   "fr": {
+    "nombre": "Vêtements",
+    "consejo": "Pour un cadeau, demandez un ticket cadeau pour pouvoir échanger la taille."
+   }
+  },
+  "palabras_en": [
    "clothes",
    "t-shirt",
    "shirt",
@@ -2220,7 +2602,9 @@
    "socks",
    "underwear",
    "pyjamas",
-   "swimsuit",
+   "swimsuit"
+  ],
+  "palabras_fr": [
    "vêtements",
    "tee-shirt",
    "chemise",
@@ -2232,13 +2616,7 @@
    "sous-vêtements",
    "pyjama",
    "maillot de bain"
-  ],
-  "tiendas": {
-   "shop=clothes": 0.9,
-   "shop=department_store": 0.7,
-   "shop=variety_store": 0.3,
-   "shop=sports": 0.3
-  }
+  ]
  },
  {
   "id": "calzado",
@@ -2289,27 +2667,45 @@
    "botes d'aigua",
    "botes de muntanya",
    "sabates de taló",
-   "calçador",
-   "shoes",
-   "trainers",
-   "sneakers",
-   "boots",
-   "sandals",
-   "flip flops",
-   "slippers",
-   "chaussures",
-   "baskets",
-   "bottes",
-   "sandales",
-   "tongs",
-   "chaussons"
+   "calçador"
   ],
   "tiendas": {
    "shop=shoes": 0.95,
    "shop=sports": 0.5,
    "shop=department_store": 0.5,
    "craft=shoemaker": 0.3
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Calçat",
+    "consejo": "Vés a emprovar-te sabates a la tarda: el peu està una mica més inflat i encertes millor la talla."
+   },
+   "en": {
+    "nombre": "Shoes",
+    "consejo": "Try shoes on in the afternoon: feet are slightly more swollen, so the size fits better."
+   },
+   "fr": {
+    "nombre": "Chaussures",
+    "consejo": "Essayez les chaussures l'après-midi : le pied est un peu gonflé et vous choisirez mieux la taille."
+   }
+  },
+  "palabras_en": [
+   "shoes",
+   "trainers",
+   "sneakers",
+   "boots",
+   "sandals",
+   "flip flops",
+   "slippers"
+  ],
+  "palabras_fr": [
+   "chaussures",
+   "baskets",
+   "bottes",
+   "sandales",
+   "tongs",
+   "chaussons"
+  ]
  },
  {
   "id": "reparar-calzado",
@@ -2337,19 +2733,37 @@
    "hacer agujero cinturón",
    "tenyir sabates",
    "arreglar sabates",
-   "posar tapes",
-   "shoe repair",
-   "cobbler",
-   "heel repair",
-   "key cutting",
-   "cordonnier",
-   "réparation de chaussures"
+   "posar tapes"
   ],
   "tiendas": {
    "craft=shoemaker": 0.95,
    "craft=key_cutter": 0.4,
    "shop=shoe_repair": 0.95
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Reparació de calçat i bosses",
+    "consejo": "Molts sabaters també copien claus i arreglen bosses i cremalleres."
+   },
+   "en": {
+    "nombre": "Shoe and bag repair",
+    "consejo": "Many cobblers also cut keys and fix bags and zips."
+   },
+   "fr": {
+    "nombre": "Cordonnerie et maroquinerie",
+    "consejo": "Beaucoup de cordonniers font aussi les doubles de clés et réparent sacs et fermetures."
+   }
+  },
+  "palabras_en": [
+   "shoe repair",
+   "cobbler",
+   "heel repair",
+   "key cutting"
+  ],
+  "palabras_fr": [
+   "cordonnier",
+   "réparation de chaussures"
+  ]
  },
  {
   "id": "arreglos-ropa",
@@ -2381,20 +2795,38 @@
    "escurçar pantalons",
    "canviar cremallera",
    "cosir botó",
-   "apedaçar",
-   "clothing alterations",
-   "tailor",
-   "hem trousers",
-   "sewing repair",
-   "retouches",
-   "couturière"
+   "apedaçar"
   ],
   "tiendas": {
    "craft=tailor": 0.9,
    "shop=tailor": 0.9,
    "shop=sewing": 0.4,
    "shop=dry_cleaning": 0.5
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Arranjaments de roba",
+    "consejo": "Porta la peça posada o una que et vagi bé com a referència."
+   },
+   "en": {
+    "nombre": "Clothing alterations",
+    "consejo": "Wear the garment or bring one that fits well as a reference."
+   },
+   "fr": {
+    "nombre": "Retouches",
+    "consejo": "Portez le vêtement ou apportez-en un qui vous va bien comme référence."
+   }
+  },
+  "palabras_en": [
+   "clothing alterations",
+   "tailor",
+   "hem trousers",
+   "sewing repair"
+  ],
+  "palabras_fr": [
+   "retouches",
+   "couturière"
+  ]
  },
  {
   "id": "merceria",
@@ -2462,7 +2894,29 @@
    "ganxet",
    "cabdell",
    "llana merino",
-   "pedaços",
+   "pedaços"
+  ],
+  "tiendas": {
+   "shop=sewing": 0.95,
+   "shop=haberdashery": 0.95,
+   "shop=fabric": 0.6,
+   "shop=variety_store": 0.5
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Merceria i labors",
+    "consejo": "Porta una mostra del color o la peça per encertar."
+   },
+   "en": {
+    "nombre": "Haberdashery and crafts",
+    "consejo": "Bring a colour sample or the garment to get it right."
+   },
+   "fr": {
+    "nombre": "Mercerie et ouvrages",
+    "consejo": "Apportez un échantillon de couleur ou le vêtement pour ne pas vous tromper."
+   }
+  },
+  "palabras_en": [
    "haberdashery",
    "thread",
    "sewing needle",
@@ -2470,7 +2924,9 @@
    "zip",
    "zipper",
    "wool",
-   "knitting",
+   "knitting"
+  ],
+  "palabras_fr": [
    "mercerie",
    "fil à coudre",
    "aiguille",
@@ -2478,13 +2934,7 @@
    "fermeture éclair",
    "laine",
    "tricot"
-  ],
-  "tiendas": {
-   "shop=sewing": 0.95,
-   "shop=haberdashery": 0.95,
-   "shop=fabric": 0.6,
-   "shop=variety_store": 0.5
-  }
+  ]
  },
  {
   "id": "deportes",
@@ -2581,7 +3031,29 @@
    "ulleres de natació",
    "aletes",
    "patins",
-   "monopatí",
+   "monopatí"
+  ],
+  "tiendas": {
+   "shop=sports": 0.95,
+   "shop=department_store": 0.5,
+   "shop=variety_store": 0.3,
+   "shop=bicycle": 0.2
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Esports",
+    "consejo": "A les botigues grans d'esport solen deixar provar el material."
+   },
+   "en": {
+    "nombre": "Sports",
+    "consejo": "Big sports shops usually let you try the gear."
+   },
+   "fr": {
+    "nombre": "Sport",
+    "consejo": "Les grands magasins de sport laissent souvent essayer le matériel."
+   }
+  },
+  "palabras_en": [
    "sports shop",
    "football",
    "ball",
@@ -2590,20 +3062,16 @@
    "yoga mat",
    "tennis racket",
    "swimming goggles",
-   "dumbbells",
+   "dumbbells"
+  ],
+  "palabras_fr": [
    "magasin de sport",
    "ballon",
    "tapis de yoga",
    "raquette de tennis",
    "lunettes de natation",
    "haltères"
-  ],
-  "tiendas": {
-   "shop=sports": 0.95,
-   "shop=department_store": 0.5,
-   "shop=variety_store": 0.3,
-   "shop=bicycle": 0.2
-  }
+  ]
  },
  {
   "id": "bici",
@@ -2682,7 +3150,27 @@
    "llum del darrere",
    "parafangs",
    "cistella bici",
-   "cadenat en u",
+   "cadenat en u"
+  ],
+  "tiendas": {
+   "shop=bicycle": 0.95,
+   "shop=sports": 0.5
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Bicicletes i patinets",
+    "consejo": "Si és una avaria, truca abans: els tallers de bici van amb cita en temporada alta."
+   },
+   "en": {
+    "nombre": "Bikes and scooters",
+    "consejo": "For repairs, call first: bike workshops need appointments in peak season."
+   },
+   "fr": {
+    "nombre": "Vélos et trottinettes",
+    "consejo": "Pour une panne, appelez avant : les ateliers vélo fonctionnent sur rendez-vous en haute saison."
+   }
+  },
+  "palabras_en": [
    "bicycle",
    "bike",
    "bike tube",
@@ -2690,17 +3178,15 @@
    "bike lock",
    "bike light",
    "bike repair",
-   "helmet",
+   "helmet"
+  ],
+  "palabras_fr": [
    "vélo",
    "chambre à air",
    "antivol vélo",
    "casque vélo",
    "réparation vélo"
-  ],
-  "tiendas": {
-   "shop=bicycle": 0.95,
-   "shop=sports": 0.5
-  }
+  ]
  },
  {
   "id": "coche",
@@ -2776,16 +3262,7 @@
    "gat",
    "bombeta h7",
    "cadenes de neu",
-   "casc moto",
-   "car parts",
-   "car battery",
-   "wiper blades",
-   "motor oil",
-   "car accessories",
-   "pièces auto",
-   "batterie voiture",
-   "essuie-glace",
-   "huile moteur"
+   "casc moto"
   ],
   "tiendas": {
    "shop=car_parts": 0.9,
@@ -2793,7 +3270,34 @@
    "shop=car_repair": 0.5,
    "shop=motorcycle": 0.5,
    "shop=doityourself": 0.3
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Cotxe i moto",
+    "consejo": "Apunta marca, model i any del vehicle: gairebé tot va per referència."
+   },
+   "en": {
+    "nombre": "Car and motorbike",
+    "consejo": "Note the make, model and year: almost everything goes by part number."
+   },
+   "fr": {
+    "nombre": "Auto et moto",
+    "consejo": "Notez marque, modèle et année du véhicule : presque tout se fait par référence."
+   }
+  },
+  "palabras_en": [
+   "car parts",
+   "car battery",
+   "wiper blades",
+   "motor oil",
+   "car accessories"
+  ],
+  "palabras_fr": [
+   "pièces auto",
+   "batterie voiture",
+   "essuie-glace",
+   "huile moteur"
+  ]
  },
  {
   "id": "juguetes",
@@ -2801,10 +3305,8 @@
   "consejo": "Mira la edad recomendada en la caja, sobre todo para menores de 3 años.",
   "palabras": [
    "juguete",
-   "puzzle",
    "peluche",
    "muñeca",
-   "lego",
    "juego de mesa",
    "cartas",
    "baraja",
@@ -2884,14 +3386,7 @@
    "tricicle",
    "gronxador",
    "piscina inflable",
-   "galleda i pala",
-   "toys",
-   "toy",
-   "board game",
-   "doll",
-   "jouets",
-   "jeu de société",
-   "poupée"
+   "galleda i pala"
   ],
   "tiendas": {
    "shop=toys": 0.95,
@@ -2899,7 +3394,34 @@
    "shop=department_store": 0.6,
    "shop=games": 0.8,
    "shop=books": 0.2
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Joguines i jocs",
+    "consejo": "Mira l'edat recomanada a la caixa, sobretot per a menors de 3 anys."
+   },
+   "en": {
+    "nombre": "Toys and games",
+    "consejo": "Check the recommended age on the box, especially for under-3s."
+   },
+   "fr": {
+    "nombre": "Jouets et jeux",
+    "consejo": "Regardez l'âge recommandé sur la boîte, surtout pour les moins de 3 ans."
+   }
+  },
+  "palabras_en": [
+   "toys",
+   "toy",
+   "board game",
+   "puzzle",
+   "doll",
+   "lego"
+  ],
+  "palabras_fr": [
+   "jouets",
+   "jeu de société",
+   "poupée"
+  ]
  },
  {
   "id": "fiestas",
@@ -2965,18 +3487,7 @@
    "llums de nadal",
    "pessebre",
    "tió",
-   "petards",
-   "party supplies",
-   "balloons",
-   "birthday candles",
-   "costume",
-   "fancy dress",
-   "decorations",
-   "articles de fête",
-   "ballons",
-   "bougies d'anniversaire",
-   "déguisement",
-   "décorations"
+   "petards"
   ],
   "tiendas": {
    "shop=party": 0.9,
@@ -2984,7 +3495,36 @@
    "shop=stationery": 0.4,
    "shop=toys": 0.3,
    "shop=supermarket": 0.3
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Festes i aniversaris",
+    "consejo": "Els basars solen tenir de tot per a festes i a bon preu."
+   },
+   "en": {
+    "nombre": "Parties and birthdays",
+    "consejo": "Bazaars usually have party supplies at good prices."
+   },
+   "fr": {
+    "nombre": "Fêtes et anniversaires",
+    "consejo": "Les bazars ont souvent tout pour les fêtes à bon prix."
+   }
+  },
+  "palabras_en": [
+   "party supplies",
+   "balloons",
+   "birthday candles",
+   "costume",
+   "fancy dress",
+   "decorations"
+  ],
+  "palabras_fr": [
+   "articles de fête",
+   "ballons",
+   "bougies d'anniversaire",
+   "déguisement",
+   "décorations"
+  ]
  },
  {
   "id": "regalos",
@@ -3003,7 +3543,6 @@
    "taza personalizada",
    "detalle",
    "recuerdo",
-   "souvenir",
    "imán nevera",
    "llavero",
    "figura decorativa",
@@ -3028,13 +3567,7 @@
    "imant",
    "capsa regal",
    "targeta regal",
-   "felicitació",
-   "gift",
-   "present",
-   "gift shop",
-   "birthday present",
-   "cadeau",
-   "boutique de cadeaux"
+   "felicitació"
   ],
   "tiendas": {
    "shop=gift": 0.8,
@@ -3042,7 +3575,32 @@
    "shop=variety_store": 0.6,
    "shop=department_store": 0.5,
    "shop=books": 0.4
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Regals i embolcall",
+    "consejo": "Algunes papereries t'emboliquen el regal si el compres allà."
+   },
+   "en": {
+    "nombre": "Gifts and wrapping",
+    "consejo": "Some stationers gift-wrap for free if you buy there."
+   },
+   "fr": {
+    "nombre": "Cadeaux et emballage",
+    "consejo": "Certaines papeteries emballent le cadeau si vous l'achetez chez elles."
+   }
+  },
+  "palabras_en": [
+   "gift",
+   "present",
+   "souvenir",
+   "gift shop",
+   "birthday present"
+  ],
+  "palabras_fr": [
+   "cadeau",
+   "boutique de cadeaux"
+  ]
  },
  {
   "id": "libros",
@@ -3104,20 +3662,7 @@
    "quadern de vacances",
    "atles",
    "mots encreuats",
-   "premsa",
-   "book",
-   "books",
-   "novel",
-   "bookshop",
-   "bookstore",
-   "dictionary",
-   "comic",
-   "livre",
-   "livres",
-   "roman",
-   "librairie",
-   "dictionnaire",
-   "bande dessinée"
+   "premsa"
   ],
   "tiendas": {
    "shop=books": 0.9,
@@ -3125,7 +3670,38 @@
    "shop=kiosk": 0.5,
    "shop=stationery": 0.3,
    "shop=department_store": 0.4
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Llibres i premsa",
+    "consejo": "Si la llibreria no el té, solen demanar-lo i arriba en un o dos dies."
+   },
+   "en": {
+    "nombre": "Books and press",
+    "consejo": "If the bookshop doesn't have it, they can usually order it in a day or two."
+   },
+   "fr": {
+    "nombre": "Livres et presse",
+    "consejo": "Si la librairie ne l'a pas, elle peut le commander en un ou deux jours."
+   }
+  },
+  "palabras_en": [
+   "book",
+   "books",
+   "novel",
+   "bookshop",
+   "bookstore",
+   "dictionary",
+   "comic"
+  ],
+  "palabras_fr": [
+   "livre",
+   "livres",
+   "roman",
+   "librairie",
+   "dictionnaire",
+   "bande dessinée"
+  ]
  },
  {
   "id": "papeleria",
@@ -3244,7 +3820,31 @@
    "tremps",
    "aquarel·la",
    "pinzells",
-   "llenç",
+   "llenç"
+  ],
+  "tiendas": {
+   "shop=stationery": 0.95,
+   "shop=variety_store": 0.7,
+   "shop=books": 0.4,
+   "shop=newsagent": 0.4,
+   "shop=copyshop": 0.3,
+   "shop=supermarket": 0.3
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Papereria i oficina",
+    "consejo": "Les papereries de barri solen vendre material solt, per unitats."
+   },
+   "en": {
+    "nombre": "Stationery and office",
+    "consejo": "Local stationers usually sell items individually."
+   },
+   "fr": {
+    "nombre": "Papeterie et bureau",
+    "consejo": "Les papeteries de quartier vendent souvent à l'unité."
+   }
+  },
+  "palabras_en": [
    "stationery",
    "pen",
    "pencil",
@@ -3256,7 +3856,9 @@
    "ruler",
    "eraser",
    "rubber",
-   "highlighter",
+   "highlighter"
+  ],
+  "palabras_fr": [
    "papeterie",
    "stylo",
    "crayon",
@@ -3267,15 +3869,7 @@
    "règle",
    "gomme",
    "surligneur"
-  ],
-  "tiendas": {
-   "shop=stationery": 0.95,
-   "shop=variety_store": 0.7,
-   "shop=books": 0.4,
-   "shop=newsagent": 0.4,
-   "shop=copyshop": 0.3,
-   "shop=supermarket": 0.3
-  }
+  ]
  },
  {
   "id": "copisteria",
@@ -3324,23 +3918,41 @@
    "enquadernació",
    "plastificat",
    "escaneig",
-   "imprimir apunts",
-   "print",
-   "printing",
-   "photocopy",
-   "copy shop",
-   "scan",
-   "binding",
-   "imprimer",
-   "impression",
-   "photocopie",
-   "reprographie"
+   "imprimir apunts"
   ],
   "tiendas": {
    "shop=copyshop": 0.95,
    "shop=stationery": 0.5,
    "shop=photo": 0.3
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Copisteria",
+    "consejo": "Envia l'arxiu abans per correu i sol estar llest quan arribes."
+   },
+   "en": {
+    "nombre": "Copy shop",
+    "consejo": "Email the file ahead and it's usually ready when you arrive."
+   },
+   "fr": {
+    "nombre": "Reprographie",
+    "consejo": "Envoyez le fichier par e-mail avant et il sera souvent prêt à votre arrivée."
+   }
+  },
+  "palabras_en": [
+   "print",
+   "printing",
+   "photocopy",
+   "copy shop",
+   "scan",
+   "binding"
+  ],
+  "palabras_fr": [
+   "imprimer",
+   "impression",
+   "photocopie",
+   "reprographie"
+  ]
  },
  {
   "id": "fotos",
@@ -3385,21 +3997,39 @@
    "rodet",
    "càmera d'un sol ús",
    "fotos de passaport",
-   "àlbum de fotos",
-   "photo printing",
-   "passport photo",
-   "camera",
-   "photo",
-   "photos d'identité",
-   "appareil photo",
-   "développement photo"
+   "àlbum de fotos"
   ],
   "tiendas": {
    "shop=photo": 0.9,
    "shop=copyshop": 0.4,
    "shop=electronics": 0.3,
    "shop=variety_store": 0.3
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Fotografia",
+    "consejo": "Per a fotos de DNI o passaport, porta la cara destapada i sense ulleres."
+   },
+   "en": {
+    "nombre": "Photography",
+    "consejo": "For ID or passport photos, keep your face clear and no glasses."
+   },
+   "fr": {
+    "nombre": "Photographie",
+    "consejo": "Pour les photos d'identité, dégagez le visage et retirez vos lunettes."
+   }
+  },
+  "palabras_en": [
+   "photo printing",
+   "passport photo",
+   "camera",
+   "photo"
+  ],
+  "palabras_fr": [
+   "photos d'identité",
+   "appareil photo",
+   "développement photo"
+  ]
  },
  {
   "id": "optica",
@@ -3441,21 +4071,39 @@
    "ulleres de lectura",
    "líquid de lentilles",
    "drap ulleres",
-   "arreglar ulleres",
-   "glasses",
-   "sunglasses",
-   "contact lenses",
-   "optician",
-   "lunettes",
-   "lunettes de soleil",
-   "lentilles de contact",
-   "opticien"
+   "arreglar ulleres"
   ],
   "tiendas": {
    "shop=optician": 0.95,
    "amenity=pharmacy": 0.4,
    "shop=department_store": 0.3
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Òptica",
+    "consejo": "Les òptiques solen ajustar i estrènyer cargols d'ulleres gratis."
+   },
+   "en": {
+    "nombre": "Opticians",
+    "consejo": "Opticians usually adjust glasses and tighten screws for free."
+   },
+   "fr": {
+    "nombre": "Opticien",
+    "consejo": "Les opticiens ajustent et resserrent souvent les vis des lunettes gratuitement."
+   }
+  },
+  "palabras_en": [
+   "glasses",
+   "sunglasses",
+   "contact lenses",
+   "optician"
+  ],
+  "palabras_fr": [
+   "lunettes",
+   "lunettes de soleil",
+   "lentilles de contact",
+   "opticien"
+  ]
  },
  {
   "id": "relojes-joyas",
@@ -3518,7 +4166,29 @@
    "arracades d'anella",
    "braçalet",
    "bijuteria",
-   "gravat",
+   "gravat"
+  ],
+  "tiendas": {
+   "shop=watches": 0.9,
+   "shop=jewelry": 0.8,
+   "craft=watchmaker": 0.8,
+   "shop=department_store": 0.4
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Rellotges i joieria",
+    "consejo": "Canviar la corretja o la pila del rellotge se sol fer al moment."
+   },
+   "en": {
+    "nombre": "Watches and jewellery",
+    "consejo": "Watch straps and batteries are usually changed on the spot."
+   },
+   "fr": {
+    "nombre": "Montres et bijoux",
+    "consejo": "Le changement de bracelet ou de pile se fait généralement sur place."
+   }
+  },
+  "palabras_en": [
    "watch",
    "watch battery",
    "watch strap",
@@ -3526,7 +4196,9 @@
    "jewelry",
    "ring",
    "necklace",
-   "earrings",
+   "earrings"
+  ],
+  "palabras_fr": [
    "montre",
    "pile de montre",
    "bracelet de montre",
@@ -3534,13 +4206,7 @@
    "bague",
    "collier",
    "boucles d'oreilles"
-  ],
-  "tiendas": {
-   "shop=watches": 0.9,
-   "shop=jewelry": 0.8,
-   "craft=watchmaker": 0.8,
-   "shop=department_store": 0.4
-  }
+  ]
  },
  {
   "id": "hogar",
@@ -3692,35 +4358,6 @@
    "manta",
    "cortines",
    "estora",
-   "spoon",
-   "fork",
-   "knife",
-   "frying pan",
-   "saucepan",
-   "cutlery",
-   "plates",
-   "glasses",
-   "mug",
-   "cup",
-   "towel",
-   "sheets",
-   "pillow",
-   "coat hanger",
-   "kitchen",
-   "cuillère",
-   "fourchette",
-   "couteau",
-   "poêle",
-   "casserole",
-   "couverts",
-   "assiettes",
-   "verre",
-   "tasse",
-   "serviette",
-   "draps",
-   "oreiller",
-   "cintre",
-   "cuisine",
    "cuchara",
    "cucharas",
    "cucharilla",
@@ -3740,7 +4377,54 @@
    "shop=department_store": 0.6,
    "shop=hardware": 0.4,
    "shop=supermarket": 0.3
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Llar i cuina",
+    "consejo": "Als basars hi ha gairebé de tot per a casa; a les botigues de parament, més qualitat."
+   },
+   "en": {
+    "nombre": "Home and kitchen",
+    "consejo": "Bazaars have almost everything for the home; homeware shops have better quality."
+   },
+   "fr": {
+    "nombre": "Maison et cuisine",
+    "consejo": "Les bazars ont presque tout pour la maison ; les magasins d'arts de la table, plus de qualité."
+   }
+  },
+  "palabras_en": [
+   "spoon",
+   "fork",
+   "knife",
+   "frying pan",
+   "saucepan",
+   "cutlery",
+   "plates",
+   "glasses",
+   "mug",
+   "cup",
+   "towel",
+   "sheets",
+   "pillow",
+   "coat hanger",
+   "kitchen"
+  ],
+  "palabras_fr": [
+   "cuillère",
+   "fourchette",
+   "couteau",
+   "poêle",
+   "casserole",
+   "couverts",
+   "assiettes",
+   "verre",
+   "tasse",
+   "serviette",
+   "draps",
+   "oreiller",
+   "cintre",
+   "cuisine"
+  ]
  },
  {
   "id": "muebles",
@@ -3815,21 +4499,7 @@
    "catifa gran",
    "quadres",
    "làmines",
-   "plantes artificials",
-   "furniture",
-   "chair",
-   "table",
-   "sofa",
-   "shelf",
-   "wardrobe",
-   "desk",
-   "bookcase",
-   "meubles",
-   "chaise",
-   "canapé",
-   "étagère",
-   "armoire",
-   "bureau"
+   "plantes artificials"
   ],
   "tiendas": {
    "shop=furniture": 0.8,
@@ -3837,7 +4507,39 @@
    "shop=houseware": 0.4,
    "shop=department_store": 0.4,
    "shop=variety_store": 0.4
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Mobles i decoració",
+    "consejo": "Mesura l'espai abans d'anar-hi i porta les mides al mòbil."
+   },
+   "en": {
+    "nombre": "Furniture and decor",
+    "consejo": "Measure the space before you go and keep the measurements on your phone."
+   },
+   "fr": {
+    "nombre": "Meubles et déco",
+    "consejo": "Mesurez l'espace avant d'y aller et gardez les dimensions sur votre téléphone."
+   }
+  },
+  "palabras_en": [
+   "furniture",
+   "chair",
+   "table",
+   "sofa",
+   "shelf",
+   "wardrobe",
+   "desk",
+   "bookcase"
+  ],
+  "palabras_fr": [
+   "meubles",
+   "chaise",
+   "canapé",
+   "étagère",
+   "armoire",
+   "bureau"
+  ]
  },
  {
   "id": "descanso",
@@ -3882,21 +4584,39 @@
    "llençols de franela",
    "capçal",
    "bressol",
-   "sac de dormir",
-   "mattress",
-   "pillow",
-   "duvet",
-   "bed",
-   "matelas",
-   "couette",
-   "lit"
+   "sac de dormir"
   ],
   "tiendas": {
    "shop=bed": 0.9,
    "shop=furniture": 0.5,
    "shop=department_store": 0.5,
    "shop=houseware": 0.4
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Descans",
+    "consejo": "Prova el matalàs o el coixí a la botiga almenys uns minuts."
+   },
+   "en": {
+    "nombre": "Beds and mattresses",
+    "consejo": "Try the mattress or pillow in the shop for at least a few minutes."
+   },
+   "fr": {
+    "nombre": "Literie",
+    "consejo": "Essayez le matelas ou l'oreiller en magasin au moins quelques minutes."
+   }
+  },
+  "palabras_en": [
+   "mattress",
+   "pillow",
+   "duvet",
+   "bed"
+  ],
+  "palabras_fr": [
+   "matelas",
+   "couette",
+   "lit"
+  ]
  },
  {
   "id": "cerrajeria",
@@ -3937,23 +4657,41 @@
    "clau de cotxe",
    "comandament de cotxe",
    "clau de bústia",
-   "caixa forta",
-   "locksmith",
-   "key copy",
-   "spare key",
-   "lock",
-   "padlock",
-   "serrurier",
-   "double de clé",
-   "serrure",
-   "cadenas"
+   "caixa forta"
   ],
   "tiendas": {
    "shop=locksmith": 0.95,
    "craft=key_cutter": 0.85,
    "craft=shoemaker": 0.5,
    "shop=hardware": 0.5
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Serralleria",
+    "consejo": "Si t'has quedat fora, demana pressupost abans que comencin: les urgències poden ser cares."
+   },
+   "en": {
+    "nombre": "Locksmith",
+    "consejo": "If you're locked out, ask for a quote before they start: emergencies can be expensive."
+   },
+   "fr": {
+    "nombre": "Serrurerie",
+    "consejo": "Si vous êtes enfermé dehors, demandez un devis avant l'intervention : les urgences coûtent cher."
+   }
+  },
+  "palabras_en": [
+   "locksmith",
+   "key copy",
+   "spare key",
+   "lock",
+   "padlock"
+  ],
+  "palabras_fr": [
+   "serrurier",
+   "double de clé",
+   "serrure",
+   "cadenas"
+  ]
  },
  {
   "id": "estanco",
@@ -3970,7 +4708,6 @@
    "T-casual",
    "bono transporte",
    "billete metro",
-   "tabac",
    "encenedor",
    "loteria",
    "targeta T",
@@ -3987,7 +4724,6 @@
    "cachimba",
    "puros",
    "sellos de correos",
-   "timbres",
    "papel timbrado",
    "tarjeta t-usual",
    "recarga t-mobilitat",
@@ -4000,21 +4736,42 @@
    "llumins",
    "segells",
    "t-usual",
-   "t-mobilitat",
-   "tobacco",
-   "cigarettes",
-   "lighter",
-   "rolling papers",
-   "stamps",
-   "briquet",
-   "feuilles à rouler"
+   "t-mobilitat"
   ],
   "tiendas": {
    "shop=tobacco": 0.95,
    "shop=kiosk": 0.4,
    "shop=convenience": 0.3,
    "shop=newsagent": 0.3
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Estanc",
+    "consejo": "Als estancs de Barcelona també venen segells i, molts, targetes de transport."
+   },
+   "en": {
+    "nombre": "Tobacconist",
+    "consejo": "Barcelona tobacconists also sell stamps and many sell transport cards."
+   },
+   "fr": {
+    "nombre": "Bureau de tabac",
+    "consejo": "À Barcelone, les bureaux de tabac vendent aussi des timbres et souvent des cartes de transport."
+   }
+  },
+  "palabras_en": [
+   "tobacco",
+   "cigarettes",
+   "lighter",
+   "rolling papers",
+   "stamps"
+  ],
+  "palabras_fr": [
+   "tabac",
+   "cigarettes",
+   "briquet",
+   "feuilles à rouler",
+   "timbres"
+  ]
  },
  {
   "id": "musica",
@@ -4067,23 +4824,41 @@
    "faristol",
    "harmònica",
    "flauta dolça",
-   "partitures",
-   "music shop",
-   "guitar",
-   "guitar strings",
-   "piano",
-   "drum",
-   "vinyl",
-   "magasin de musique",
-   "guitare",
-   "cordes de guitare",
-   "batterie musique"
+   "partitures"
   ],
   "tiendas": {
    "shop=musical_instrument": 0.95,
    "shop=music": 0.5,
    "shop=electronics": 0.2
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Instruments musicals",
+    "consejo": "Per a cordes, apunta el calibre o porta la guitarra."
+   },
+   "en": {
+    "nombre": "Musical instruments",
+    "consejo": "For strings, note the gauge or bring the guitar."
+   },
+   "fr": {
+    "nombre": "Instruments de musique",
+    "consejo": "Pour des cordes, notez le calibre ou apportez la guitare."
+   }
+  },
+  "palabras_en": [
+   "music shop",
+   "guitar",
+   "guitar strings",
+   "piano",
+   "drum",
+   "vinyl"
+  ],
+  "palabras_fr": [
+   "magasin de musique",
+   "guitare",
+   "cordes de guitare",
+   "batterie musique"
+  ]
  },
  {
   "id": "bebe",
@@ -4163,7 +4938,30 @@
    "potets",
    "pitet",
    "cotxet",
-   "cadireta de cotxe",
+   "cadireta de cotxe"
+  ],
+  "tiendas": {
+   "shop=baby_goods": 0.9,
+   "amenity=pharmacy": 0.7,
+   "shop=supermarket": 0.6,
+   "shop=department_store": 0.4,
+   "shop=chemist": 0.5
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Nadons",
+    "consejo": "Bolquers i llet de fórmula també són a les farmàcies, obertes més hores."
+   },
+   "en": {
+    "nombre": "Babies",
+    "consejo": "Nappies and formula are also sold in pharmacies, which open longer."
+   },
+   "fr": {
+    "nombre": "Bébés",
+    "consejo": "Couches et lait infantile se trouvent aussi en pharmacie, ouverte plus longtemps."
+   }
+  },
+  "palabras_en": [
    "baby",
    "nappies",
    "diapers",
@@ -4172,20 +4970,15 @@
    "pacifier",
    "pram",
    "stroller",
-   "baby food",
+   "baby food"
+  ],
+  "palabras_fr": [
    "bébé",
    "couches",
    "biberon",
    "tétine",
    "poussette"
-  ],
-  "tiendas": {
-   "shop=baby_goods": 0.9,
-   "amenity=pharmacy": 0.7,
-   "shop=supermarket": 0.6,
-   "shop=department_store": 0.4,
-   "shop=chemist": 0.5
-  }
+  ]
  },
  {
   "id": "paraguas",
@@ -4213,16 +5006,34 @@
    "paraigua plegable",
    "capa de pluja",
    "poncho",
-   "botes de pluja",
-   "umbrella",
-   "parapluie"
+   "botes de pluja"
   ],
   "tiendas": {
    "shop=variety_store": 0.8,
    "shop=department_store": 0.6,
    "shop=convenience": 0.3,
    "shop=clothes": 0.3
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Paraigües i pluja",
+    "consejo": "Els dies de pluja els basars i colmados els posen a la porta."
+   },
+   "en": {
+    "nombre": "Umbrellas and rain",
+    "consejo": "On rainy days bazaars and corner shops put them by the door."
+   },
+   "fr": {
+    "nombre": "Parapluies et pluie",
+    "consejo": "Les jours de pluie, bazars et épiceries les mettent à l'entrée."
+   }
+  },
+  "palabras_en": [
+   "umbrella"
+  ],
+  "palabras_fr": [
+   "parapluie"
+  ]
  },
  {
   "id": "bolsos-maletas",
@@ -4269,17 +5080,7 @@
    "cartera de pell",
    "tarjeter",
    "cinturó de pell",
-   "necesser",
-   "suitcase",
-   "luggage",
-   "backpack",
-   "handbag",
-   "wallet",
-   "purse",
-   "valise",
-   "sac à dos",
-   "sac à main",
-   "portefeuille"
+   "necesser"
   ],
   "tiendas": {
    "shop=bag": 0.9,
@@ -4287,7 +5088,35 @@
    "shop=department_store": 0.6,
    "shop=variety_store": 0.4,
    "shop=sports": 0.3
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Bosses i maletes",
+    "consejo": "Comprova les mides d'equipatge de mà de la teva aerolínia."
+   },
+   "en": {
+    "nombre": "Bags and suitcases",
+    "consejo": "Check your airline's cabin baggage dimensions."
+   },
+   "fr": {
+    "nombre": "Sacs et valises",
+    "consejo": "Vérifiez les dimensions bagage cabine de votre compagnie aérienne."
+   }
+  },
+  "palabras_en": [
+   "suitcase",
+   "luggage",
+   "backpack",
+   "handbag",
+   "wallet",
+   "purse"
+  ],
+  "palabras_fr": [
+   "valise",
+   "sac à dos",
+   "sac à main",
+   "portefeuille"
+  ]
  },
  {
   "id": "tintoreria",
@@ -4318,19 +5147,37 @@
    "rentar catifa",
    "planxar camises",
    "rentar roba",
-   "assecar roba",
-   "dry cleaning",
-   "dry cleaner",
-   "laundry",
-   "laundrette",
-   "pressing",
-   "laverie",
-   "nettoyage à sec"
+   "assecar roba"
   ],
   "tiendas": {
    "shop=dry_cleaning": 0.95,
    "shop=laundry": 0.9
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Tintoreria i bugaderia",
+    "consejo": "Per a taques difícils, digues al tintorer de què són."
+   },
+   "en": {
+    "nombre": "Dry cleaning and laundry",
+    "consejo": "For tough stains, tell the dry cleaner what caused them."
+   },
+   "fr": {
+    "nombre": "Pressing et laverie",
+    "consejo": "Pour les taches difficiles, dites au teinturier de quoi il s'agit."
+   }
+  },
+  "palabras_en": [
+   "dry cleaning",
+   "dry cleaner",
+   "laundry",
+   "laundrette"
+  ],
+  "palabras_fr": [
+   "pressing",
+   "laverie",
+   "nettoyage à sec"
+  ]
  },
  {
   "id": "informatica-reparacion",
@@ -4366,18 +5213,36 @@
    "canviar pantalla",
    "reparar ordinador",
    "recuperar dades",
-   "servei tècnic",
-   "computer repair",
-   "laptop repair",
-   "phone repair shop",
-   "réparation ordinateur"
+   "servei tècnic"
   ],
   "tiendas": {
    "shop=mobile_phone": 0.7,
    "shop=computer": 0.7,
    "craft=electronics_repair": 0.9,
    "shop=electronics": 0.5
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Reparació d'aparells",
+    "consejo": "Demana pressupost abans de deixar l'aparell; de vegades surt més a compte un de nou."
+   },
+   "en": {
+    "nombre": "Device repair",
+    "consejo": "Ask for a quote before leaving the device; sometimes a new one is better value."
+   },
+   "fr": {
+    "nombre": "Réparation d'appareils",
+    "consejo": "Demandez un devis avant de laisser l'appareil ; parfois un neuf revient moins cher."
+   }
+  },
+  "palabras_en": [
+   "computer repair",
+   "laptop repair",
+   "phone repair shop"
+  ],
+  "palabras_fr": [
+   "réparation ordinateur"
+  ]
  },
  {
   "id": "golosinas",
@@ -4416,15 +5281,7 @@
    "torró",
    "ametlles",
    "avellanes",
-   "castanyes",
-   "sweets",
-   "candy",
-   "chocolate",
-   "gummies",
-   "lollipop",
-   "bonbons",
-   "chocolat",
-   "sucettes"
+   "castanyes"
   ],
   "tiendas": {
    "shop=confectionery": 0.9,
@@ -4434,7 +5291,33 @@
    "shop=supermarket": 0.6,
    "shop=convenience": 0.6,
    "shop=newsagent": 0.4
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Llaminadures i dolços",
+    "consejo": "Les botigues de llaminadures venen a granel: te'n pots endur la quantitat que vulguis."
+   },
+   "en": {
+    "nombre": "Sweets and treats",
+    "consejo": "Sweet shops sell by weight: take as much as you like."
+   },
+   "fr": {
+    "nombre": "Bonbons et confiseries",
+    "consejo": "Les confiseries vendent en vrac : prenez la quantité que vous voulez."
+   }
+  },
+  "palabras_en": [
+   "sweets",
+   "candy",
+   "chocolate",
+   "gummies",
+   "lollipop"
+  ],
+  "palabras_fr": [
+   "bonbons",
+   "chocolat",
+   "sucettes"
+  ]
  },
  {
   "id": "cafe-te",
@@ -4462,16 +5345,7 @@
    "cápsulas de café",
    "cápsulas nespresso",
    "cápsulas dolce gusto",
-   "càpsules de cafè",
-   "coffee beans",
-   "ground coffee",
-   "coffee capsules",
-   "tea",
-   "herbal tea",
-   "café en grains",
-   "capsules de café",
-   "thé",
-   "tisane"
+   "càpsules de cafè"
   ],
   "tiendas": {
    "shop=coffee": 0.9,
@@ -4479,7 +5353,34 @@
    "shop=supermarket": 0.7,
    "shop=herbalist": 0.5,
    "shop=deli": 0.4
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Cafè, te i infusions",
+    "consejo": "A les botigues de cafè et molen el gra al moment per a la teva cafetera."
+   },
+   "en": {
+    "nombre": "Coffee, tea and infusions",
+    "consejo": "Coffee shops will grind the beans for your coffee maker on the spot."
+   },
+   "fr": {
+    "nombre": "Café, thé et infusions",
+    "consejo": "Les brûleries moulent le café sur place pour votre cafetière."
+   }
+  },
+  "palabras_en": [
+   "coffee beans",
+   "ground coffee",
+   "coffee capsules",
+   "tea",
+   "herbal tea"
+  ],
+  "palabras_fr": [
+   "café en grains",
+   "capsules de café",
+   "thé",
+   "tisane"
+  ]
  },
  {
   "id": "charcuteria",
@@ -4504,24 +5405,42 @@
    "formatge de cabra",
    "embotit",
    "pernil a tall",
-   "sobrassada",
-   "ham",
-   "cured ham",
-   "cheese",
-   "salami",
-   "deli",
-   "delicatessen",
-   "jambon",
-   "fromage",
-   "saucisson",
-   "charcuterie"
+   "sobrassada"
   ],
   "tiendas": {
    "shop=deli": 0.9,
    "shop=cheese": 0.9,
    "shop=butcher": 0.6,
    "shop=supermarket": 0.6
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Xarcuteria i formatges",
+    "consejo": "A la xarcuteria te'l tallen al gruix que vulguis."
+   },
+   "en": {
+    "nombre": "Deli and cheese",
+    "consejo": "At the deli they slice it as thick as you like."
+   },
+   "fr": {
+    "nombre": "Charcuterie et fromages",
+    "consejo": "À la charcuterie, on vous coupe l'épaisseur que vous voulez."
+   }
+  },
+  "palabras_en": [
+   "ham",
+   "cured ham",
+   "cheese",
+   "salami",
+   "deli",
+   "delicatessen"
+  ],
+  "palabras_fr": [
+   "jambon",
+   "fromage",
+   "saucisson",
+   "charcuterie"
+  ]
  },
  {
   "id": "ecologico",
@@ -4529,7 +5448,6 @@
   "consejo": "Las tiendas ecológicas suelen vender a granel: lleva tus propios botes.",
   "palabras": [
    "ecológico",
-   "bio",
    "orgánico",
    "a granel",
    "legumbres a granel",
@@ -4555,20 +5473,39 @@
    "ecològic",
    "a granel",
    "flocs de civada",
-   "llavors de chia",
-   "organic food",
-   "organic",
-   "vegan",
-   "gluten free",
-   "produits bio",
-   "sans gluten"
+   "llavors de chia"
   ],
   "tiendas": {
    "shop=health_food": 0.9,
    "shop=herbalist": 0.6,
    "shop=supermarket": 0.5,
    "shop=farm": 0.5
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Productes ecològics i dietètica",
+    "consejo": "Les botigues ecològiques solen vendre a granel: porta els teus pots."
+   },
+   "en": {
+    "nombre": "Organic and health food",
+    "consejo": "Organic shops often sell loose: bring your own jars."
+   },
+   "fr": {
+    "nombre": "Bio et diététique",
+    "consejo": "Les magasins bio vendent souvent en vrac : apportez vos bocaux."
+   }
+  },
+  "palabras_en": [
+   "organic food",
+   "organic",
+   "vegan",
+   "gluten free"
+  ],
+  "palabras_fr": [
+   "bio",
+   "produits bio",
+   "sans gluten"
+  ]
  },
  {
   "id": "herbolario",
@@ -4601,23 +5538,41 @@
    "oli essencial",
    "proteïna",
    "creatina",
-   "omega 3",
-   "herbal shop",
-   "herbal remedies",
-   "supplements",
-   "vitamins",
-   "essential oils",
-   "herboristerie",
-   "compléments alimentaires",
-   "vitamines",
-   "huiles essentielles"
+   "omega 3"
   ],
   "tiendas": {
    "shop=herbalist": 0.9,
    "shop=nutrition_supplements": 0.9,
    "shop=health_food": 0.6,
    "amenity=pharmacy": 0.5
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Herbolari i suplements",
+    "consejo": "Consulta el metge o el farmacèutic abans de barrejar suplements amb medicaments."
+   },
+   "en": {
+    "nombre": "Herbalist and supplements",
+    "consejo": "Ask your doctor or pharmacist before mixing supplements with medicines."
+   },
+   "fr": {
+    "nombre": "Herboristerie et compléments",
+    "consejo": "Demandez à votre médecin ou pharmacien avant de mélanger compléments et médicaments."
+   }
+  },
+  "palabras_en": [
+   "herbal shop",
+   "herbal remedies",
+   "supplements",
+   "vitamins",
+   "essential oils"
+  ],
+  "palabras_fr": [
+   "herboristerie",
+   "compléments alimentaires",
+   "vitamines",
+   "huiles essentielles"
+  ]
  },
  {
   "id": "ortopedia",
@@ -4649,24 +5604,42 @@
    "cadira de rodes",
    "plantilles ortopèdiques",
    "collaret cervical",
-   "fèrula",
+   "fèrula"
+  ],
+  "tiendas": {
+   "shop=medical_supply": 0.95,
+   "amenity=pharmacy": 0.5
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Ortopèdia i material sanitari",
+    "consejo": "Moltes ortopèdies lloguen cadires de rodes i crosses per setmanes."
+   },
+   "en": {
+    "nombre": "Orthopaedic and medical supplies",
+    "consejo": "Many orthopaedic shops rent wheelchairs and crutches by the week."
+   },
+   "fr": {
+    "nombre": "Orthopédie et matériel médical",
+    "consejo": "Beaucoup d'orthopédistes louent fauteuils roulants et béquilles à la semaine."
+   }
+  },
+  "palabras_en": [
    "crutches",
    "wheelchair",
    "knee brace",
    "orthopaedic",
    "walking stick",
-   "insoles",
+   "insoles"
+  ],
+  "palabras_fr": [
    "béquilles",
    "fauteuil roulant",
    "genouillère",
    "orthopédie",
    "canne",
    "semelles"
-  ],
-  "tiendas": {
-   "shop=medical_supply": 0.95,
-   "amenity=pharmacy": 0.5
-  }
+  ]
  },
  {
   "id": "segunda-mano",
@@ -4676,7 +5649,6 @@
    "segunda mano",
    "de segunda mano",
    "usado",
-   "vintage",
    "antigüedades",
    "muebles antiguos",
    "ropa vintage",
@@ -4696,14 +5668,7 @@
    "roba vintage",
    "discos de vinil",
    "llibres de segona mà",
-   "col·leccionisme",
-   "second hand",
-   "thrift shop",
-   "charity shop",
-   "used",
-   "seconde main",
-   "friperie",
-   "occasion"
+   "col·leccionisme"
   ],
   "tiendas": {
    "shop=second_hand": 0.9,
@@ -4711,7 +5676,33 @@
    "shop=charity": 0.8,
    "shop=pawnbroker": 0.6,
    "shop=books": 0.2
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Segona mà i antiguitats",
+    "consejo": "A les botigues de segona mà l'estoc canvia cada dia: si busques una cosa concreta, pregunta si t'avisen."
+   },
+   "en": {
+    "nombre": "Second-hand and antiques",
+    "consejo": "Second-hand stock changes daily: if you want something specific, ask them to let you know."
+   },
+   "fr": {
+    "nombre": "Occasion et antiquités",
+    "consejo": "En friperie, le stock change chaque jour : si vous cherchez quelque chose de précis, demandez qu'on vous prévienne."
+   }
+  },
+  "palabras_en": [
+   "second hand",
+   "thrift shop",
+   "charity shop",
+   "used",
+   "vintage"
+  ],
+  "palabras_fr": [
+   "seconde main",
+   "friperie",
+   "occasion"
+  ]
  },
  {
   "id": "manualidades",
@@ -4762,18 +5753,7 @@
    "ciri",
    "oli",
    "carbonet",
-   "emmarcar",
-   "crafts",
-   "art supplies",
-   "paints",
-   "canvas",
-   "hot glue gun",
-   "beads",
-   "loisirs créatifs",
-   "fournitures d'art",
-   "toile",
-   "pistolet à colle",
-   "perles"
+   "emmarcar"
   ],
   "tiendas": {
    "shop=craft": 0.9,
@@ -4781,7 +5761,36 @@
    "shop=frame": 0.7,
    "shop=stationery": 0.6,
    "shop=variety_store": 0.5
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Manualitats i belles arts",
+    "consejo": "Les botigues de belles arts venen per unitats: porta una llista de colors."
+   },
+   "en": {
+    "nombre": "Crafts and fine art",
+    "consejo": "Art shops sell individually: bring a list of colours."
+   },
+   "fr": {
+    "nombre": "Loisirs créatifs et beaux-arts",
+    "consejo": "Les magasins de beaux-arts vendent à l'unité : apportez une liste de couleurs."
+   }
+  },
+  "palabras_en": [
+   "crafts",
+   "art supplies",
+   "paints",
+   "canvas",
+   "hot glue gun",
+   "beads"
+  ],
+  "palabras_fr": [
+   "loisirs créatifs",
+   "fournitures d'art",
+   "toile",
+   "pistolet à colle",
+   "perles"
+  ]
  },
  {
   "id": "montana-pesca",
@@ -4825,25 +5834,43 @@
    "folre polar",
    "canya de pescar",
    "ham",
-   "esquer",
-   "fishing rod",
-   "fishing",
-   "camping",
-   "tent",
-   "sleeping bag",
-   "hiking boots",
-   "canne à pêche",
-   "pêche",
-   "tente",
-   "sac de couchage",
-   "chaussures de randonnée"
+   "esquer"
   ],
   "tiendas": {
    "shop=outdoor": 0.9,
    "shop=sports": 0.6,
    "shop=fishing": 0.8,
    "shop=hunting": 0.5
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Muntanya, càmping i pesca",
+    "consejo": "Per a material tècnic de muntanya, les botigues especialitzades assessoren millor que les generalistes."
+   },
+   "en": {
+    "nombre": "Outdoors, camping and fishing",
+    "consejo": "For technical mountain gear, specialist shops give better advice than general ones."
+   },
+   "fr": {
+    "nombre": "Montagne, camping et pêche",
+    "consejo": "Pour le matériel technique, les magasins spécialisés conseillent mieux que les généralistes."
+   }
+  },
+  "palabras_en": [
+   "fishing rod",
+   "fishing",
+   "camping",
+   "tent",
+   "sleeping bag",
+   "hiking boots"
+  ],
+  "palabras_fr": [
+   "canne à pêche",
+   "pêche",
+   "tente",
+   "sac de couchage",
+   "chaussures de randonnée"
+  ]
  },
  {
   "id": "vapeo",
@@ -4853,23 +5880,41 @@
    "vapeador",
    "cigarrillo electrónico",
    "líquido vapeo",
-   "e-liquid",
    "resistencias vapeo",
    "pod",
    "vaper",
    "cigarret electrònic",
-   "líquid de vapeig",
-   "vape",
-   "e-cigarette",
-   "vapoteuse",
-   "cigarette électronique",
-   "e-liquide"
+   "líquid de vapeig"
   ],
   "tiendas": {
    "shop=e-cigarette": 0.95,
    "shop=tobacco": 0.6,
    "shop=kiosk": 0.2
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Vapeig i cigarretes electròniques",
+    "consejo": "Comprova que el líquid és compatible amb el teu dispositiu (sals de nicotina o no)."
+   },
+   "en": {
+    "nombre": "Vaping and e-cigarettes",
+    "consejo": "Check the liquid is compatible with your device (nicotine salts or not)."
+   },
+   "fr": {
+    "nombre": "Vape et cigarettes électroniques",
+    "consejo": "Vérifiez que le liquide est compatible avec votre appareil (sels de nicotine ou non)."
+   }
+  },
+  "palabras_en": [
+   "vape",
+   "e-cigarette",
+   "e-liquid"
+  ],
+  "palabras_fr": [
+   "vapoteuse",
+   "cigarette électronique",
+   "e-liquide"
+  ]
  },
  {
   "id": "loteria",
@@ -4893,17 +5938,35 @@
    "la grossa",
    "cupó de l'once",
    "décimo de lotería",
-   "lotería",
-   "lottery ticket",
-   "lottery",
-   "billet de loterie",
-   "loterie"
+   "lotería"
   ],
   "tiendas": {
    "shop=lottery": 0.95,
    "shop=tobacco": 0.6,
    "shop=kiosk": 0.4
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Loteria i apostes",
+    "consejo": "Per Nadal, moltes administracions tenen cues llargues: vés-hi entre setmana al matí."
+   },
+   "en": {
+    "nombre": "Lottery and betting",
+    "consejo": "At Christmas many lottery shops have long queues: go on a weekday morning."
+   },
+   "fr": {
+    "nombre": "Loterie et paris",
+    "consejo": "À Noël, beaucoup de points de vente ont de longues files : allez-y en semaine le matin."
+   }
+  },
+  "palabras_en": [
+   "lottery ticket",
+   "lottery"
+  ],
+  "palabras_fr": [
+   "billet de loterie",
+   "loterie"
+  ]
  },
  {
   "id": "cortinas-alfombras",
@@ -4931,14 +5994,7 @@
    "moqueta",
    "parquet",
    "rajoles",
-   "sòcol",
-   "curtains",
-   "rug",
-   "carpet",
-   "blinds",
-   "rideaux",
-   "tapis",
-   "stores"
+   "sòcol"
   ],
   "tiendas": {
    "shop=curtain": 0.9,
@@ -4947,7 +6003,32 @@
    "shop=tiles": 0.9,
    "shop=doityourself": 0.6,
    "shop=interior_decoration": 0.4
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Cortines, catifes i terres",
+    "consejo": "Mesura l'amplada i l'alçada de l'espai i afegeix-hi uns centímetres per cada costat."
+   },
+   "en": {
+    "nombre": "Curtains, rugs and flooring",
+    "consejo": "Measure the width and height and add a few centimetres on each side."
+   },
+   "fr": {
+    "nombre": "Rideaux, tapis et sols",
+    "consejo": "Mesurez largeur et hauteur et ajoutez quelques centimètres de chaque côté."
+   }
+  },
+  "palabras_en": [
+   "curtains",
+   "rug",
+   "carpet",
+   "blinds"
+  ],
+  "palabras_fr": [
+   "rideaux",
+   "tapis",
+   "stores"
+  ]
  },
  {
   "id": "gas-agua",
@@ -4968,12 +6049,7 @@
    "cartucho co2",
    "butà",
    "bombona de gas",
-   "garrafa d'aigua",
-   "gas bottle",
-   "butane",
-   "camping gas",
-   "water delivery",
-   "bouteille de gaz"
+   "garrafa d'aigua"
   ],
   "tiendas": {
    "shop=gas": 0.9,
@@ -4981,7 +6057,31 @@
    "shop=water": 0.8,
    "shop=hardware": 0.3,
    "shop=supermarket": 0.3
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Bombones de gas i aigua",
+    "consejo": "Porta la bombona buida: el canvi sol ser més barat que comprar-ne una de nova."
+   },
+   "en": {
+    "nombre": "Gas bottles and water",
+    "consejo": "Bring the empty bottle: an exchange is usually cheaper than buying a new one."
+   },
+   "fr": {
+    "nombre": "Bouteilles de gaz et eau",
+    "consejo": "Apportez la bouteille vide : l'échange coûte souvent moins cher qu'une neuve."
+   }
+  },
+  "palabras_en": [
+   "gas bottle",
+   "butane",
+   "camping gas",
+   "water delivery"
+  ],
+  "palabras_fr": [
+   "bouteille de gaz",
+   "butane"
+  ]
  },
  {
   "id": "videojuegos",
@@ -4992,8 +6092,6 @@
    "juego de ps5",
    "juego de switch",
    "nintendo switch",
-   "playstation",
-   "xbox",
    "mando ps5",
    "mando switch",
    "tarjeta psn",
@@ -5009,12 +6107,7 @@
    "videojocs",
    "comandament",
    "figures",
-   "còmics",
-   "video games",
-   "nintendo",
-   "game controller",
-   "jeux vidéo",
-   "manette"
+   "còmics"
   ],
   "tiendas": {
    "shop=video_games": 0.9,
@@ -5023,7 +6116,32 @@
    "shop=electronics": 0.5,
    "shop=books": 0.3,
    "shop=computer": 0.3
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Videojocs i còmics",
+    "consejo": "A les botigues de videojocs solen comprar els teus jocs usats a canvi de descompte."
+   },
+   "en": {
+    "nombre": "Video games and comics",
+    "consejo": "Game shops often buy your used games in exchange for a discount."
+   },
+   "fr": {
+    "nombre": "Jeux vidéo et BD",
+    "consejo": "Les boutiques de jeux vidéo reprennent souvent vos jeux contre une réduction."
+   }
+  },
+  "palabras_en": [
+   "video games",
+   "playstation",
+   "xbox",
+   "nintendo",
+   "game controller"
+  ],
+  "palabras_fr": [
+   "jeux vidéo",
+   "manette"
+  ]
  },
  {
   "id": "peluqueria-productos",
@@ -5045,18 +6163,36 @@
    "decolorant",
    "metxes",
    "queratina",
-   "màquina de tallar cabells",
-   "hair dye",
-   "hair products",
-   "hairdresser supplies",
-   "coloration cheveux",
-   "produits capillaires"
+   "màquina de tallar cabells"
   ],
   "tiendas": {
    "shop=hairdresser_supply": 0.9,
    "shop=cosmetics": 0.6,
    "shop=chemist": 0.5
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Productes professionals de perruqueria",
+    "consejo": "Les botigues de perruqueria venen també a particulars i solen ser més barates en tints."
+   },
+   "en": {
+    "nombre": "Professional hair products",
+    "consejo": "Hairdressing suppliers also sell to the public and are often cheaper for dyes."
+   },
+   "fr": {
+    "nombre": "Produits de coiffure professionnels",
+    "consejo": "Les grossistes en coiffure vendent aussi aux particuliers et sont souvent moins chers pour les colorations."
+   }
+  },
+  "palabras_en": [
+   "hair dye",
+   "hair products",
+   "hairdresser supplies"
+  ],
+  "palabras_fr": [
+   "coloration cheveux",
+   "produits capillaires"
+  ]
  },
  {
   "id": "helados",
@@ -5072,18 +6208,36 @@
    "gelat",
    "gelats",
    "orxata",
-   "granissat",
-   "ice cream",
-   "gelato",
-   "ice cream shop",
-   "glace",
-   "glacier"
+   "granissat"
   ],
   "tiendas": {
    "shop=ice_cream": 0.95,
    "shop=supermarket": 0.5,
    "shop=convenience": 0.5,
    "shop=confectionery": 0.3
-  }
+  },
+  "i18n": {
+   "ca": {
+    "nombre": "Gelats i orxata",
+    "consejo": "Moltes gelateries tanquen a l'hivern o redueixen horari."
+   },
+   "en": {
+    "nombre": "Ice cream and horchata",
+    "consejo": "Many ice cream shops close in winter or cut their hours."
+   },
+   "fr": {
+    "nombre": "Glaces et horchata",
+    "consejo": "Beaucoup de glaciers ferment l'hiver ou réduisent leurs horaires."
+   }
+  },
+  "palabras_en": [
+   "ice cream",
+   "gelato",
+   "ice cream shop"
+  ],
+  "palabras_fr": [
+   "glace",
+   "glacier"
+  ]
  }
 ]

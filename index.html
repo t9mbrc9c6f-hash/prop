@@ -78,35 +78,37 @@
       <div class="marca">
         <span class="marca-logo"><svg class="i"><use href="#i-pin"/></svg></span>
         <span class="marca-nombre">Prop</span>
-        <span class="marca-lema">Lo que necesitas, cerca de ti</span>
+        <span class="marca-lema" data-t="lema">Lo que necesitas, cerca de ti</span>
+        <select id="idioma" class="selector-idioma" data-t-aria-label="idioma" aria-label="Idioma"></select>
       </div>
 
       <form id="form-busqueda" class="buscador" role="search">
         <svg class="i buscador-lupa" aria-hidden="true"><use href="#i-buscar"/></svg>
-        <input id="q" type="search" placeholder="¿Qué necesitas?" autocomplete="off" enterkeyhint="search" aria-label="¿Qué necesitas?">
-        <button type="submit" class="buscador-boton">Buscar</button>
+        <input id="q" type="search" placeholder="¿Qué necesitas?" autocomplete="off" enterkeyhint="search" aria-label="¿Qué necesitas?"
+               data-t-placeholder="q" data-t-aria-label="q">
+        <button type="submit" class="buscador-boton" data-t="buscar">Buscar</button>
       </form>
 
       <button type="button" id="chip-ubicacion" class="chip-ubicacion" aria-controls="form-direccion">
         <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
         <span id="ubicacion-texto" class="chip-ubicacion-texto">Buscando tu ubicación…</span>
-        <span class="chip-ubicacion-cambiar">Cambiar</span>
+        <span class="chip-ubicacion-cambiar" data-t="cambiar">Cambiar</span>
       </button>
 
       <form id="form-direccion" class="tarjeta form-direccion" hidden>
-        <label for="direccion">¿Desde dónde buscas?</label>
+        <label for="direccion" data-t="desde_donde">¿Desde dónde buscas?</label>
         <div class="campo-direccion">
           <div class="fila">
-            <input id="direccion" type="text" placeholder="Calle y número, o un sitio" autocomplete="off"
+            <input id="direccion" type="text" placeholder="Calle y número, o un sitio" autocomplete="off" data-t-placeholder="dir_placeholder"
                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugerencias-dir"
                    spellcheck="false" enterkeyhint="search">
-            <button type="submit" id="btn-direccion" class="boton boton-primario">Usar</button>
+            <button type="submit" id="btn-direccion" class="boton boton-primario" data-t="usar">Usar</button>
           </div>
-          <ul id="sugerencias-dir" class="sugerencias-dir" role="listbox" aria-label="Direcciones sugeridas" hidden></ul>
+          <ul id="sugerencias-dir" class="sugerencias-dir" role="listbox" aria-label="Direcciones sugeridas" data-t-aria-label="dir_sugeridas" hidden></ul>
         </div>
         <p id="error-dir" class="error-dir" role="alert" hidden></p>
         <button type="button" id="btn-gps" class="boton-enlace">
-          <svg class="i" aria-hidden="true"><use href="#i-gps"/></svg> Usar mi ubicación actual
+          <svg class="i" aria-hidden="true"><use href="#i-gps"/></svg> <span data-t="usar_gps">Usar mi ubicación actual</span>
         </button>
       </form>
 
@@ -115,51 +117,43 @@
 
     <main>
       <section id="inicio" class="inicio">
-        <h1>¿Qué necesitas encontrar?</h1>
-        <p class="inicio-texto">Escribe lo que sea y te enseño las tiendas cercanas donde es más probable que lo tengan.</p>
-        <div class="ejemplos" id="ejemplos" aria-label="Ejemplos">
-          <button type="button" data-q="pila de botón">Pila de botón</button>
-          <button type="button" data-q="bombilla">Bombilla</button>
-          <button type="button" data-q="cargador de móvil">Cargador de móvil</button>
-          <button type="button" data-q="tornillos">Tornillos</button>
-          <button type="button" data-q="funda móvil">Funda de móvil</button>
-          <button type="button" data-q="paraguas">Paraguas</button>
-          <button type="button" data-q="fotos de carnet">Fotos de carnet</button>
-          <button type="button" data-q="pienso para perro">Pienso para perro</button>
-        </div>
+        <h1 data-t="inicio_titulo">¿Qué necesitas encontrar?</h1>
+        <p class="inicio-texto" data-t="inicio_texto">Escribe lo que sea y te enseño las tiendas cercanas donde es más probable que lo tengan.</p>
+        <div class="ejemplos" id="ejemplos" aria-label="Ejemplos" data-t-aria-label="ejemplos"></div>
         <ol class="pasos">
-          <li><span>1</span>Escribe lo que buscas</li>
-          <li><span>2</span>Mira las tiendas, de más a menos probable</li>
-          <li><span>3</span>Cuando vayas, marca si lo tenían</li>
+          <li><span>1</span><b data-t="paso1">Escribe lo que buscas</b></li>
+          <li><span>2</span><b data-t="paso2">Mira las tiendas, de más a menos probable</b></li>
+          <li><span>3</span><b data-t="paso3">Cuando vayas, marca si lo tenían</b></li>
         </ol>
       </section>
 
       <section id="resultados" hidden>
         <div id="resumen"></div>
-        <div class="vistas" role="tablist" aria-label="Ver como">
+        <div class="vistas" role="tablist" aria-label="Ver como" data-t-aria-label="ver_como">
           <button type="button" role="tab" data-vista="lista" class="activa" aria-selected="true" aria-controls="lista">
-            <svg class="i" aria-hidden="true"><use href="#i-lista"/></svg> Lista
+            <svg class="i" aria-hidden="true"><use href="#i-lista"/></svg> <span data-t="lista">Lista</span>
           </button>
           <button type="button" role="tab" data-vista="mapa" aria-selected="false" aria-controls="mapa">
-            <svg class="i" aria-hidden="true"><use href="#i-mapa"/></svg> Mapa
+            <svg class="i" aria-hidden="true"><use href="#i-mapa"/></svg> <span data-t="mapa">Mapa</span>
           </button>
         </div>
         <div id="mensaje" role="status" aria-live="polite"></div>
-        <ol id="lista" class="lista" aria-label="Tiendas cercanas"></ol>
+        <ol id="lista" class="lista" aria-label="Tiendas cercanas" data-t-aria-label="lista_aria"></ol>
       </section>
     </main>
 
-    <div id="mapa" aria-label="Mapa de tiendas"></div>
+    <div id="mapa" aria-label="Mapa de tiendas" data-t-aria-label="mapa_aria"></div>
 
     <footer class="pie">
-      © 2026 Prop · Todos los derechos reservados<br>
-      Datos de tiendas © colaboradores de OpenStreetMap
+      © 2026 Prop · <span data-t="derechos">Todos los derechos reservados</span><br>
+      <span data-t="datos_osm">Datos de tiendas © colaboradores de OpenStreetMap</span>
     </footer>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js" integrity="sha384-PCSoOZTpbkikBEtd/+uV3WNdc676i9KUf01KOA8CnJotvlx8rRrETbDuwdjqTYvt" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/opening_hours@3.16.0/build/opening_hours.min.js" integrity="sha384-PCuCQGGNddQz27zhzqXxPLHFexuhOc+p7BVnxhigkbq4YM/CQGwG7sSOO3GsL/YQ" crossorigin="anonymous"></script>
+  <script src="idiomas.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

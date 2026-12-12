@@ -10,9 +10,10 @@ probable encontrarlo. Sin backend, sin claves, sin coste.
 | Archivo | Qué hace |
 |---|---|
 | `index.html` | Página. Carga Leaflet, Fuse.js y opening_hours.js desde jsDelivr |
+| `idiomas.js` | Textos de la app en castellano, catalán, inglés y francés, y el idioma elegido |
 | `app.js` | Toda la lógica: ubicación, descarga de la zona, búsqueda, horario, puntuación, confirmaciones |
-| `catalogo.json` | 53 productos concretos con sinónimos (castellano/catalán), consejo y probabilidades por tipo de tienda |
-| `categorias.json` | 64 grupos de tiendas con unas 3.500 palabras y frases (castellano y catalán), para poder buscar casi cualquier cosa |
+| `catalogo.json` | 53 productos concretos con sinónimos (castellano/catalán, inglés y francés aparte), nombre y consejo en los 4 idiomas y probabilidades por tipo de tienda |
+| `categorias.json` | 64 grupos de tiendas con unas 4.000 palabras y frases (castellano/catalán, inglés y francés aparte), para poder buscar casi cualquier cosa |
 | `estilos.css` | Diseño claro, pensado primero para móvil |
 | `scripts/descargar_tiendas.py` | Descarga las tiendas de Barcelona y alrededores y las trocea en cuadrados de ~2 km |
 | `.github/workflows/publicar.yml` | Tarea de GitHub que ejecuta el script cada lunes y publica la web |
@@ -27,10 +28,15 @@ probable encontrarlo. Sin backend, sin claves, sin coste.
 Gana la coincidencia que cubre más palabras de la búsqueda. Tolera una letra de diferencia
 en palabras de 4 letras o más ("tornilos", "pilla"), y para erratas mayores usa Fuse.js.
 
-**Otros idiomas.** El catálogo y el diccionario incluyen castellano, catalán, inglés y francés
-("spoon", "cullera", "cuillère" → cuchara). Si escribes en otro idioma ("Löffel", "ложка") o algo
-que no reconoce, la app lo traduce al castellano con MyMemory y vuelve a interpretarlo; arriba
-aparece «Entendido como «cuchara»». No se traduce si coincide con el nombre de una tienda cercana.
+**Idioma de la app.** El selector de la cabecera cambia toda la app a castellano, catalán, inglés
+o francés: botones, mensajes, tipos de tienda, horarios, nombres de producto y consejos. La primera
+vez elige el idioma del móvil, y la elección se guarda en el propio móvil.
+
+**Otros idiomas al buscar.** Se entienden siempre los cuatro idiomas ("spoon", "cullera",
+"cuillère" → cuchara). Si una palabra en inglés o francés coincide con una tienda cercana y la app
+no está en ese idioma, gana la tienda ("apple" en castellano → Apple Store; en inglés → fruterías).
+Si no reconoce lo escrito y la app no está en castellano, lo traduce desde el idioma elegido con
+MyMemory y vuelve a interpretarlo. En castellano no traduce nunca, para no cambiar nombres de marca.
 
 **Foto del objeto.** Los 53 productos del catálogo llevan una foto de Wikimedia Commons elegida a
 mano (campo `foto` de `catalogo.json`). Para lo demás, la app busca en Wikidata un objeto cuyo

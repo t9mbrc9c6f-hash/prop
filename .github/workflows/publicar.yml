@@ -58,8 +58,9 @@ jobs:
       - name: Preparar la web (ofuscada)
         run: |
           mkdir -p _site
-          cp index.html _site/
-          npx --yes terser@5 app.js --enclose --compress passes=2 --mangle \
+          # idiomas.js y app.js se juntan en un solo archivo ofuscado
+          sed '/src="idiomas.js"/d' index.html > _site/index.html
+          npx --yes terser@5 idiomas.js app.js --enclose --compress passes=2 --mangle \
             --format "preamble='/* (c) 2026 Prop. Todos los derechos reservados. */'" \
             -o _site/app.js
           node --check _site/app.js

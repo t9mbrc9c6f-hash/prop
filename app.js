@@ -188,13 +188,18 @@ function normalizar(texto) {
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// [nombre en el idioma elegido, icono, género]
 function infoTipo(tag) {
-  return TIPOS[tag] || ['tienda', 'tienda', 'f'];
+  const [nombre, icono, genero] = TIPOS[tag] || [t('tienda'), 'tienda', 'f'];
+  const i = ['ca', 'en', 'fr'].indexOf(idioma);
+  return [i >= 0 && NOMBRES_TIPO[tag] ? NOMBRES_TIPO[tag][i] : nombre, icono, genero];
 }
 
-function conArticulo(tag) {
+// "Es una ferretería: suelen tenerlo." En castellano con artículo; en los demás, "Ferreteria: …".
+function motivoTipo(tag, clave) {
   const [nombre, , genero] = infoTipo(tag);
-  return `${{ m: 'un', f: 'una', p: 'unos' }[genero]} ${nombre}`;
+  const tipo = idioma === 'es' ? `${{ m: 'un', f: 'una', p: 'unos' }[genero]} ${nombre}` : capitalizar(nombre);
+  return t(clave, { tipo });
 }
 
 // Tipo principal de una tienda (el que aparece en TIPOS, o su valor shop=)
@@ -222,13 +227,19 @@ let circuloRadio = null;
 // =====================================================================
 // 1. Ubicación
 // =====================================================================
-function fijarUbicacion(lat, lon, texto) {
+// El texto de la ubicación es una dirección (se deja tal cual) o una clave de TEXTOS (se traduce).
+function textoUbicacion(texto, clave) {
+  estado.ubicacionClave = clave || null;
+  $('#ubicacion-texto').textContent = clave ? t(clave) : texto;
+}
+
+function fijarUbicacion(lat, lon, texto, clave) {
   estado.pos = { lat, lon };
-  $('#ubicacion-texto').textContent = texto;
+  textoUbicacion(texto, clave);
   $('#form-direccion').hidden = true;
   const icono = L.divIcon({ className: '', html: '<div class="yo"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
   if (!marcadorYo) {
-    marcadorYo = L.marker([lat, lon], { icon: icono, zIndexOffset: 1000 }).addTo(mapa).bindTooltip('Estás aquí');
+    marcadorYo = L.marker([lat, lon], { icon: icono, zIndexOffset: 1000 }).addTo(mapa).bindTooltip(t('estas_aqui'));
     circuloRadio = L.circle([lat, lon], {
       radius: RADIO_M, color: '#0f766e', weight: 1.5, dashArray: '5 7', fillOpacity: 0.03,
     }).addTo(mapa);
@@ -241,21 +252,21 @@ function fijarUbicacion(lat, lon, texto) {
   if (estado.consulta) mostrarResultados();
 }
 
-function abrirDireccion(mensaje) {
-  if (mensaje) $('#ubicacion-texto').textContent = mensaje;
+function abrirDireccion(clave) {
+  if (clave) textoUbicacion(null, clave);
   $('#form-direccion').hidden = false;
   $('#direccion').focus();
 }
 
 function pedirGPS() {
   if (!('geolocation' in navigator)) {
-    abrirDireccion('Ubicación sin indicar');
+    abrirDireccion('ubicacion_sin');
     return;
   }
-  $('#ubicacion-texto').textContent = 'Buscando tu ubicación…';
+  textoUbicacion(null, 'buscando_ubicacion');
   navigator.geolocation.getCurrentPosition(
-    (p) => fijarUbicacion(p.coords.latitude, p.coords.longitude, 'Tu ubicación actual'),
-    () => abrirDireccion('Ubicación sin indicar'),
+    (p) => fijarUbicacion(p.coords.latitude, p.coords.longitude, null, 'ubicacion_actual'),
+    () => abrirDireccion('ubicacion_sin'),
     { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
   );
 }
@@ -267,7 +278,7 @@ async function geocodificar(texto) {
   const espera = ultimaNominatim + 1100 - Date.now();
   if (espera > 0) await esperar(espera);
   ultimaNominatim = Date.now();
-  const url = `${NOMINATIM_URL}?format=jsonv2&limit=1&addressdetails=1&countrycodes=es&accept-language=es&q=${encodeURIComponent(texto)}`;
+  const url = `${NOMINATIM_URL}?format=jsonv2&limit=1&addressdetails=1&countrycodes=es&accept-language=${idioma}&q=${encodeURIComponent(texto)}`;
   const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
   if (!r.ok) throw new Error(`Nominatim respondió ${r.status}`);
   const datos = await r.json();
@@ -412,7 +423,7 @@ $('#direccion').addEventListener('blur', () => setTimeout(cerrarSugerenciasDir, 
 $('#form-direccion').addEventListener('submit', async (e) => {
   e.preventDefault();
   const texto = $('#direccion').value.trim();
-  if (!texto) { errorDireccion('Escribe una calle y un número, o el nombre de un sitio.'); return; }
+  if (!texto) { errorDireccion(t('dir_vacia')); return; }
   if (dir.activa >= 0) { elegirDireccion(dir.lista[dir.activa]); return; }
   clearTimeout(dir.temporizador);
   const boton = $('#btn-direccion');
@@ -428,12 +439,12 @@ $('#form-direccion').addEventListener('submit', async (e) => {
       if (n) lugar = { lat: Number(n.lat), lon: Number(n.lon), corta: direccionCorta(n) };
     }
     if (lugar) elegirDireccion(lugar);
-    else errorDireccion('No encuentro esa dirección. Prueba con la calle y el número, sin abreviaturas.');
+    else errorDireccion(t('dir_no_encontrada'));
   } catch {
-    errorDireccion('No se pudo buscar la dirección. Revisa la conexión y prueba otra vez.');
+    errorDireccion(t('dir_error'));
   } finally {
     boton.disabled = false;
-    boton.textContent = 'Usar';
+    boton.textContent = t('usar');
   }
 });
 $('#chip-ubicacion').addEventListener('click', () => {
@@ -600,12 +611,12 @@ function mostrarEstadoZona(tipo, info = {}) {
   caja.classList.toggle('error', tipo === 'error');
   if (tipo === 'cargando') {
     const detalle = info.esperando
-      ? `Los servidores gratuitos están muy ocupados. Vuelvo a probar en ${info.esperando} s…`
-      : `Preparando las tiendas de tu zona${info.ronda ? ` (intento ${info.ronda + 1})` : ''}… Solo tarda la primera vez.`;
+      ? t('zona_ocupada', { s: info.esperando })
+      : t('zona_preparando', { intento: info.ronda ? t('intento', { n: info.ronda + 1 }) : '' });
     caja.innerHTML = `<span class="girando"></span><span>${detalle}</span>`;
   } else {
-    caja.innerHTML = `<span>No se pudieron descargar las tiendas: los servidores gratuitos de OpenStreetMap están saturados.</span>
-      <button type="button" class="boton-enlace" id="btn-reintentar-zona">Reintentar</button>`;
+    caja.innerHTML = `<span>${esc(t('zona_error'))}</span>
+      <button type="button" class="boton-enlace" id="btn-reintentar-zona">${esc(t('reintentar'))}</button>`;
     $('#btn-reintentar-zona').addEventListener('click', () => {
       prepararZona().catch(() => {});
       if (estado.consulta) mostrarResultados();
@@ -624,9 +635,12 @@ async function cargarDatos() {
     fetch('categorias.json').then((r) => r.json()),
   ]);
   // Un "término" por cada nombre, sinónimo o palabra clave, normalizado (sin tildes, minúsculas).
+  // "lengua": 'es' para castellano y catalán (los de aquí), 'en' o 'fr' para inglés y francés.
+  const terminos = (fuente, item, listas) => Object.entries(listas)
+    .flatMap(([lengua, lista]) => (lista || []).map((texto) => ({ fuente, item, texto, lengua })));
   estado.terminos = [
-    ...catalogo.flatMap((p) => [p.nombre, ...p.sinonimos].map((t) => ({ fuente: 'producto', item: p, texto: t }))),
-    ...categorias.flatMap((c) => c.palabras.map((t) => ({ fuente: 'categoria', item: c, texto: t }))),
+    ...catalogo.flatMap((p) => terminos('producto', p, { es: [p.nombre, ...p.sinonimos], en: p.sinonimos_en, fr: p.sinonimos_fr })),
+    ...categorias.flatMap((c) => terminos('categoria', c, { es: c.palabras, en: c.palabras_en, fr: c.palabras_fr })),
   ].map((t) => ({ ...t, norm: normalizar(t.texto).replace(/\s+/g, ' '), palabras: palabrasDe(t.texto) }));
   // Fuse solo se usa para tolerar erratas ("tornilos", "silicoan").
   estado.fuseTerminos = new Fuse(estado.terminos, {
@@ -700,15 +714,15 @@ function mejorCoincidencia(texto) {
   return candidatos[0]?.r.item || null;
 }
 
-function interpretar(texto) {
-  const m = mejorCoincidencia(texto);
+function interpretar(texto, sinDiccionario = false) {
+  const m = sinDiccionario ? null : mejorCoincidencia(texto);
   if (m?.fuente === 'producto') {
     const p = m.item;
-    return { tipo: 'producto', clave: p.id, titulo: p.nombre, icono: iconoProducto(p), consejo: p.consejo, tiendas: p.tiendas, foto: p.foto || null };
+    return { tipo: 'producto', clave: p.id, texto, lengua: m.lengua, titulo: loc(p, 'nombre'), icono: iconoProducto(p), consejo: loc(p, 'consejo'), tiendas: p.tiendas, foto: p.foto || null };
   }
   const cat = m?.item;
   if (cat) {
-    return { tipo: 'categoria', clave: `cat:${cat.id}`, titulo: capitalizar(texto), subtitulo: cat.nombre, icono: iconoProducto(cat), consejo: cat.consejo, tiendas: cat.tiendas, palabraFoto: m.texto };
+    return { tipo: 'categoria', clave: `cat:${cat.id}`, texto, lengua: m.lengua, titulo: capitalizar(texto), subtitulo: loc(cat, 'nombre'), icono: iconoProducto(cat), consejo: loc(cat, 'consejo'), tiendas: cat.tiendas, palabraFoto: m.texto };
   }
   return {
     tipo: 'abierta', clave: `txt:${normalizar(texto)}`, titulo: capitalizar(texto), icono: 't-tienda', texto,
@@ -725,13 +739,17 @@ function iconoProducto(p) {
 // Icono del sprite de index.html
 const svg = (id, clase = 'i') => `<svg class="${clase}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
-// "Mo-Fr 10:00-14:00; PH off" → "lu-vi 10:00-14:00 · festivos cerrado"
-const DIAS_OSM = { Mo: 'lu', Tu: 'ma', We: 'mi', Th: 'ju', Fr: 'vi', Sa: 'sá', Su: 'do', PH: 'festivos' };
+// "Aug Mo-Fr 10:00-14:00; PH off" → "ago lu-vi 10:00-14:00 · festivos cerrado" (según el idioma)
+const DIAS_OSM = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+const MESES_OSM = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function horarioLegible(valor) {
+  const h = HORARIO_OSM[idioma];
   return valor
-    .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g, (d) => DIAS_OSM[d])
-    .replace(/\b(off|closed)\b/gi, 'cerrado')
-    .replace(/24\/7/, 'todos los días, 24 h')
+    .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, (d) => h.dias[DIAS_OSM.indexOf(d)])
+    .replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, (m) => h.meses[MESES_OSM.indexOf(m)])
+    .replace(/\bPH\b/g, h.PH)
+    .replace(/\b(off|closed)\b/gi, h.off)
+    .replace(/24\/7/, h.todo)
     .replace(/\s*;\s*/g, ' · ')
     .replace(/,(?=\d)/g, ', ');
 }
@@ -748,7 +766,7 @@ function sugerenciasPara(texto) {
     if (r.score > 0.6) break;
     if (vistos.has(r.item.item)) continue;
     vistos.add(r.item.item);
-    salida.push(r.item.fuente === 'producto' ? r.item.item.nombre : r.item.texto);
+    salida.push(r.item.fuente === 'producto' ? loc(r.item.item, 'nombre') : r.item.texto);
     if (salida.length === 3) break;
   }
   return salida;
@@ -768,19 +786,19 @@ function guardar(clave, valor) {
   try { localStorage.setItem(clave, JSON.stringify(valor)); } catch { /* sin espacio: no pasa nada */ }
 }
 
-async function traducir(texto) {
-  const clave = `trad|${normalizar(texto)}`;
+async function traducir(texto, desde) {
+  const clave = `trad|${desde}|${normalizar(texto)}`;
   const guardada = leerGuardado(clave);
   if (guardada) return guardada.t;
   try {
-    const url = `${MYMEMORY_URL}?q=${encodeURIComponent(texto.slice(0, 200))}&langpair=autodetect|es`;
+    const url = `${MYMEMORY_URL}?q=${encodeURIComponent(texto.slice(0, 200))}&langpair=${desde}|es`;
     const r = await fetch(url, { signal: AbortSignal.timeout(6000) });
     const d = await r.json();
-    let t = String(d?.responseData?.translatedText || '').trim();
+    let trad = String(d?.responseData?.translatedText || '').trim();
     // Avisos del servicio (límite diario, idioma no detectado…) vienen en mayúsculas en el propio texto.
-    if (Number(d?.responseStatus) !== 200 || /MYMEMORY|PLEASE SELECT|QUERY LENGTH|INVALID/i.test(t)) return null;
-    t = t.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
-    const util = t && normalizar(t) !== normalizar(texto) ? t : '';
+    if (Number(d?.responseStatus) !== 200 || /MYMEMORY|PLEASE SELECT|QUERY LENGTH|INVALID/i.test(trad)) return null;
+    trad = trad.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+    const util = trad && normalizar(trad) !== normalizar(texto) ? trad : '';
     guardar(clave, { t: util });
     return util;
   } catch {
@@ -858,12 +876,11 @@ function tiendasPorNombre(texto, elementos) {
 // =====================================================================
 // 4. Horario (opening_hours.js)
 // =====================================================================
-const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const hora = (d) => `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
 
 function leerHorario(el, ahora = new Date()) {
   const valor = el.tags.opening_hours;
-  const desconocido = { texto: 'Horario desconocido', clase: 'desconocido', abierta: false };
+  const desconocido = { texto: t('horario_desconocido'), clase: 'desconocido', abierta: false };
   if (!valor) return desconocido;
   try {
     const oh = new opening_hours(valor, {
@@ -872,12 +889,13 @@ function leerHorario(el, ahora = new Date()) {
       address: { country_code: 'es', state: 'Cataluña' },
     });
     if (oh.getUnknown(ahora)) return desconocido;
-    if (!oh.getState(ahora)) return { texto: 'Cerrado', clase: 'cerrado', abierta: false };
+    if (!oh.getState(ahora)) return { texto: t('cerrado'), clase: 'cerrado', abierta: false };
     const cambio = oh.getNextChange(ahora);
-    let texto = 'Abierto 24 h';
+    let texto = t('abierto_24');
     if (cambio) {
       const pronto = cambio.toDateString() === ahora.toDateString() || cambio - ahora < 12 * 3600 * 1000;
-      texto = pronto ? `Abierto hasta las ${hora(cambio)}` : `Abierto hasta el ${DIAS[cambio.getDay()]}`;
+      texto = pronto ? t('abierto_hasta', { h: hora(cambio) })
+        : t('abierto_hasta_dia', { dia: cambio.toLocaleDateString(idioma, { weekday: 'long' }) });
     }
     return { texto, clase: 'abierto', abierta: true };
   } catch {
@@ -917,7 +935,7 @@ function calcularResultados(consulta, elementos) {
   const confirmaciones = leerConfirmaciones();   // una sola lectura del almacenamiento por búsqueda
   // Tiendas cuyo nombre coincide: primero, con probabilidad máxima
   const porNombre = (consulta.tipo === 'abierta' ? tiendasPorNombre(consulta.texto, elementos) : [])
-    .map((el) => puntuar(el, 1, tagDeTienda(el.tags), 'El nombre de la tienda coincide con tu búsqueda.', consulta, confirmaciones))
+    .map((el) => puntuar(el, 1, tagDeTienda(el.tags), t('motivo_nombre'), consulta, confirmaciones))
     .filter(Boolean);                          // solo las que están dentro del radio
   if (porNombre.length) {
     consulta.porNombre = true;
@@ -932,9 +950,7 @@ function calcularResultados(consulta, elementos) {
       if (el.tags[k] === v && (!mejor || p > mejor.p)) mejor = { tag, p };
     }
     if (!mejor) continue;
-    const motivo = consulta.tipo === 'abierta'
-      ? `Es ${conArticulo(mejor.tag)}: venden de todo un poco.`
-      : `Es ${conArticulo(mejor.tag)}: suelen tenerlo.`;
+    const motivo = motivoTipo(mejor.tag, consulta.tipo === 'abierta' ? 'motivo_general' : 'motivo_suelen');
     const r = puntuar(el, mejor.p, mejor.tag, motivo, consulta, confirmaciones);
     if (r) resultados.push(r);
   }
@@ -961,32 +977,31 @@ function irAInicio() {
 function pintarResumen(c) {
   const visual = c.foto
     ? `<a class="resumen-foto" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c.foto)}" target="_blank" rel="noopener"
-         title="Foto: Wikimedia Commons"><img src="${urlFoto(c.foto)}" alt="Foto de ${esc(c.titulo)}" width="64" height="64"></a>`
+         title="Wikimedia Commons"><img src="${urlFoto(c.foto)}" alt="${esc(t('foto_de', { x: c.titulo }))}" width="64" height="64"></a>`
     : `<div class="resumen-icono">${svg(c.icono)}</div>`;
   let html = `<div class="tarjeta resumen">
     <div class="resumen-cab">
       ${visual}
       <div>
         <h2 class="resumen-titulo">${esc(c.titulo)}</h2>
-        ${c.traduccion ? `<div class="resumen-traduccion">Entendido como «${esc(c.traduccion)}»</div>` : ''}
         ${c.subtitulo ? `<div class="resumen-sub">${esc(c.subtitulo)}</div>` : ''}
-        ${c.foto ? '<div class="resumen-credito">¿Es esto? · Foto: Wikimedia Commons</div>' : ''}
+        ${c.foto ? `<div class="resumen-credito">${esc(t('es_esto'))}</div>` : ''}
       </div>
     </div>`;
   if (c.consejo) html += `<p class="consejo">${svg('i-idea')}<span>${esc(c.consejo)}</span></p>`;
   if (c.tipo === 'traduciendo') {
-    html += `<p class="aviso">${svg('i-info')}<span>No lo reconozco en castellano: lo estoy traduciendo…</span></p></div>`;
+    html += `<p class="aviso">${svg('i-info')}<span>${esc(t('traduciendo'))}</span></p></div>`;
     $('#resumen').innerHTML = html;
     return;
   }
   if (c.tipo === 'abierta' && !c.porNombre) {
-    html += `<p class="suposicion">${svg('i-aviso')}<span>No sé con seguridad dónde venden «${esc(c.texto)}». Te enseño tiendas que venden de todo un poco.</span></p>`;
+    html += `<p class="suposicion">${svg('i-aviso')}<span>${esc(t('suposicion', { q: c.texto }))}</span></p>`;
     if (c.sugerencias?.length) {
-      html += `<div class="sugerencias">¿Buscabas…? ${c.sugerencias.map((s) =>
+      html += `<div class="sugerencias">${esc(t('buscabas'))} ${c.sugerencias.map((s) =>
         `<button type="button" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
     }
   }
-  html += `<p class="aviso">${svg('i-info')}<span>Probabilidad estimada, no stock confirmado.</span></p></div>`;
+  html += `<p class="aviso">${svg('i-info')}<span>${esc(t('aviso_prob'))}</span></p></div>`;
   $('#resumen').innerHTML = html;
   // Si la foto no carga, vuelve el icono
   $('#resumen .resumen-foto img')?.addEventListener('error', () => {
@@ -1001,22 +1016,33 @@ async function buscar(texto) {
   $('#q').value = texto;
   $('#q').blur();
   let consulta = interpretar(texto);
-  // ¿Otro idioma? Se traduce solo si no se entiende y no es el nombre de una tienda cercana.
-  if (consulta.tipo === 'abierta' && !(estado.zona && tiendasPorNombre(texto, estado.zona.elementos).length)) {
-    estado.consulta = consulta;
-    irAResultados();
+  estado.consulta = consulta;
+  irAResultados();
+  // Palabra de otro idioma que coincide con una tienda cercana ("apple" con la app en castellano):
+  // gana la tienda, no la fruta.
+  if (consulta.lengua && consulta.lengua !== 'es' && consulta.lengua !== idioma && estado.pos) {
+    await prepararZona().catch(() => {});
+    if (estado.consulta !== consulta) return;
+    if (estado.zona && tiendasPorNombre(texto, estado.zona.elementos).length) {
+      consulta = interpretar(texto, true);
+      estado.consulta = consulta;
+    }
+  }
+  // Si no se entiende y la app no está en castellano, se traduce desde el idioma elegido.
+  // Antes se espera a las tiendas de la zona: si es el nombre de una tienda ("Apple"), no se traduce.
+  if (consulta.tipo === 'abierta' && idioma !== 'es') {
     pintarResumen({ ...consulta, tipo: 'traduciendo' });
     $('#lista').innerHTML = '<li class="esqueleto"></li><li class="esqueleto"></li>';
-    const traduccion = await traducir(texto);
+    if (estado.pos) await prepararZona().catch(() => {});
+    const esTienda = estado.zona && tiendasPorNombre(texto, estado.zona.elementos).length;
+    const traduccion = !esTienda && await traducir(texto, idioma);
     if (estado.consulta !== consulta) return;           // mientras tanto se buscó otra cosa
     const otra = traduccion ? interpretar(traduccion) : null;
     if (otra && otra.tipo !== 'abierta') {
-      const entendido = traduccion.charAt(0).toLowerCase() + traduccion.slice(1);
-      consulta = { ...otra, traduccion: entendido, titulo: otra.tipo === 'producto' ? otra.titulo : capitalizar(texto) };
+      consulta = { ...otra, texto, titulo: otra.tipo === 'producto' ? otra.titulo : capitalizar(texto) };
+      estado.consulta = consulta;
     }
   }
-  estado.consulta = consulta;
-  irAResultados();
   cargarFoto(consulta);
   await mostrarResultados();
 }
@@ -1028,7 +1054,7 @@ async function mostrarResultados() {
   capaTiendas.clearLayers();
 
   if (!estado.pos) {
-    $('#mensaje').innerHTML = '<div class="mensaje">Dime desde dónde buscas para enseñarte las tiendas cercanas.</div>';
+    $('#mensaje').innerHTML = `<div class="mensaje">${esc(t('dime_desde'))}</div>`;
     abrirDireccion();
     return;
   }
@@ -1043,8 +1069,8 @@ async function mostrarResultados() {
   } catch {
     if (estado.consulta !== consulta) return;
     $('#lista').innerHTML = '';
-    $('#mensaje').innerHTML = `<div class="mensaje">Los servidores gratuitos de OpenStreetMap están saturados ahora mismo.<br>
-      <button type="button" class="boton boton-primario" id="btn-reintentar">Reintentar</button></div>`;
+    $('#mensaje').innerHTML = `<div class="mensaje">${esc(t('osm_saturado'))}<br>
+      <button type="button" class="boton boton-primario" id="btn-reintentar">${esc(t('reintentar'))}</button></div>`;
     $('#btn-reintentar').addEventListener('click', mostrarResultados);
     return;
   }
@@ -1055,11 +1081,13 @@ async function mostrarResultados() {
 }
 
 function textoDistancia(d) {
-  return d < 1000 ? `${Math.round(d / 10) * 10} m` : `${(d / 1000).toFixed(1).replace('.', ',')} km`;
+  const km = (d / 1000).toFixed(1);
+  return d < 1000 ? `${Math.round(d / 10) * 10} m` : `${idioma === 'en' ? km : km.replace('.', ',')} km`;
 }
 
 function nivelProb(p) {
-  return p >= 0.75 ? ['alta', 'Probabilidad alta'] : p >= 0.45 ? ['media', 'Probabilidad media'] : ['baja', 'Probabilidad baja'];
+  const nivel = p >= 0.75 ? 'alta' : p >= 0.45 ? 'media' : 'baja';
+  return [nivel, t(`prob_${nivel}`)];
 }
 
 function pintarLista(resultados) {
@@ -1071,21 +1099,21 @@ function pintarLista(resultados) {
 
   if (!visibles.length) {
     $('#lista').innerHTML = '';
-    $('#mensaje').innerHTML = `<div class="mensaje">No hay tiendas de este tipo a menos de 1,5 km en OpenStreetMap.</div>`;
+    $('#mensaje').innerHTML = `<div class="mensaje">${esc(t('sin_tiendas'))}</div>`;
     return;
   }
-  $('#mensaje').innerHTML = `<p class="lista-cab">${resultados.length > visibles.length
-    ? `${visibles.length} de ${resultados.length} tiendas cercanas`
-    : `${visibles.length} ${visibles.length === 1 ? 'tienda cercana' : 'tiendas cercanas'}`} · de más a menos probable</p>`;
+  const cuantas = resultados.length > visibles.length ? t('n_de_m', { n: visibles.length, m: resultados.length })
+    : visibles.length === 1 ? t('una_tienda') : t('n_tiendas', { n: visibles.length });
+  $('#mensaje').innerHTML = `<p class="lista-cab">${esc(cuantas)} · ${esc(t('orden'))}</p>`;
 
   $('#lista').innerHTML = visibles.map((r, i) => {
-    const t = r.el.tags;
+    const tags = r.el.tags;
     const [tipoNombre, icono] = infoTipo(r.tag);
-    const nombre = t.name || capitalizar(tipoNombre);
-    const tel = (t.phone || t['contact:phone'] || '').split(';')[0].trim();
+    const nombre = tags.name || capitalizar(tipoNombre);
+    const tel = (tags.phone || tags['contact:phone'] || '').split(';')[0].trim();
     const [nivel, nivelTexto] = nivelProb(r.prob);
     return `<li class="tarjeta tienda" data-id="${esc(r.el.id)}">
-      <div class="tienda-icono">${svg(`t-${icono}`)}<span class="tienda-num" aria-label="Puesto ${i + 1}">${i + 1}</span></div>
+      <div class="tienda-icono">${svg(`t-${icono}`)}<span class="tienda-num" aria-label="${esc(t('puesto', { n: i + 1 }))}">${i + 1}</span></div>
       <div class="tienda-cuerpo">
         <h3 class="tienda-nombre">${esc(nombre)}</h3>
         <div class="tienda-tipo">${esc(capitalizar(tipoNombre))}</div>
@@ -1098,16 +1126,16 @@ function pintarLista(resultados) {
           <div class="prob-texto"><span><strong>${nivelTexto}</strong> · ${Math.round(r.prob * 100)} %</span></div>
           <div class="prob-texto"><span>${esc(r.motivo)}</span></div>
         </div>
-        ${t.opening_hours ? `<div class="horario-raw">Horario: ${esc(horarioLegible(t.opening_hours))}</div>` : ''}
+        ${tags.opening_hours ? `<div class="horario-raw">${esc(t('horario', { h: horarioLegible(tags.opening_hours) }))}</div>` : ''}
         <div class="acciones">
           <a class="boton boton-primario boton-llegar" target="_blank" rel="noopener"
-             href="https://www.google.com/maps/dir/?api=1&destination=${r.el.lat},${r.el.lon}&travelmode=walking">${svg('i-ruta')}Cómo llegar</a>
-          ${tel ? `<a class="boton boton-secundario" href="tel:${esc(tel.replace(/\s/g, ''))}" aria-label="Llamar al ${esc(tel)}">${svg('i-telefono')}Llamar</a>` : ''}
+             href="https://www.google.com/maps/dir/?api=1&destination=${r.el.lat},${r.el.lon}&travelmode=walking">${svg('i-ruta')}${esc(t('como_llegar'))}</a>
+          ${tel ? `<a class="boton boton-secundario" href="tel:${esc(tel.replace(/\s/g, ''))}" aria-label="${esc(t('llamar_a', { tel }))}">${svg('i-telefono')}${esc(t('llamar'))}</a>` : ''}
         </div>
         <div class="feedback">
-          <span class="feedback-pregunta">${r.conf === 'si' ? 'Marcaste que lo tenían' : r.conf === 'no' ? 'Marcaste que no lo tenían' : '¿Fuiste?'}</span>
-          <button type="button" data-conf="si" class="${r.conf === 'si' ? 'marcado-si' : ''}" aria-pressed="${r.conf === 'si'}">${svg('i-si')}Lo tenían</button>
-          <button type="button" data-conf="no" class="${r.conf === 'no' ? 'marcado-no' : ''}" aria-pressed="${r.conf === 'no'}">${svg('i-no')}No lo tenían</button>
+          <span class="feedback-pregunta">${esc(t(r.conf === 'si' ? 'marcaste_si' : r.conf === 'no' ? 'marcaste_no' : 'fuiste'))}</span>
+          <button type="button" data-conf="si" class="${r.conf === 'si' ? 'marcado-si' : ''}" aria-pressed="${r.conf === 'si'}">${svg('i-si')}${esc(t('lo_tenian'))}</button>
+          <button type="button" data-conf="no" class="${r.conf === 'no' ? 'marcado-no' : ''}" aria-pressed="${r.conf === 'no'}">${svg('i-no')}${esc(t('no_lo_tenian'))}</button>
         </div>
       </div>
     </li>`;
@@ -1218,7 +1246,33 @@ addEventListener('resize', () => mapa.invalidateSize());
 // =====================================================================
 // Arranque
 // =====================================================================
+// =====================================================================
+// Idioma: textos de la página, ejemplos y, si hay una búsqueda, se repite en el nuevo idioma
+// =====================================================================
+function aplicarIdioma() {
+  document.documentElement.lang = idioma;
+  document.title = t('titulo');
+  document.querySelector('meta[name="description"]').content = t('descripcion');
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('[data-t-placeholder]').forEach((el) => { el.placeholder = t(el.dataset.tPlaceholder); });
+  document.querySelectorAll('[data-t-aria-label]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.tAriaLabel)));
+  $('#ejemplos').innerHTML = EJEMPLOS[idioma].map(([texto, q]) =>
+    `<button type="button" data-q="${esc(q)}">${esc(texto)}</button>`).join('');
+  if (estado.ubicacionClave) textoUbicacion(null, estado.ubicacionClave);
+  marcadorYo?.setTooltipContent(t('estas_aqui'));
+  $('#idioma').value = idioma;
+}
+
+$('#idioma').innerHTML = Object.entries(IDIOMAS).map(([codigo, nombre]) => `<option value="${codigo}">${nombre}</option>`).join('');
+$('#idioma').addEventListener('change', (e) => {
+  idioma = e.target.value;
+  try { localStorage.setItem('idioma', idioma); } catch { /* sin almacenamiento: solo para esta visita */ }
+  aplicarIdioma();
+  if (estado.consulta) buscar(estado.consulta.texto);
+});
+aplicarIdioma();
+
 cargarDatos().catch(() => {
-  $('#inicio').insertAdjacentHTML('afterbegin', '<p class="suposicion">No se pudieron cargar los datos de la app. Recarga la página.</p>');
+  $('#inicio').insertAdjacentHTML('afterbegin', `<p class="suposicion">${esc(t('datos_error'))}</p>`);
 });
 pedirGPS();
