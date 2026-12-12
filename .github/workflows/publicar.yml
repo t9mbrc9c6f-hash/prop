@@ -65,6 +65,12 @@ jobs:
             -o _site/app.js
           node --check _site/app.js
           npx --yes clean-css-cli@5 -o _site/estilos.css estilos.css
+          # Cada publicación pide sus archivos con un número de versión distinto: así el navegador
+          # nunca mezcla la página nueva con el código antiguo que tenía guardado.
+          v="${GITHUB_SHA::8}"
+          sed -i -e "s|src=\"app.js\"|src=\"app.js?v=$v\"|" -e "s|href=\"estilos.css\"|href=\"estilos.css?v=$v\"|" _site/index.html
+          sed -i -e "s|catalogo\.json|catalogo.json?v=$v|g" -e "s|categorias\.json|categorias.json?v=$v|g" _site/app.js
+          grep -q "app.js?v=$v" _site/index.html && grep -q "estilos.css?v=$v" _site/index.html && grep -q "catalogo.json?v=$v" _site/app.js
           python3 -c "import json,sys;[json.dump(json.load(open(f)),open('_site/'+f,'w'),ensure_ascii=False,separators=(',',':')) for f in sys.argv[1:]]" catalogo.json categorias.json
           if [ -d datos ]; then cp -r datos _site/; fi
           du -sh _site
